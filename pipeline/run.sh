@@ -18,7 +18,9 @@ cd "$ROOT/pipeline"
   python3 sync.py
   cd "$ROOT/ai-news-app"
   npm run build >/dev/null 2>&1 && echo "构建完成"
-  lark-cli apps +deploy --app-id "$APP_ID" --as user --skip-build --no-verify --jq '.data | {release_id,status}' && echo "已提交发布"
+  REL=$(lark-cli apps +deploy --app-id "$APP_ID" --as user --skip-build --no-verify --jq '.data | {release_id,status}' | tr -d '\n ') && echo "已提交发布 $REL"
+  # 发布新版本后同步源码到 GitHub（zardxp/ai-news-wechat）；同步失败不影响发布流程
+  bash "$ROOT/sync_github.sh" "发布新版本同步：${REL:-unknown} $(date '+%Y-%m-%d %H:%M')" || echo "GitHub 同步失败"
 } >> "$LOG" 2>&1
 # 只保留最近 7 天日志
 find "$ROOT/pipeline/.state" -name 'run-*.log' -mtime +7 -delete 2>/dev/null || true

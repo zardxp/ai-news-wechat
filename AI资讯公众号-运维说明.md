@@ -43,6 +43,7 @@ RSS 源(12个) ──▶ pipeline/sync.py ──▶ 多维表格「文章」表 
 - 两者都有去重，重复执行不会产生重复文章。
 - 手动触发：`bash /home/user/Doubao/chats/38457645579442178/pipeline/run.sh`，日志在 `pipeline/.state/run-日期.log`。
 - 云主机重启后 loop 会消失（12/01 11:37 重启过一次，已重新拉起）。恢复方法：`cd pipeline && nohup bash loop.sh >/dev/null 2>&1 &`，再手动跑一次 run.sh 补齐。检查是否在跑：`pgrep -af loop.sh`。
+- 源码备份：每次 run.sh 发布新版本后自动执行 `sync_github.sh`，把本目录源码 commit + push 到 GitHub 私有仓库 https://github.com/zardxp/ai-news-wechat（main 分支；排除 node_modules、dist、.state 日志）。手动同步：`bash /home/user/Doubao/chats/38457645579442178/sync_github.sh "说明"`。GitHub 登录态在云主机 `~/.config/gh/hosts.yml`，推送报 401 时需重新 `gh auth login`。
 
 ## 5. 当前来源（可在「来源」表增删）
 
