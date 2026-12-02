@@ -1,10 +1,10 @@
 import { ExternalLink, Mail } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { handleExternal } from '@/lib/open-external';
+import { handleExternal, webUrl } from '@/lib/open-external';
 
 export default function AboutPage() {
   const { feed } = useFeed();
-  const sources = feed?.sources ?? [];
+  const sources = feed?.sources.filter((source) => webUrl(source.url)) ?? [];
   return (
     <main className="mx-auto w-full max-w-3xl px-3.5 pb-6 pt-3 sm:px-4 sm:pt-4">
       <h1 className="text-xl font-bold tracking-tight sm:text-2xl">关于 AI资讯</h1>

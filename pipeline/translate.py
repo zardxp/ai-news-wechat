@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""英文 → 简体中文 翻译（本地 Qwen3-4B，CTranslate2 int8，CPU）。
+"""英文 → 简体中文 翻译（本地 Qwen2.5-1.5B，CTranslate2 int8，CPU）。
 
 被 sync.py 调用；也可独立运行做回填：
   python3 translate.py --backfill   # 把「文章」表里所有非中文标题/摘要翻成中文，原文存入「原文标题/原文摘要」
@@ -30,10 +30,15 @@ _cache = None
 
 def is_chinese(text):
     """含足量中文字符即视为中文（允许夹杂英文产品名）"""
-    text = text or ""
+    if not isinstance(text, str):
+        return False
     cjk = len(CJK_RE.findall(text))
     letters = len(re.findall(r"[A-Za-z]", text))
     return cjk > 0 and cjk * 3 >= letters
+
+
+def needs_translation(text):
+    return bool(text and re.search(r"[A-Za-z]", text) and not is_chinese(text))
 
 
 def _load_cache():
@@ -41,16 +46,17 @@ def _load_cache():
     if _cache is None:
         try:
             with open(CACHE_PATH, encoding="utf-8") as f:
-                _cache = json.load(f)
-        except Exception:  # noqa: BLE001
+                cached = json.load(f)
+            _cache = cached if isinstance(cached, dict) else {}
+        except (OSError, ValueError):
             _cache = {}
     return _cache
 
 
 def _save_cache():
-    os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
-    with open(CACHE_PATH, "w", encoding="utf-8") as f:
-        json.dump(_cache, f, ensure_ascii=False)
+    from sync import write_json
+
+    write_json(CACHE_PATH, _cache)
 
 
 def _key(text):
@@ -89,30 +95,38 @@ def translate_many(texts, log=print):
     """批量翻译，返回与输入等长的中文列表。已是中文/为空的原样返回；命中缓存直接返回。"""
     cache = _load_cache()
     out = [None] * len(texts)
-    todo = []
+    todo = {}
     for i, t in enumerate(texts):
         t = (t or "").strip()
-        if not t or is_chinese(t):
+        if not needs_translation(t):
             out[i] = t
-        elif _key(t) in cache:
+        elif is_chinese(cache.get(_key(t))):
             out[i] = cache[_key(t)]
         else:
-            todo.append(i)
+            todo.setdefault(t, []).append(i)
     if not todo:
         return out
     run = _engine_get()
     # 标题短、摘要长，分开批处理更稳
-    todo.sort(key=lambda i: len(texts[i]))
-    for j in range(0, len(todo), 4):
-        chunk = todo[j:j + 8]
+    pending = sorted(todo, key=len)
+    batch_size = 4
+    for j in range(0, len(pending), batch_size):
+        chunk = pending[j:j + batch_size]
         t0 = time.time()
-        res = run([texts[i][:800] for i in chunk])
-        for i, r in zip(chunk, res):
-            r = re.sub(r"\s+", " ", r or "").strip() or texts[i]
-            out[i] = r
-            cache[_key(texts[i])] = r
-        log(f"  [translate] {min(j + 4, len(todo))}/{len(todo)}  {time.time() - t0:.1f}s")
-        if j % 80 == 0:
+        res = run([text[:800] for text in chunk])
+        if len(res) != len(chunk):
+            raise RuntimeError("翻译结果条数与输入不一致")
+        for text, result in zip(chunk, res):
+            result = re.sub(r"\s+", " ", result or "").strip()
+            if is_chinese(result):
+                cache[_key(text)] = result
+            else:
+                result = text
+            for i in todo[text]:
+                out[i] = result
+        processed = j + len(chunk)
+        log(f"  [translate] {processed}/{len(pending)}  {time.time() - t0:.1f}s")
+        if processed % 80 == 0:
             _save_cache()
     _save_cache()
     return out
@@ -122,21 +136,25 @@ def translate_many(texts, log=print):
 def backfill():
     sys.path.insert(0, HERE)
     import sync  # noqa: E402
-    rows = sync.list_records("文章", ["标题", "摘要"])
-    targets = [r for r in rows if not is_chinese(sync.unwrap(r.get("标题")) or "") or not is_chinese(sync.unwrap(r.get("摘要")) or "")]
+    rows = sync.list_records("文章", ["标题", "摘要", "原文标题", "原文摘要"])
+    targets = [r for r in rows if any(needs_translation(sync.unwrap(r.get(field))) for field in ("标题", "摘要"))]
     print(f"[backfill] 待翻译 {len(targets)} / {len(rows)} 篇")
     if not targets:
         return
     titles = translate_many([sync.unwrap(r.get("标题")) or "" for r in targets])
     summaries = translate_many([sync.unwrap(r.get("摘要")) or "" for r in targets])
     updates = []
-    for r, t, s in zip(targets, titles, summaries):
-        updates.append({"record_id": r["_id"], "fields": {
-            "原文标题": sync.unwrap(r.get("标题")) or "",
-            "原文摘要": sync.unwrap(r.get("摘要")) or "",
-            "标题": t[:200],
-            "摘要": s[:500],
-        }})
+    for row, title, summary in zip(targets, titles, summaries):
+        fields = {}
+        for field, result, limit in (("标题", title, 200), ("摘要", summary, 500)):
+            current = sync.unwrap(row.get(field)) or ""
+            if needs_translation(current) and is_chinese(result):
+                fields[field] = result[:limit]
+                original = f"原文{field}"
+                if not sync.unwrap(row.get(original)):
+                    fields[original] = current
+        if fields:
+            updates.append({"record_id": row["_id"], "fields": fields})
     done = 0
     for i in range(0, len(updates), 50):
         chunk = updates[i:i + 50]
@@ -147,6 +165,8 @@ def backfill():
                 break
             except Exception as ex:  # noqa: BLE001  偶发 token 刷新失败，等几秒重试
                 print(f"  [backfill] 第 {i // 50 + 1} 批写入失败（第 {attempt + 1} 次）：{str(ex)[:120]}")
+                if attempt == 2:
+                    raise
                 time.sleep(5)
         print(f"  [backfill] 已写入 {done}/{len(updates)}")
     print(f"[backfill] 完成，更新 {done} 篇")

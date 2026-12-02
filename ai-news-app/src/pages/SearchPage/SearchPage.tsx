@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { Article, categoryOf, highlight } from '@/lib/data';
+import { categoryOf, highlight } from '@/lib/data';
 import { CategoryBadge } from '@/components/shared/ArticleCard';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
-import { Link } from 'react-router-dom';
 
 const HOT = ['OpenAI', '大模型', '智能体', 'DeepSeek', '开源', '融资'];
+const RESULT_LIMIT = 60;
 
 export default function SearchPage() {
   const { feed, error, loading } = useFeed();
   const [params, setParams] = useSearchParams();
-  const q = params.get('q') ?? '';
+  const q = params.get('q')?.trim() ?? '';
   const [input, setInput] = useState(q);
   const [lastQ, setLastQ] = useState(q);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,18 +26,18 @@ export default function SearchPage() {
     inputRef.current?.focus();
   }, [q]);
 
-  const results = !q.trim()
-    ? []
-    : (feed?.articles ?? [])
-        .map((a) => {
-          const t = a.title.toLowerCase(), s = a.summary.toLowerCase(), k = q.trim().toLowerCase();
-          const score = (t.includes(k) ? 2 : 0) + (s.includes(k) ? 1 : 0);
-          return { a, score };
-        })
-        .filter((r) => r.score > 0)
-        .sort((x, y) => y.score - x.score)
-        .slice(0, 60)
-        .map((r) => r.a);
+  const results = useMemo(() => {
+    if (!q || !feed) return [];
+    const keyword = q.toLowerCase();
+    return feed.articles
+      .map((article) => {
+        const titleMatch = article.title.toLowerCase().includes(keyword);
+        const summaryMatch = article.summary.toLowerCase().includes(keyword);
+        return { article, score: Number(titleMatch) * 2 + Number(summaryMatch) };
+      })
+      .filter((result) => result.score > 0)
+      .sort((a, b) => b.score - a.score);
+  }, [feed, q]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,14 +100,17 @@ export default function SearchPage() {
 
       {q && !loading && !error && (
         <>
-          <div className="mt-5 text-xs text-muted-foreground">「{q}」共 {results.length} 条结果</div>
+          <div className="mt-5 text-xs text-muted-foreground">
+            「{q}」共 {results.length} 条结果
+            {results.length > RESULT_LIMIT && `，显示前 ${RESULT_LIMIT} 条`}
+          </div>
           <section className="mt-3 flex flex-col gap-3">
             {results.length === 0 && (
               <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                 没有找到相关内容，换个关键词试试。
               </div>
             )}
-            {results.map((a: Article) => (
+            {results.slice(0, RESULT_LIMIT).map(({ article: a }) => (
               <Link key={a.id} to={`/a/${a.id}`} className="block rounded-2xl border border-border/70 bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                 <div className="mb-1.5 flex items-center gap-2">
                   <CategoryBadge name={categoryOf(a)} />

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, ExternalLink, Link2, Share2 } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
 import { categoryOf, relTime } from '@/lib/data';
+import { copyText, showToast } from '@/lib/open-external';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
 
@@ -23,37 +24,37 @@ export default function ArticlePage() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const flash = (kind: 'copied' | 'shared') => {
-    setToast({ id: id ?? '', kind });
-    setTimeout(() => setToast((t) => (t?.kind === kind ? null : t)), 1800);
-  };
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 1800);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const flash = (kind: 'copied' | 'shared') => setToast({ id: id ?? '', kind });
   const copied = toast?.id === id && toast.kind === 'copied';
   const shared = toast?.id === id && toast.kind === 'shared';
 
   const article = feed?.articles.find((a) => a.id === id);
+  const published = article ? relTime(article.published_at) : '';
   const related = feed && article ? feed.articles.filter((a) => a.id !== article.id && categoryOf(a) === categoryOf(article)).slice(0, 3) : [];
 
-  const share = async () => {
-    const data = { title: document.title, text: article?.title ?? '', url: window.location.href };
-    try {
-      if (navigator.share) {
-        await navigator.share(data);
-      } else {
-        await navigator.clipboard.writeText(`${data.title} ${data.url}`);
-      }
-      flash('shared');
-    } catch {
-      /* 用户取消 */
-    }
+  const copy = async () => {
+    if (await copyText(window.location.href)) flash('copied');
+    else showToast('无法复制链接，请从地址栏复制');
   };
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      flash('copied');
-    } catch {
-      /* ignore */
+  const share = async () => {
+    if (!article) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: article.title, url: window.location.href });
+        flash('shared');
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
     }
+    await copy();
   };
 
   return (
@@ -69,9 +70,10 @@ export default function ArticlePage() {
         <button
           type="button"
           onClick={share}
+          disabled={!article}
           className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary/50 hover:text-primary"
         >
-          {shared ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />} {shared ? '已分享' : '分享'}
+          {shared || copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />} {shared ? '已分享' : copied ? '链接已复制' : '分享'}
         </button>
       </div>
 
@@ -92,14 +94,19 @@ export default function ArticlePage() {
           <h1 className="mt-2.5 text-xl font-bold leading-snug tracking-tight sm:mt-3 sm:text-[28px]">{article.title}</h1>
           <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground/80">{article.source}</span>
-            <span className="h-1 w-1 rounded-full bg-border" />
-            <span>{relTime(article.published_at)}</span>
-            <span className="h-1 w-1 rounded-full bg-border" />
-            <span>{new Date(article.published_at).toLocaleDateString('zh-CN')}</span>
+            {published && (
+              <>
+                <span className="h-1 w-1 rounded-full bg-border" />
+                <span>{published}</span>
+                <span className="h-1 w-1 rounded-full bg-border" />
+                <span>{new Date(article.published_at).toLocaleDateString('zh-CN')}</span>
+              </>
+            )}
           </div>
 
           {article.cover && (
             <img
+              key={article.cover}
               src={article.cover}
               alt=""
               referrerPolicy="no-referrer"

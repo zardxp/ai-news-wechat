@@ -3,7 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, RotateCw } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
 import { categoryOf } from '@/lib/data';
-import { handleExternal } from '@/lib/open-external';
+import { handleExternal, webUrl } from '@/lib/open-external';
+import { ErrorBox } from '@/pages/HomePage/HomePage';
 
 /** 明确禁止被 iframe 嵌入 / 依赖登录的来源，直接给出「去浏览器阅读」 */
 const NON_EMBED = [
@@ -34,30 +35,24 @@ const OVERSEAS = [
   'google.com',
 ];
 
-const hostOf = (url: string) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-};
-
 export default function ReaderPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { feed, loading } = useFeed();
+  const { feed, error, loading } = useFeed();
   const article = feed?.articles.find((a) => a.id === id);
 
   const [loadedKey, setLoadedKey] = useState('');
   const [slowKey, setSlowKey] = useState('');
   const [nonce, setNonce] = useState(0);
 
-  const host = article ? hostOf(article.url) : '';
-  const canEmbed = !!host && !NON_EMBED.some((d) => host === d || host.endsWith(`.${d}`));
+  const url = article ? webUrl(article.url) : null;
+  const host = url?.hostname.replace(/^www\./, '') ?? '';
+  const canEmbed = url && url.origin !== window.location.origin
+    && !NON_EMBED.some((d) => host === d || host.endsWith(`.${d}`));
   const overseas = !!host && OVERSEAS.some((d) => host === d || host.endsWith(`.${d}`));
   // 用「文章 id + 重试序号」作为 iframe 的身份，加载态与超时提示都由它派生，避免 setState 级联
   const frameKey = article ? `${article.id}-${nonce}` : '';
-  const frameLoading = !!article && loadedKey !== frameKey;
+  const frameLoading = canEmbed && loadedKey !== frameKey;
   const slow = !!frameKey && slowKey === frameKey;
 
   const goBack = () => {
@@ -71,33 +66,18 @@ export default function ReaderPage() {
   }, [id]);
 
   useEffect(() => {
-    if (!canEmbed || !frameKey) return;
+    if (!frameLoading) return;
     const t = setTimeout(() => setSlowKey(frameKey), 8000);
     return () => clearTimeout(t);
-  }, [canEmbed, frameKey]);
+  }, [frameLoading, frameKey]);
 
   const retry = () => {
     setSlowKey('');
     setNonce((n) => n + 1);
   };
 
-  /**
-   * 跳外部浏览器：只开新窗口，绝不改动当前文档。
-   *
-   * 之前写成 window.open(url, '_blank', 'noopener,noreferrer')，带 noopener 时返回值
-   * 永远是 null，于是每次都被判成「被拦截」再 location.assign(url)，等于把应用自己
-   * 替换成外部页面 —— PWA / 应用内 WebView 没有返回键，用户就回不来了。
-   * 现在被拦截时只复制链接 + 提示，应用始终留在原地。
-   */
   const openExternal = () => {
-    if (!article) return;
-    // 万一容器把外部页开在同一窗口，压一条记录让系统返回键也能回到本页
-    window.history.pushState(
-      { ...(window.history.state as object | null), out: 1 },
-      '',
-      window.location.href,
-    );
-    handleExternal(article.url);
+    if (url) void handleExternal(url.href);
   };
 
   return (
@@ -118,6 +98,7 @@ export default function ReaderPage() {
         <button
           type="button"
           onClick={openExternal}
+          disabled={!url}
           aria-label="在浏览器打开"
           className="inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-xs font-medium text-primary transition hover:bg-primary/10"
         >
@@ -125,13 +106,14 @@ export default function ReaderPage() {
         </button>
       </div>
 
-      {!article && (
+      {error && <div className="p-4"><ErrorBox message={error} /></div>}
+      {!article && !error && (
         <div className="p-10 text-center text-sm text-muted-foreground">
           {loading ? '加载中…' : '文章不存在或已下架。'}
         </div>
       )}
 
-      {article && canEmbed && (
+      {article && url && canEmbed && (
         <div className="relative h-[calc(100dvh-3.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
           {frameLoading && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background text-xs text-muted-foreground">
@@ -141,7 +123,7 @@ export default function ReaderPage() {
           )}
           <iframe
             key={frameKey}
-            src={article.url}
+            src={url.href}
             title={article.title}
             onLoad={() => setLoadedKey(frameKey)}
             referrerPolicy="no-referrer"
@@ -155,7 +137,7 @@ export default function ReaderPage() {
             style={{ touchAction: 'pan-y' }}
           />
           {/* 部分站点被嵌入后只显示空白/拒绝连接，常驻一个入口让用户能转去浏览器 */}
-          {!frameLoading && !slow && (
+          {!frameLoading && (
             <button
               type="button"
               onClick={openExternal}
@@ -191,37 +173,45 @@ export default function ReaderPage() {
       {article && !canEmbed && (
         <div className="mx-auto w-full max-w-3xl px-4 py-6">
           <div className="rounded-2xl border border-border bg-card p-5">
-            <div className="text-[11px] font-medium text-muted-foreground">{host} 不支持应用内阅读</div>
+            <div className="text-[11px] font-medium text-muted-foreground">
+              {url ? `${host} · 请在浏览器中阅读` : '原文链接不可用'}
+            </div>
             <h1 className="mt-2 text-lg font-semibold leading-snug">{article.title}</h1>
             {article.summary && (
               <p className="mt-3 text-sm leading-6 text-foreground/90">{article.summary}</p>
             )}
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {overseas
-                ? '这是境外网站的原文，国内网络通常无法直接打开。上方中文摘要即为全文要点，如需看原文请切换到可访问境外网站的网络。'
-                : '该来源禁止被其他页面嵌入，请在浏览器中打开原文；返回本应用不会丢失当前列表位置。'}
-            </p>
-            <a
-              href={article.url}
-              onClick={(e) => {
-                e.preventDefault();
-                openExternal();
-              }}
-              className="mt-3 block select-all break-all rounded-lg bg-muted px-3 py-2 text-[11px] leading-5 text-muted-foreground underline-offset-2 active:bg-muted/70 hover:underline"
-            >
-              {article.url}
-            </a>
-            <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">
-              应用内唤不起浏览器时，长按上面这条链接，选择「在浏览器中打开」即可。
-            </p>
+            {url && (
+              <>
+                {overseas && (
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    如无法打开原文，请检查当前网络能否访问该网站。
+                  </p>
+                )}
+                <a
+                  href={url.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openExternal();
+                  }}
+                  className="mt-3 block select-all break-all rounded-lg bg-muted px-3 py-2 text-[11px] leading-5 text-muted-foreground underline-offset-2 active:bg-muted/70 hover:underline"
+                >
+                  {url.href}
+                </a>
+                <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">
+                  应用内唤不起浏览器时，长按上面这条链接，选择「在浏览器中打开」即可。
+                </p>
+              </>
+            )}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={openExternal}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background"
-              >
-                在浏览器打开 <ExternalLink className="h-4 w-4" />
-              </button>
+              {url && (
+                <button
+                  type="button"
+                  onClick={openExternal}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background"
+                >
+                  在浏览器打开 <ExternalLink className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={goBack}

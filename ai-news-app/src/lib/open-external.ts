@@ -10,18 +10,29 @@
  * 万一被拦截，就复制链接并给一句提示，让用户自己粘贴到浏览器，绝不会把应用顶掉。
  */
 
-export function openInBrowser(url: string): boolean {
+export function webUrl(value: string): URL | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function openInBrowser(url: string): boolean {
   let win: Window | null = null;
   try {
-    win = window.open(url, '_blank');
+    win = window.open('', '_blank');
   } catch {
     return false;
   }
   if (!win) return false;
   try {
     win.opener = null;
+    win.location.replace(url);
   } catch {
-    /* 已跨域，拿不到引用，忽略 */
+    win.close();
+    return false;
   }
   try {
     win.focus?.();
@@ -47,9 +58,11 @@ export async function copyText(text: string): Promise<boolean> {
     ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
     document.body.appendChild(ta);
     ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
+    try {
+      return document.execCommand('copy');
+    } finally {
+      ta.remove();
+    }
   } catch {
     return false;
   }
@@ -63,6 +76,7 @@ export function showToast(text: string, ms = 2600) {
   document.getElementById(id)?.remove();
   const el = document.createElement('div');
   el.id = id;
+  el.setAttribute('role', 'status');
   el.textContent = text;
   el.style.cssText = [
     'position:fixed',
@@ -96,6 +110,7 @@ export function showToast(text: string, ms = 2600) {
  * 用法：<a href={url} onClick={(e) => { e.preventDefault(); handleExternal(url); }} />
  */
 export async function handleExternal(url: string) {
+  if (!webUrl(url)) return;
   // 复制必须在点击的同步阶段发起：await 之后手势就失效，WebView 会拒绝写剪贴板
   const copying = copyText(url);
   const opened = openInBrowser(url);

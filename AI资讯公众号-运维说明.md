@@ -40,10 +40,10 @@ RSS 源(12个) ──▶ pipeline/sync.py ──▶ 多维表格「文章」表 
 
 - 云主机常驻进程 `pipeline/loop.sh`：每个偶数小时 :10 执行 `run.sh`（抓取 → 写表 → 构建 → 发布）。
 - 豆包定时任务「AI资讯定时同步」（ID 18319619350018）：每天 08:20 / 12:20 / 17:20 / 21:20 再跑一次 `run.sh`，作为云主机重启后的兜底。截至 08:24 它的首次运行尚未触发（可能需要你的客户端在线），可在豆包「定时任务」里查看运行记录；若长期不运行，以云主机 loop 为准。
-- 两者都有去重，重复执行不会产生重复文章。
+- 两个任务从同一项目目录运行时共用文件锁，撞期时只执行一个。抓取仍会按链接和标题去重。
 - 手动触发：`bash /home/user/Doubao/chats/38457645579442178/pipeline/run.sh`，日志在 `pipeline/.state/run-日期.log`。
 - 云主机重启后 loop 会消失（12/01 11:37 重启过一次，已重新拉起）。恢复方法：`cd pipeline && nohup bash loop.sh >/dev/null 2>&1 &`，再手动跑一次 run.sh 补齐。检查是否在跑：`pgrep -af loop.sh`。
-- 源码备份：每次 run.sh 发布新版本后自动执行 `sync_github.sh`，把本目录源码 commit + push 到 GitHub 私有仓库 https://github.com/zardxp/ai-news-wechat（main 分支；排除 node_modules、dist、.state 日志）。手动同步：`bash /home/user/Doubao/chats/38457645579442178/sync_github.sh "说明"`。GitHub 登录态在云主机 `~/.config/gh/hosts.yml`，推送报 401 时需重新 `gh auth login`。
+- GitHub 备份：妙搭接受发布请求后，`run.sh` 将生成的 `articles.json` 提交到 GitHub 私有仓库的 `main`。手动备份源码在仓库根目录执行 `bash sync_github.sh "说明"`。两个入口都要求当前分支为 `main`，推送失败后下次运行会重试。
 
 ## 5. 当前来源（可在「来源」表增删）
 
@@ -52,7 +52,8 @@ RSS 源(12个) ──▶ pipeline/sync.py ──▶ 多维表格「文章」表 
 ## 6. 改版 / 二次开发
 
 ```bash
-cd /home/user/Doubao/chats/38457645579442178/ai-news-app
+cd ai-news-app    # 从仓库根目录运行
+npm ci
 npm run dev        # 本地预览 http://localhost:5173
 npm run lint       # 类型 + 规范检查
 bash ../pipeline/run.sh   # 一键：同步 + 构建 + 发布（推荐，已内置正确的构建前缀）
@@ -63,6 +64,8 @@ lark-cli apps +release-get --app-id app_17k2re49n4a --release-id <id> --as user 
 ```
 
 页面在 `src/pages/`：HomePage（首页 + 栏目 Tab + 今日快讯）、ArticlePage（详情）、SearchPage、AboutPage。
+
+一键发布依赖原云主机提供的 `lark-cli apps +deploy --skip-build`。发布请求受理后，可用日志里的 `release_id` 查询实际发布结果。流水线回归测试从仓库根目录运行 `python3 -m unittest discover -s pipeline`，需要安装 `feedparser` 和 `python-dateutil`。
 
 ## 7. 手机端适配（2026-12-01 重做）
 

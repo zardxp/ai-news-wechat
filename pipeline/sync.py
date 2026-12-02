@@ -13,10 +13,11 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
 
 import feedparser
 from dateutil import parser as dateparser
@@ -24,9 +25,6 @@ from dateutil import parser as dateparser
 BASE = "GZwZbPvxMavWjLsLxPvcyYtunob"
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP_PUBLIC = os.path.join(HERE, "..", "ai-news-app", "public", "data")
-STATE_DIR = os.path.join(HERE, ".state")
-os.makedirs(STATE_DIR, exist_ok=True)
-os.makedirs(APP_PUBLIC, exist_ok=True)
 
 CATEGORIES = ["大模型·产品动态", "AI工具教程与测评", "开源项目与论文", "行业融资与政策"]
 
@@ -58,15 +56,15 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 
 
 # ---------- lark-cli 封装 ----------
-def lark(args, expect_ok=True):
+def lark(args):
     cmd = ["lark-cli", *args, "--as", "user", "--format", "json"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     out = (r.stdout or "").strip() or (r.stderr or "").strip()
     try:
         data = json.loads(out)
     except json.JSONDecodeError:
         raise RuntimeError(f"lark-cli 非 JSON 输出: {out[:500]}")
-    if expect_ok and not data.get("ok"):
+    if r.returncode or data.get("ok") is not True:
         raise RuntimeError(f"lark-cli 失败: {json.dumps(data.get('error'), ensure_ascii=False)[:800]}")
     return data
 
@@ -81,13 +79,20 @@ def list_records(table, fields, page=200):
             args += ["--field-id", f]
         d = lark(args)["data"]
         names = d["fields"]
-        for rid, row in zip(d.get("record_id_list", []), d["data"]):
+        records = d["data"]
+        record_ids = d.get("record_id_list") or []
+        if len(record_ids) != len(records):
+            raise RuntimeError(f"{table} 的行数与记录 ID 数量不一致")
+        for rid, row in zip(record_ids, records):
             rec = {names[i]: row[i] if i < len(row) else None for i in range(len(names))}
             rec["_id"] = rid
             rows.append(rec)
-        if not d.get("has_more") or not d["data"]:
+        if not d.get("has_more"):
             break
-        offset += len(d["data"])
+        next_offset = d.get("next_offset", offset + len(records))
+        if not records or not isinstance(next_offset, int) or next_offset <= offset:
+            raise RuntimeError(f"{table} 的分页偏移无效：{next_offset}")
+        offset = next_offset
     return rows
 
 
@@ -135,12 +140,11 @@ def make_summary(entry):
 
 
 def classify(title, summary, default_cat):
-    text = f"{title} {summary}"
-    scores = {}
-    for cat, words in CAT_WORDS.items():
-        scores[cat] = sum(1 for w in words if w.lower() in text.lower())
-    best = max(scores.items(), key=lambda kv: kv[1])
-    return best[0] if best[1] > 0 else default_cat
+    text = f"{title} {summary}".lower()
+    scores = {cat: sum(word.lower() in text for word in words) for cat, words in CAT_WORDS.items()}
+    highest = max(scores.values())
+    winners = [cat for cat, score in scores.items() if score == highest]
+    return winners[0] if highest and len(winners) == 1 else default_cat
 
 
 def parse_date(entry):
@@ -159,57 +163,78 @@ def parse_date(entry):
 
 
 def norm_hash(title, link):
-    t = re.sub(r"[\s\W_]+", "", (title or "").lower())
+    t = title_key(title)
     return hashlib.sha1((t or link).encode("utf-8")).hexdigest()
+
+
+def title_key(title):
+    return re.sub(r"[\s\W_]+", "", (title or "").lower())
+
+
+def http_url(value):
+    if not isinstance(value, str):
+        return ""
+    value = value.strip()
+    try:
+        url = urlsplit(value)
+        return value if url.scheme in ("http", "https") and url.hostname else ""
+    except ValueError:
+        return ""
 
 
 def fetch_feed(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=25) as resp:
-        raw = resp.read()
-    return feedparser.parse(raw)
+        feed = feedparser.parse(resp.read(), response_headers={"content-location": resp.geturl()})
+    if not feed.entries and (feed.bozo or not feed.version):
+        raise ValueError("来源未返回有效的 RSS/Atom")
+    return feed
 
 
-def load_state(key):
-    p = os.path.join(STATE_DIR, f"{key}.json")
-    if os.path.exists(p):
-        with open(p, encoding="utf-8") as f:
-            return json.load(f)
-    return None
-
-
-def save_state(key, value):
-    with open(os.path.join(STATE_DIR, f"{key}.json"), "w", encoding="utf-8") as f:
-        json.dump(value, f, ensure_ascii=False, indent=1)
+def write_json(path, value):
+    directory = os.path.dirname(path)
+    os.makedirs(directory, exist_ok=True)
+    f = tempfile.NamedTemporaryFile(mode="w", dir=directory, encoding="utf-8", delete=False)
+    try:
+        with f:
+            json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(f.name, path)
+    finally:
+        if os.path.exists(f.name):
+            os.unlink(f.name)
 
 
 # ---------- 主流程 ----------
 def sync():
     started = time.time()
     sources = list_records("来源", ["名称", "类型", "地址", "默认栏目", "启用"])
-    existing = list_records("文章", ["内容哈希", "原文链接", "标题"])
+    existing = list_records("文章", ["内容哈希", "原文链接", "标题", "原文标题"])
     seen_hash = {unwrap(r.get("内容哈希")) for r in existing if r.get("内容哈希")}
-    seen_url = {unwrap(r.get("原文链接")) for r in existing if r.get("原文链接")}
-    seen_title = {re.sub(r"[\s\W_]+", "", (unwrap(r.get("标题")) or "").lower()) for r in existing}
+    seen_url = {http_url(unwrap(r.get("原文链接"))) for r in existing}
+    seen_title = {title_key(unwrap(r.get(field))) for r in existing for field in ("标题", "原文标题")}
 
     now_ms = int(time.time() * 1000)
     new_records, stats, failures = [], [], []
+    total_duplicates = 0
     for src in sources:
-        name = unwrap(src.get("名称"))
-        url = unwrap(src.get("地址"))
+        name = unwrap(src.get("名称")) or ""
+        url = http_url(unwrap(src.get("地址")))
         enabled = bool(src.get("启用"))
         default_cat = unwrap(src.get("默认栏目")) or CATEGORIES[0]
-        if not enabled or not url:
+        if not enabled:
             continue
-        dedicated = name in ("量子位", "OpenAI", "HuggingFace Blog", "arXiv cs.AI", "The Verge AI", "雷锋网")
+        dedicated = name in ("量子位", "OpenAI", "OpenAI News", "HuggingFace Blog", "arXiv cs.AI",
+                             "The Verge AI", "雷锋网", "Google Antigravity 博客")
         added = dup = skipped = 0
         try:
+            if not url:
+                raise ValueError("RSS 地址无效")
             feed = fetch_feed(url)
             limit = 20 if name.startswith("arXiv") else MAX_PER_SOURCE
             entries = list(feed.entries)[:limit]
             for e in entries:
                 title = strip_html(getattr(e, "title", "") or "")
-                link = getattr(e, "link", "") or ""
+                link = http_url(getattr(e, "link", ""))
                 if not title or not link:
                     continue
                 summary = make_summary(e)
@@ -217,15 +242,13 @@ def sync():
                     skipped += 1
                     continue
                 h = norm_hash(title, link)
-                tkey = re.sub(r"[\s\W_]+", "", title.lower())
-                if h in seen_hash or link in seen_url or tkey in seen_title:
+                tkey = title_key(title)
+                if h in seen_hash or link in seen_url or (tkey and tkey in seen_title):
                     dup += 1
                     continue
-                seen_hash.add(h); seen_url.add(link); seen_title.add(tkey)
                 dt = parse_date(e)
-                cover = ""
-                for m in re.finditer(r'<img[^>]+src="([^"]+)"', getattr(e, "summary", "") or "", re.I):
-                    cover = m.group(1); break
+                image = re.search(r'<img[^>]+src="([^"]+)"', getattr(e, "summary", "") or "", re.I)
+                cover = http_url(html.unescape(image.group(1))) if image else ""
                 new_records.append({
                     "标题": title,
                     "摘要": summary,
@@ -240,28 +263,33 @@ def sync():
                     "阅读数": 0,
                     "_default_cat": default_cat,
                 })
+                seen_hash.add(h)
+                seen_url.add(link)
+                seen_title.add(tkey)
                 added += 1
             stats.append((src["_id"], f"抓取 {len(entries)} 条，新增 {added}，重复 {dup}，非AI跳过 {skipped}", True))
         except Exception as ex:  # noqa: BLE001
             failures.append(name)
             stats.append((src["_id"], f"失败：{ex}", False))
+        total_duplicates += dup
 
     if new_records:
         try:
             import translate as T
             idx = [i for i, r in enumerate(new_records)
-                   if not T.is_chinese(r["标题"]) or not T.is_chinese(r["摘要"])]
+                   if T.needs_translation(r["标题"]) or T.needs_translation(r["摘要"])]
             if idx:
                 print(f"[translate] 本次新增 {len(idx)} 篇为英文，翻译中…")
                 titles = T.translate_many([new_records[i]["标题"] for i in idx], log=print)
                 summaries = T.translate_many([new_records[i]["摘要"] for i in idx], log=print)
                 for i, t, s in zip(idx, titles, summaries):
                     rec = new_records[i]
-                    rec["原文标题"] = rec["标题"]
-                    rec["原文摘要"] = rec["摘要"]
-                    rec["标题"] = t[:200]
-                    rec["摘要"] = s[:500]
-                    rec["栏目"] = [classify(t, s, rec.pop("_default_cat", CATEGORIES[0]))]
+                    if t != rec["标题"] or s != rec["摘要"]:
+                        rec["原文标题"] = rec["标题"]
+                        rec["原文摘要"] = rec["摘要"]
+                        rec["标题"] = t[:200]
+                        rec["摘要"] = s[:500]
+                        rec["栏目"] = [classify(t, s, rec["_default_cat"])]
         except Exception as ex:  # noqa: BLE001  翻译失败不影响入库
             print(f"[translate] 跳过翻译：{ex}")
         for r in new_records:
@@ -275,7 +303,7 @@ def sync():
     total_added = len(new_records)
     batch_create("同步日志", [{
         "开始时间": int(started * 1000), "结束时间": int(time.time() * 1000),
-        "新增": total_added, "去重跳过": sum(int(re.search(r"重复 (\d+)", m).group(1)) for _, m, ok in stats if ok and re.search(r"重复 (\d+)", m)),
+        "新增": total_added, "去重跳过": total_duplicates,
         "失败": len(failures), "说明": "；".join(m for _, m, _ in stats)[:2000] or "无",
     }])
     print(f"[sync] 来源 {len(sources)}，新增 {total_added}，失败 {len(failures)} {failures}")
@@ -288,27 +316,31 @@ def export():
     for r in rows:
         if unwrap(r.get("状态")) != "已发布":
             continue
-        ms = r.get("发布时间")
         try:
-            dt = datetime.fromtimestamp(ms / 1000, tz=timezone.utc) if isinstance(ms, (int, float)) else datetime.now(timezone.utc)
-        except Exception:
-            dt = datetime.now(timezone.utc)
+            dt = datetime.fromtimestamp(float(r.get("发布时间")) / 1000, tz=timezone.utc)
+            published_at = dt.isoformat(timespec="milliseconds")
+        except (TypeError, ValueError, OverflowError, OSError):
+            published_at = ""
         articles.append({
             "id": r["_id"],
             "title": unwrap(r.get("标题")) or "",
             "summary": unwrap(r.get("摘要")) or "",
             "category": unwrap(r.get("栏目")) or CATEGORIES[0],
             "source": unwrap(r.get("来源")) or "",
-            "url": unwrap(r.get("原文链接")) or "",
-            "published_at": dt.isoformat(),
-            "cover": unwrap(r.get("封面图")) or "",
+            "url": http_url(unwrap(r.get("原文链接"))),
+            "published_at": published_at,
+            "cover": http_url(unwrap(r.get("封面图"))),
             "is_top": bool(r.get("置顶")),
             "views": r.get("阅读数") or 0,
         })
-    ordered = [a for a in articles if a["is_top"]] + sorted([a for a in articles if not a["is_top"]], key=lambda a: a["published_at"], reverse=True)
+    ordered = sorted(articles, key=lambda a: (a["is_top"], a["published_at"]), reverse=True)
 
     src_rows = list_records("来源", ["名称", "地址", "启用"])
-    sources = [{"name": unwrap(s.get("名称")), "url": unwrap(s.get("地址"))} for s in src_rows if s.get("启用")]
+    sources = []
+    for source in src_rows:
+        url = http_url(unwrap(source.get("地址")))
+        if source.get("启用") and url:
+            sources.append({"name": unwrap(source.get("名称")) or "", "url": url})
 
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -317,8 +349,7 @@ def export():
         "sources": sources,
     }
     out = os.path.join(APP_PUBLIC, "articles.json")
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    write_json(out, data)
     print(f"[export] 文章 {len(ordered)} 篇 → {out}")
 
 
