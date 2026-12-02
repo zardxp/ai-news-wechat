@@ -1,0 +1,6 @@
+{"create_records":[
+ {"名称":"少数派","类型":["rss"],"地址":"https://sspai.com/feed","默认栏目":["AI工具教程与测评"],"启用":true},
+ {"名称":"雷锋网","类型":["rss"],"地址":"https://www.leiphone.com/feed","默认栏目":["大模型·产品动态"],"启用":true},
+ {"名称":"极客公园","类型":["rss"],"地址":"https://www.geekpark.net/rss","默认栏目":["行业融资与政策"],"启用":true},
+ {"名称":"爱范儿","类型":["rss"],"地址":"https://www.ifanr.com/feed","默认栏目":["大模型·产品动态"],"启用":true}
+]}

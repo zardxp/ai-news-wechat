@@ -1,0 +1,8 @@
+[
+ {"type":"datetime","name":"开始时间","style":{"format":"yyyy-MM-dd HH:mm"}},
+ {"type":"datetime","name":"结束时间","style":{"format":"yyyy-MM-dd HH:mm"}},
+ {"type":"number","name":"新增"},
+ {"type":"number","name":"去重跳过"},
+ {"type":"number","name":"失败"},
+ {"type":"text","name":"说明"}
+]

@@ -1,0 +1,10 @@
+{"create_records":[
+ {"名称":"36氪","类型":["rss"],"地址":"https://36kr.com/feed","默认栏目":["行业融资与政策"],"启用":true},
+ {"名称":"IT之家","类型":["rss"],"地址":"https://www.ithome.com/rss/","默认栏目":["大模型·产品动态"],"启用":true},
+ {"名称":"量子位","类型":["rss"],"地址":"https://www.qbitai.com/feed","默认栏目":["大模型·产品动态"],"启用":true},
+ {"名称":"InfoQ","类型":["rss"],"地址":"https://www.infoq.cn/feed","默认栏目":["开源项目与论文"],"启用":true},
+ {"名称":"OpenAI","类型":["rss"],"地址":"https://openai.com/news/rss.xml","默认栏目":["大模型·产品动态"],"启用":true},
+ {"名称":"HuggingFace Blog","类型":["rss"],"地址":"https://huggingface.co/blog/feed.xml","默认栏目":["开源项目与论文"],"启用":true},
+ {"名称":"arXiv cs.AI","类型":["rss"],"地址":"https://rss.arxiv.org/rss/cs.AI","默认栏目":["开源项目与论文"],"启用":true},
+ {"名称":"The Verge AI","类型":["rss"],"地址":"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","默认栏目":["大模型·产品动态"],"启用":true}
+]}

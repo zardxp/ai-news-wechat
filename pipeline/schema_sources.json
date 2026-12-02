@@ -1,0 +1,9 @@
+[
+ {"type":"text","name":"名称"},
+ {"type":"select","name":"类型","multiple":false,"options":[{"name":"rss"},{"name":"api"},{"name":"manual"}]},
+ {"type":"text","name":"地址","style":{"type":"url"}},
+ {"type":"select","name":"默认栏目","multiple":false,"options":[{"name":"大模型·产品动态"},{"name":"AI工具教程与测评"},{"name":"开源项目与论文"},{"name":"行业融资与政策"}]},
+ {"type":"checkbox","name":"启用"},
+ {"type":"datetime","name":"最后同步","style":{"format":"yyyy-MM-dd HH:mm"}},
+ {"type":"text","name":"最后错误"}
+]

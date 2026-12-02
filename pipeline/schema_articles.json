@@ -1,0 +1,13 @@
+[
+ {"type":"text","name":"标题"},
+ {"type":"text","name":"摘要"},
+ {"type":"select","name":"栏目","multiple":false,"options":[{"name":"大模型·产品动态"},{"name":"AI工具教程与测评"},{"name":"开源项目与论文"},{"name":"行业融资与政策"}]},
+ {"type":"text","name":"来源"},
+ {"type":"text","name":"原文链接","style":{"type":"url"}},
+ {"type":"datetime","name":"发布时间","style":{"format":"yyyy-MM-dd HH:mm"}},
+ {"type":"select","name":"状态","multiple":false,"options":[{"name":"已发布"},{"name":"草稿"},{"name":"下架"}]},
+ {"type":"checkbox","name":"置顶"},
+ {"type":"text","name":"内容哈希"},
+ {"type":"text","name":"封面图","style":{"type":"url"}},
+ {"type":"number","name":"阅读数"}
+]
