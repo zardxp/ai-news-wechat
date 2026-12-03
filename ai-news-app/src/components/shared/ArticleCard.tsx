@@ -25,7 +25,7 @@ export function ArticleCard({ article, compact = false }: { article: Article; co
         </h3>
         {!compact && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone-600">{article.summary}</p>}
       </div>
-      <img src={coverUrl(article.category)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
+      <img src={coverUrl(article)} alt={article.cover_caption ?? article.title} loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
     </Link>
   );
 }

@@ -34,7 +34,7 @@ export default function HomePage() {
       {lead && (
         <section aria-label="本期重点" className="mt-6 grid gap-5 border-b border-stone-300 pb-6 lg:grid-cols-[1.85fr_1fr]">
           <Link to={`/a/${lead.id}`} className="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-sm bg-[#1c2735] p-5 text-white sm:p-7">
-            <img src={coverUrl(lead.category)} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <img src={coverUrl(lead)} alt={lead.cover_caption ?? lead.title} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/65 to-black/15" />
             <p className="text-xs font-semibold text-orange-200">{lead.category} · {readingMinutes(lead)} 分钟</p>
             <h2 className="mt-2 max-w-xl text-2xl font-black leading-tight group-hover:underline sm:text-4xl">{lead.title}</h2>

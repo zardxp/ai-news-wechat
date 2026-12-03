@@ -5,6 +5,8 @@ export type Article = {
   category: string;
   published_at: string;
   is_top: boolean;
+  cover?: string;
+  cover_caption?: string;
   sections: { heading: string; paragraphs: string[] }[];
   figure: { title: string; items: { label: string; text: string }[] };
   sources: string[];
@@ -38,8 +40,9 @@ export function dataUrl(path: string) {
   return `${BASE_PATH.replace(/\/$/, '')}${path}`;
 }
 
-export function coverUrl(category: string) {
-  return dataUrl(`/covers/${CATEGORY_SLUGS[category]}.webp`);
+export function coverUrl(article: Pick<Article, 'category' | 'cover'>) {
+  if (article.cover) return dataUrl(article.cover);
+  return dataUrl(`/covers/${CATEGORY_SLUGS[article.category]}.webp`);
 }
 
 export function readingMinutes(article: Article) {

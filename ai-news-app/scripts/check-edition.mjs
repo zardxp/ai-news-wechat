@@ -17,11 +17,25 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.edition) || !Number.isFinite(Date.parse(
 }
 
 const ids = new Set();
+const usedCovers = new Set();
 for (const article of edition.articles) {
-  const { id, title, summary, category, published_at, sections, figure, sources } = article;
+  const { id, title, summary, category, published_at, cover, cover_caption, sections, figure, sources } = article;
   if (!/^\d{8}-[a-z0-9-]+$/.test(id) || ids.has(id) || !text(title) || !text(summary)
     || !categories.has(category) || !Number.isFinite(Date.parse(published_at))) {
     invalid(`文章标识、栏目或基本信息无效：${id}`);
+  }
+  if (!text(cover) || !/^\/covers\/[a-z0-9/_-]+\.webp$/.test(cover)) {
+    invalid(`文章缺少有效的本地专属配图路径：${id}`);
+  }
+  if (usedCovers.has(cover)) {
+    invalid(`文章配图存在重复复用：${id} -> ${cover}`);
+  }
+  const coverFile = fileURLToPath(new URL(cover.replace(/^\//, ''), publicRoot));
+  if (!existsSync(coverFile)) {
+    invalid(`文章专属配图文件不存在：${id} -> ${cover}`);
+  }
+  if (cover_caption !== undefined && !text(cover_caption)) {
+    invalid(`文章图注不能为空：${id}`);
   }
   if (!Array.isArray(sections) || sections.length < 2 || !sections.every((section) =>
     text(section.heading) && Array.isArray(section.paragraphs) && section.paragraphs.length
@@ -33,10 +47,11 @@ for (const article of edition.articles) {
     invalid(`文章图解不完整：${id}`);
   }
   if (!Array.isArray(sources) || !sources.length || !sources.every(text) || !localOnly(article)
-    || 'url' in article || 'cover' in article) {
+    || 'url' in article) {
     invalid(`检查文章核验来源与站外链接：${id}`);
   }
   ids.add(id);
+  usedCovers.add(cover);
 }
 
 for (const slug of categories.values()) {

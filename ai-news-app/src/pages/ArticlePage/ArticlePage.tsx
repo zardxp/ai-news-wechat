@@ -56,15 +56,15 @@ export default function ArticlePage() {
             <p className="mt-4 text-lg leading-relaxed text-stone-700 sm:text-xl">{article.summary}</p>
           </header>
           <figure className="mt-6">
-            <img src={coverUrl(article.category)} alt="" className="aspect-[16/9] w-full rounded-sm object-cover" />
-            <figcaption className="mt-1.5 text-right text-xs text-stone-600">栏目配图 · AI 概念插图</figcaption>
+            <img src={coverUrl(article)} alt={article.cover_caption ?? article.title} className="aspect-[16/9] w-full rounded-sm object-cover" />
+            <figcaption className="mt-1.5 text-right text-xs text-stone-600">{article.cover_caption ?? '文章配图 · AI 概念插图'}</figcaption>
           </figure>
           <div className="mt-7 space-y-7">
             {article.sections.map(({ heading, paragraphs }, index) => (
               <section key={heading}>
                 <h2 className="mb-2.5 text-xl font-bold">{heading}</h2>
-                {paragraphs.map((paragraph) => <p key={paragraph} className="mb-3.5 text-[17px] leading-[1.9] text-stone-800">{paragraph}</p>)}
-                {index === 0 && (
+                {paragraphs.map((paragraph, pIndex) => <p key={`${heading}-${pIndex}`} className="mb-3.5 text-[17px] leading-[1.9] text-stone-800">{paragraph}</p>)}
+                {index === (article.sections.length >= 4 ? 1 : 0) && (
                   <figure className="mt-6 rounded-sm border border-stone-300 bg-[#efebe0] p-4 sm:p-5">
                     <figcaption className="text-sm font-bold">{article.figure.title}</figcaption>
                     <dl className="mt-3 grid gap-2 sm:grid-cols-3">
