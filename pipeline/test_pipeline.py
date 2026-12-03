@@ -60,7 +60,7 @@ class FeedTests(unittest.TestCase):
             {"_id": "draft", "状态": "草稿"},
         ]
         with tempfile.TemporaryDirectory() as directory, \
-                patch.object(sync, "APP_PUBLIC", directory), \
+                patch.object(sync, "LEGACY_EXPORT", directory), \
                 patch.object(sync, "list_records", side_effect=[rows, []]):
             sync.export()
             articles = json.loads((Path(directory) / "articles.json").read_text())["articles"]

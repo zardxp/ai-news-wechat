@@ -1,31 +1,20 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 
 export function SiteHeader() {
-  const navigate = useNavigate();
   return (
-    <header
-      className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur"
-      style={{ paddingTop: 'env(safe-area-inset-top)' }}
-    >
-      <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-3.5 sm:px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-violet-500 text-sm font-bold text-white shadow-sm">
-            AI
-          </span>
-          <span className="text-lg font-semibold tracking-tight">AI资讯</span>
-          <span className="hidden rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary sm:inline">
-            每日更新
-          </span>
+    <header className="sticky top-0 z-30 border-b border-stone-300 bg-[#f8f6ef]/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:h-16 sm:px-6">
+        <Link to="/" className="flex items-center gap-3 text-xl font-black tracking-tight" aria-label="Next AI 首页">
+          <span className="h-3 w-3 rotate-12 bg-[#b83b2b]" aria-hidden="true" />
+          Next AI
         </Link>
-        <button
-          type="button"
-          aria-label="搜索"
-          onClick={() => navigate('/search')}
-          className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
-        >
-          <Search className="h-5 w-5" />
-        </button>
+        <nav className="flex items-center gap-4 text-sm font-medium" aria-label="站点导航">
+          <Link to="/about" className="hover:text-[#9c3224]">关于</Link>
+          <Link to="/search" aria-label="搜索" className="grid h-10 w-10 place-items-center rounded-full border border-stone-300 hover:bg-white">
+            <Search className="h-4 w-4" />
+          </Link>
+        </nav>
       </div>
     </header>
   );

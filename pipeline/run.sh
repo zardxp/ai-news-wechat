@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# 同步 RSS、构建并提交妙搭发布：bash pipeline/run.sh
+# 校验原创期刊、构建并提交妙搭发布：bash pipeline/run.sh --publish
 set -euo pipefail
+
+if [ "${1:-}" != --publish ]; then
+  echo "Next AI 2.0 由审核完成的原创稿生成，发布入口为 bash pipeline/run.sh --publish"
+  exit 0
+fi
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_ID="${MIAODA_APP_ID:-app_17k2re49n4a}"
@@ -46,8 +51,6 @@ result = json.load(sys.stdin)
 if result.get("ok") is not True:
     sys.exit("无法读取妙搭应用：" + str(result.get("error")))'
 
-cd "$ROOT/pipeline"
-"$PYTHON" sync.py
 cd "$ROOT/ai-news-app"
 npm run build
 echo "构建完成"
@@ -59,7 +62,7 @@ data = result.get("data") or {}
 if result.get("ok") is not True or not data.get("release_id") or data.get("status") == "failed":
     sys.exit("提交发布失败：" + str(result.get("error") or data))
 print(data["release_id"])')
-echo "已提交发布 $release_id"
+echo "已提交 Next AI 发布 $release_id"
 
 status=""
 for ((attempt = 1; attempt <= 15; attempt++)); do

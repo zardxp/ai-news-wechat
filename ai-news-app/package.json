@@ -1,15 +1,16 @@
 {
-  "name": "miaoda-react-standard-webapp-app",
-  "version": "0.1.0",
+  "name": "next-ai",
+  "version": "2.0.0-preview.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run check:edition && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json",
     "lint": "concurrently npm:typecheck npm:lint:eslint",
-    "lint:eslint": "eslint src"
+    "lint:eslint": "eslint src",
+    "check:edition": "node scripts/check-edition.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "5.4.0",

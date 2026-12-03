@@ -30,8 +30,8 @@ def icon_data(path):
 def main():
     icons = APP_DIR / "public" / "icons"
     manifest = {
-        "name": "AI资讯",
-        "short_name": "AI资讯",
+        "name": "Next AI",
+        "short_name": "Next AI",
         "lang": "zh-CN",
         "id": DEFAULT_URL,
         "start_url": DEFAULT_URL,

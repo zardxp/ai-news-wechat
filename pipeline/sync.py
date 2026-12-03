@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""AI资讯 同步脚本：读多维表格来源 → 抓取 RSS → 过滤/分类/去重 → 写回多维表格 → 导出前台 JSON。
+"""AI资讯 同步脚本：读多维表格来源 → 抓取 RSS → 过滤/分类/去重 → 写回多维表格 → 导出旧版 JSON 到 .state/legacy-export。
 
 用法：
   python3 sync.py            # 全量同步 + 导出
-  python3 sync.py --export   # 仅从多维表格导出前台 JSON
+  python3 sync.py --export   # 仅从多维表格导出旧版 JSON 到 .state/legacy-export
 依赖：lark-cli（已登录）、feedparser、python-dateutil
 """
 import hashlib
@@ -24,7 +24,7 @@ from dateutil import parser as dateparser
 
 BASE = "GZwZbPvxMavWjLsLxPvcyYtunob"
 HERE = os.path.dirname(os.path.abspath(__file__))
-APP_PUBLIC = os.path.join(HERE, "..", "ai-news-app", "public", "data")
+LEGACY_EXPORT = os.path.join(HERE, ".state", "legacy-export")
 
 CATEGORIES = ["大模型·产品动态", "AI工具教程与测评", "开源项目与论文", "行业融资与政策"]
 
@@ -348,7 +348,7 @@ def export():
         "articles": ordered,
         "sources": sources,
     }
-    out = os.path.join(APP_PUBLIC, "articles.json")
+    out = os.path.join(LEGACY_EXPORT, "articles.json")
     write_json(out, data)
     print(f"[export] 文章 {len(ordered)} 篇 → {out}")
 

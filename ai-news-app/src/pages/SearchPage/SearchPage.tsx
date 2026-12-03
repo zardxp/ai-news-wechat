@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { categoryOf, highlight } from '@/lib/data';
+import { highlight } from '@/lib/data';
 import { CategoryBadge } from '@/components/shared/ArticleCard';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
 
-const HOT = ['OpenAI', '大模型', '智能体', 'DeepSeek', '开源', '融资'];
+const HOT = ['Gemini', '智能体', '机器人', '开源', '算力'];
 const RESULT_LIMIT = 60;
 
 export default function SearchPage() {
@@ -33,7 +33,9 @@ export default function SearchPage() {
       .map((article) => {
         const titleMatch = article.title.toLowerCase().includes(keyword);
         const summaryMatch = article.summary.toLowerCase().includes(keyword);
-        return { article, score: Number(titleMatch) * 2 + Number(summaryMatch) };
+        const bodyMatch = article.sections.some(({ heading, paragraphs }) =>
+          [heading, ...paragraphs].some((text) => text.toLowerCase().includes(keyword)));
+        return { article, score: Number(titleMatch) * 4 + Number(summaryMatch) * 2 + Number(bodyMatch) };
       })
       .filter((result) => result.score > 0)
       .sort((a, b) => b.score - a.score);
@@ -54,7 +56,8 @@ export default function SearchPage() {
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="搜索标题或摘要，如「智能体」「GPT」"
+            aria-label="搜索文章"
+            placeholder="搜索标题和正文"
             className="h-11 w-full rounded-full border border-border bg-card pl-9 pr-9 text-sm outline-none transition placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/20"
           />
           {input && (
@@ -113,11 +116,10 @@ export default function SearchPage() {
             {results.slice(0, RESULT_LIMIT).map(({ article: a }) => (
               <Link key={a.id} to={`/a/${a.id}`} className="block rounded-2xl border border-border/70 bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                 <div className="mb-1.5 flex items-center gap-2">
-                  <CategoryBadge name={categoryOf(a)} />
-                  <span className="text-xs text-muted-foreground">{a.source}</span>
+                  <CategoryBadge name={a.category} />
                 </div>
                 <Hit text={a.title} q={q} className="font-semibold leading-snug" />
-                <Hit text={a.summary} q={q} className="mt-1 text-sm leading-relaxed text-muted-foreground" />
+                <Hit text={[a.summary, ...a.sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs])].find((text) => text.toLowerCase().includes(q.toLowerCase())) ?? a.summary} q={q} className="mt-1 text-sm leading-relaxed text-muted-foreground" />
               </Link>
             ))}
           </section>
@@ -132,7 +134,8 @@ function Hit({ text, q, className }: { text: string; q: string; className?: stri
   if (typeof h === 'string') return <p className={`line-clamp-2 ${className ?? ''}`}>{h}</p>;
   return (
     <p className={`line-clamp-2 ${className ?? ''}`}>
-      {h.before}
+      {h.before.length > 24 && '…'}
+      {h.before.slice(-24)}
       <mark className="rounded bg-primary/15 px-0.5 text-primary">{h.hit}</mark>
       {h.after}
     </p>

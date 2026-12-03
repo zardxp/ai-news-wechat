@@ -1,105 +1,27 @@
-# 项目技术规范
+# Next AI
 
-## 技术栈
+Next AI 是 AI 资讯日刊。试刊版本与更新记录见 [更新日志](CHANGELOG.md)，采编与版本计划见 [2.0 计划](../NEXT-AI-2.0.md)。
 
-- 前端: React 19 + TypeScript
-- 样式: Tailwind CSS v4
-- UI 组件: shadcn/ui `import { Button } from "@/components/ui/button";`
-- 图标: lucide-react `import { SearchIcon } from "lucide-react";`
-- 图表: echarts-for-react `import ReactECharts from "echarts-for-react";`
-- 动画: framer-motion `import { motion } from "framer-motion";`
-- 路由: react-router-dom `import { Link, useNavigate } from "react-router-dom";`
+## 本地预览
 
----
+在本目录执行以下命令。
 
-## 目录结构
-
-```
-src/
-├── index.tsx            # 入口（勿修改）
-├── app.tsx              # 路由配置（仅在 <Routes> 内增删 <Route>）
-├── index.css            # 全局样式 + 主题变量
-├── components/          # 基础 UI 组件（禁止存放业务组件）
-│   ├── layout.tsx       # 全局布局容器（含 <Outlet />）
-│   └── ui/              # shadcn/ui 内置组件（勿修改）
-├── pages/               # 页面模块（每个页面一个目录）
-│   ├── <PageName>/      # 页面目录示例
-│   │   ├── PageName.tsx        # 页面入口文件与目录同名
-│   │   └── components/         # 页面专属组件
-│   └── NotFoundPage/
-│       └── NotFoundPage.tsx
-├── hooks/               # 自定义 Hooks
-└── lib/                 # 工具函数（cn() 等）
-
-public/                  # 静态资源（dev server 原样服务；构建后随 dist/output 同源部署）
+```bash
+npm ci
+npm run dev
 ```
 
----
+浏览器打开 Vite 输出的地址。试刊包括 20 篇站内全文、五个栏目、正文搜索和版本更新日志。
 
-## 模板初始状态
+## 内容与构建
 
-- `app.tsx` 首页路由指向 `pages/HomePage`（占位欢迎页）
-- 开发时将 `HomePage` 替换为业务首页，或在 `pages/` 下创建新页面并调整 `index` 路由
-- `layout.tsx` 为空壳容器（仅 `<Outlet />`），需根据需求实现导航和布局
+期刊文件为 `public/data/articles.json`，栏目插图存于 `public/covers/`。新版作者按栏目提交标题、导语、正文、图解和核验来源名称。每期附一份 GitHub 核验记录。运行 `npm run check:edition` 检查期刊结构、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。
 
----
+妙搭构建需要正确的应用路由前缀。要在本地预览同一份产物，可运行以下命令。
 
-## 禁止修改的文件
-
-| 文件 | 原因 |
-|------|------|
-| `src/index.tsx` | Provider 层级 + 样式引入，由模板管理 |
-| `src/components/ui/*` | shadcn/ui 内置组件，版本锁定 |
-
----
-
-## 文件放置规则
-
-| 内容类型 | 放置位置 |
-|---------|---------|
-| 新页面 | `src/pages/<PageName>/PageName.tsx` |
-| 页面专属组件 | `src/pages/<PageName>/components/` |
-| 自定义 Hooks | `src/hooks/` |
-| 工具函数 | `src/lib/` |
-| 静态数据文件 | `public/data/` |
-| 静态图片 | `public/images/` |
-
----
-
-## 导入路径
-
-```typescript
-// @/ 别名 → src/
-import { cn } from "@/lib/utils";
-import { useIsMobile } from "@/hooks/use-mobile";
-
-// public/ 下的静态资源通过 URL 引用（dev 与线上同源）
-// <img src="/images/hero.png" />  fetch("/data/config.json")
+```bash
+MIAODA_CLIENT_BASE_PATH=/app/app_17k2re49n4a npm run build
+MIAODA_CLIENT_BASE_PATH=/app/app_17k2re49n4a npm run preview
 ```
 
----
-
-## 路由配置
-
-- 新增页面需在 `src/app.tsx` 的 `<Routes>` 内注册 `<Route>`
-- `BrowserRouter` 已在 `index.tsx` 中配置，`app.tsx` 中**禁止**再包裹 Router
-
----
-
-## 主题变量
-
-主题色定义在 `src/index.css`，通过 `:root` CSS 变量 + `@theme inline` 注册到 Tailwind。
-
-| 用途 | Tailwind 类 | CSS 变量 |
-|------|------------|----------|
-| 页面背景 | `bg-background` | `--background` |
-| 主文本 | `text-foreground` | `--foreground` |
-| 卡片背景 | `bg-card` | `--card` |
-| 次要文本 | `text-muted-foreground` | `--muted-foreground` |
-| 主色 | `bg-primary` / `text-primary` | `--primary` |
-| 强调色 | `bg-accent` | `--accent` |
-| 边框 | `border-border` | `--border` |
-| 危险色 | `text-destructive` | `--destructive` |
-| 图表色 | `bg-chart-1` ~ `bg-chart-5` | `--chart-1` ~ `--chart-5` |
-
-HSL 格式使用**空格分隔**：`--primary: hsl(150 60% 40%);`
+经审核的稿件在原妙搭云主机上可以通过 `bash pipeline/run.sh --publish` 发布。此命令从仓库根目录运行。旧版 RSS 导出写入 `pipeline/.state/legacy-export/`。上线切换时需要停掉原聚合定时任务。

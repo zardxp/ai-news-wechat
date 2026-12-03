@@ -3,79 +3,75 @@ export type Article = {
   title: string;
   summary: string;
   category: string;
-  source: string;
-  url: string;
   published_at: string;
-  cover: string;
   is_top: boolean;
-  views: number;
+  sections: { heading: string; paragraphs: string[] }[];
+  figure: { title: string; items: { label: string; text: string }[] };
+  sources: string[];
 };
 
 export type Feed = {
+  edition: string;
   generated_at: string;
-  categories: string[];
   articles: Article[];
-  sources: { name: string; url: string }[];
 };
 
-const BASE_PATH = (import.meta.env as Record<string, string | undefined>).MIAODA_CLIENT_BASE_PATH ?? '/';
+export const CATEGORIES = [
+  { name: '模型前线', slug: 'models', description: '新模型、能力变化与可用边界' },
+  { name: '工具实战', slug: 'tools', description: '个人和团队用得上的 AI 工作流' },
+  { name: '研究与开源', slug: 'research', description: '拆解论文、评测、开源项目与证据' },
+  { name: '算力与商业', slug: 'infrastructure', description: '芯片、基础设施、交易与投入产出' },
+  { name: '政策与治理', slug: 'governance', description: '政策规则、治理实践与社会影响' },
+] as const;
+
+export const CATEGORY_SLUGS: Record<string, string> = Object.fromEntries(
+  CATEGORIES.map(({ name, slug }) => [name, slug]),
+);
+
+export const SLUG_TO_CATEGORY: Record<string, string> = Object.fromEntries(
+  CATEGORIES.map(({ name, slug }) => [slug, name]),
+);
+
+const BASE_PATH = import.meta.env.MIAODA_CLIENT_BASE_PATH ?? '/';
 
 export function dataUrl(path: string) {
   return `${BASE_PATH.replace(/\/$/, '')}${path}`;
+}
+
+export function coverUrl(category: string) {
+  return dataUrl(`/covers/${CATEGORY_SLUGS[category]}.webp`);
+}
+
+export function readingMinutes(article: Article) {
+  const count = article.sections.reduce((total, { paragraphs }) => total + paragraphs.join('').length, 0);
+  return Math.max(1, Math.ceil(count / 360));
+}
+
+export function formatDate(date: string) {
+  return new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric',
+  }).format(new Date(date));
 }
 
 let cache: Promise<Feed> | null = null;
 
 export function loadFeed(): Promise<Feed> {
   if (!cache) {
-    cache = fetch(dataUrl('/data/articles.json'), { cache: 'no-cache' }).then((r) => {
-      if (!r.ok) throw new Error(`加载失败 (${r.status})`);
-      return r.json() as Promise<Feed>;
-    });
-    cache.catch(() => {
+    cache = fetch(dataUrl('/data/articles.json'), { cache: 'no-cache' }).then(async (response) => {
+      if (!response.ok) throw new Error(`加载失败 (${response.status})`);
+      const data = await response.json() as Feed;
+      if (!data.edition || !Array.isArray(data.articles)) throw new Error('资讯期刊格式无效');
+      return data;
+    }).catch((error) => {
       cache = null;
+      throw error;
     });
   }
   return cache;
 }
 
-export const CATEGORY_SLUGS: Record<string, string> = {
-  '大模型·产品动态': 'models',
-  'AI工具教程与测评': 'tools',
-  '开源项目与论文': 'opensource',
-  '行业融资与政策': 'policy',
-};
-
-export const SLUG_TO_CATEGORY = Object.fromEntries(
-  Object.entries(CATEGORY_SLUGS).map(([k, v]) => [v, k]),
-);
-
-export function relTime(iso: string): string {
-  const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return '';
-  const diff = Date.now() - t;
-  const m = 60_000, h = 3_600_000, d = 86_400_000;
-  if (diff < m) return '刚刚';
-  if (diff < h) return `${Math.floor(diff / m)} 分钟前`;
-  if (diff < d) return `${Math.floor(diff / h)} 小时前`;
-  if (diff < 7 * d) return `${Math.floor(diff / d)} 天前`;
-  const dt = new Date(iso);
-  return `${dt.getMonth() + 1}-${String(dt.getDate()).padStart(2, '0')}`;
-}
-
-export function isToday(iso: string): boolean {
-  const a = new Date(iso), b = new Date();
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
-
-export function categoryOf(a: Article) {
-  return a.category || '大模型·产品动态';
-}
-
-export function highlight(text: string, q: string) {
-  const query = q.trim();
-  if (!query) return text;
+export function highlight(text: string, query: string) {
   const i = text.toLowerCase().indexOf(query.toLowerCase());
-  if (i < 0) return text;
+  if (!query || i < 0) return text;
   return { before: text.slice(0, i), hit: text.slice(i, i + query.length), after: text.slice(i + query.length) };
 }

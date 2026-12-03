@@ -1,8 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { Article, SLUG_TO_CATEGORY, categoryOf, isToday } from '@/lib/data';
-import { ArticleCard } from '@/components/shared/ArticleCard';
+import { SLUG_TO_CATEGORY, coverUrl, formatDate, readingMinutes } from '@/lib/data';
+import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 
 const PAGE = 20;
@@ -11,127 +11,74 @@ export default function HomePage() {
   const { feed, error, loading } = useFeed();
   const [params] = useSearchParams();
   const cat = params.get('cat') ?? '';
-  const categoryName = Object.hasOwn(SLUG_TO_CATEGORY, cat) ? SLUG_TO_CATEGORY[cat] : null;
-
-  let list = feed?.articles ?? [];
-  if (categoryName) list = list.filter((a) => categoryOf(a) === categoryName);
-  const requestedCount = Number(params.get('n'));
-  const showCount = Number.isSafeInteger(requestedCount) && requestedCount >= PAGE
-    ? Math.min(requestedCount, list.length)
-    : PAGE;
-  const visible = list.slice(0, showCount);
-
-  // 今日快讯：今天发布的，按时间倒序取 3 条
-  const hero = categoryName ? [] : (feed?.articles ?? [])
-    .filter((a) => isToday(a.published_at))
-    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
-    .slice(0, 3);
-  const counts = new Map<string, number>();
-  for (const article of feed?.articles ?? []) {
-    const category = categoryOf(article);
-    counts.set(category, (counts.get(category) ?? 0) + 1);
-  }
-
-  const moreParams = new URLSearchParams(params);
-  moreParams.set('n', String(showCount + PAGE));
+  const category = Object.hasOwn(SLUG_TO_CATEGORY, cat) ? SLUG_TO_CATEGORY[cat] : null;
+  const articles = feed?.articles ?? [];
+  const list = category ? articles.filter((article) => article.category === category) : articles;
+  const featured = category ? [] : articles.filter((article) => article.is_top);
+  const visible = featured.length ? list.filter((article) => !article.is_top) : list;
+  const [lead, ...highlights] = featured;
+  const requested = Number(params.get('n'));
+  const count = Number.isSafeInteger(requested) && requested >= PAGE ? requested : PAGE;
+  const more = new URLSearchParams(params);
+  more.set('n', String(count + PAGE));
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-3.5 pb-6 pt-3 sm:px-4 sm:pt-4">
-      {hero.length > 0 && (
-        <section className="mb-4 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 text-white shadow-lg sm:mb-5">
-          <div className="flex items-center gap-2 px-3.5 pt-3.5 text-[11px] font-medium tracking-wide text-indigo-200 sm:px-4 sm:pt-4 sm:text-xs">
-            <Zap className="h-3.5 w-3.5 shrink-0" /> 今日 AI 快讯 ·{' '}
-            {new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' })}
-          </div>
-          <div className="divide-y divide-white/10">
-            {hero.map((a, i) => (
-              <Link key={a.id} to={`/a/${a.id}`} className="flex items-baseline gap-2.5 px-3.5 py-2.5 transition active:bg-white/10 sm:gap-3 sm:px-4 sm:py-3 sm:hover:bg-white/5">
-                <span className="shrink-0 text-xl font-bold tabular-nums leading-none text-indigo-300/80 sm:text-2xl">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="min-w-0">
-                  <h2 className="line-clamp-2 text-sm font-semibold leading-snug sm:text-[15px]">{a.title}</h2>
-                  <p className="mt-1 truncate text-[11px] text-indigo-200/80 sm:text-xs">
-                    {a.source} · {categoryOf(a)}
-                  </p>
-                </div>
+    <main className="mx-auto w-full max-w-5xl px-4 pb-8 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-2 pb-5 pt-7 sm:pt-10">
+        <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{category ?? 'AI 资讯日刊'}</h1>
+        {feed && <time dateTime={feed.edition} className="pb-1 text-sm text-stone-600">{formatDate(feed.edition)}</time>}
+      </div>
+      <CategoryTabs category={category} />
+      {error && <div className="mt-6"><ErrorBox message={error} /></div>}
+      {loading && <div className="mt-6 grid gap-4 sm:grid-cols-2">{Array.from({ length: 4 }, (_, i) => <CardSkeleton key={i} />)}</div>}
+      {lead && (
+        <section aria-label="本期重点" className="mt-6 grid gap-5 border-b border-stone-300 pb-6 lg:grid-cols-[1.85fr_1fr]">
+          <Link to={`/a/${lead.id}`} className="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-sm bg-[#1c2735] p-5 text-white sm:p-7">
+            <img src={coverUrl(lead.category)} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/65 to-black/15" />
+            <p className="text-xs font-semibold text-orange-200">{lead.category} · {readingMinutes(lead)} 分钟</p>
+            <h2 className="mt-2 max-w-xl text-2xl font-black leading-tight group-hover:underline sm:text-4xl">{lead.title}</h2>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-stone-100 sm:text-base">{lead.summary}</p>
+          </Link>
+          <div className="flex flex-col justify-center divide-y divide-stone-300">
+            {highlights.map((article) => (
+              <Link key={article.id} to={`/a/${article.id}`} className="group py-4 first:pt-0 last:pb-0">
+                <div className="mb-1 text-xs"><CategoryBadge name={article.category} /></div>
+                <h2 className="text-lg font-bold leading-snug group-hover:text-[#9c3224]">{article.title}</h2>
+                <p className="mt-1 text-sm leading-6 text-stone-600">{article.summary}</p>
               </Link>
             ))}
           </div>
         </section>
       )}
-
-      <CategoryTabs category={categoryName} />
-
-      <div className="mt-3 flex items-center justify-between px-1 text-xs text-muted-foreground">
-        <span>
-          {categoryName ? `栏目：${categoryName}` : '最新资讯'} · 共 {list.length} 条
-        </span>
-        {!categoryName && feed && (
-          <span className="hidden gap-3 sm:flex">
-            {feed.categories.map((c) => (
-              <span key={c}>
-                {c.replace(/·.*/, '')} {counts.get(c) ?? 0}
-              </span>
-            ))}
-          </span>
-        )}
-      </div>
-
-      <section className="mt-3 flex flex-col gap-3">
-        {loading && Array.from({ length: 5 }).map((_, i) => <CardSkeleton key={i} />)}
-        {error && <ErrorBox message={error} />}
-        {!loading && !error && visible.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-            该栏目暂无内容，稍后再来看看。
+      {!loading && !error && (
+        <section className="mt-7">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <h2 className="text-xl font-bold">{category ? '栏目文章' : '本期文章'}</h2>
+            <span className="text-xs text-stone-600">共 {list.length} 篇</span>
           </div>
-        )}
-        {visible.map((a: Article) => (
-          <ArticleCard key={a.id} article={a} />
-        ))}
-      </section>
-
-      {showCount < list.length && (
-        <div className="mt-5 text-center">
-          <Link
-            to={`?${moreParams.toString()}`}
-            className="inline-flex rounded-full border border-border bg-card px-6 py-2 text-sm font-medium text-foreground transition hover:border-primary/50 hover:text-primary"
-          >
-            加载更多（还有 {list.length - showCount} 条）
-          </Link>
-        </div>
+          {list.length === 0 && <p className="text-sm text-stone-600">这个栏目暂时没有文章。</p>}
+          <div className="grid gap-x-7 gap-y-5 sm:grid-cols-2">
+            {visible.slice(0, count).map((article) => <ArticleCard key={article.id} article={article} />)}
+          </div>
+          {count < visible.length && (
+            <Link to={`?${more.toString()}`} className="mt-5 inline-flex items-center gap-2 font-medium text-[#9c3224]">加载更多 <ArrowRight className="h-4 w-4" /></Link>
+          )}
+        </section>
       )}
     </main>
   );
 }
 
 export function CardSkeleton() {
-  return (
-    <div className="flex gap-3 rounded-2xl border border-border/70 bg-card p-4">
-      <div className="flex-1 space-y-2.5">
-        <div className="h-4 w-16 animate-pulse rounded bg-muted" />
-        <div className="h-5 w-11/12 animate-pulse rounded bg-muted" />
-        <div className="h-4 w-full animate-pulse rounded bg-muted" />
-        <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-      </div>
-      <div className="h-20 w-20 animate-pulse rounded-xl bg-muted" />
-    </div>
-  );
+  return <div className="h-24 animate-pulse rounded-sm bg-stone-200" aria-hidden="true" />;
 }
 
 export function ErrorBox({ message }: { message: string }) {
   return (
-    <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-sm text-destructive">
-      内容加载失败：{message}
-      <div className="mt-3">
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-full bg-destructive px-4 py-1.5 text-xs font-medium text-white"
-        >
-          重新加载
-        </button>
-      </div>
+    <div role="alert" className="rounded-sm border border-red-300 bg-red-50 p-5 text-sm text-red-900">
+      内容加载失败（{message}）
+      <button type="button" onClick={() => window.location.reload()} className="ml-3 font-bold underline">重新加载</button>
     </div>
   );
 }
