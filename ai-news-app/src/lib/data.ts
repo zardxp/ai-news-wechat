@@ -1,3 +1,16 @@
+export type SectionImage = {
+  src: string;
+  caption: string;
+  alt?: string;
+};
+
+export type ArticleSection = {
+  heading: string;
+  paragraphs: string[];
+  callout?: string;
+  image?: SectionImage;
+};
+
 export type Article = {
   id: string;
   title: string;
@@ -7,7 +20,7 @@ export type Article = {
   is_top: boolean;
   cover?: string;
   cover_caption?: string;
-  sections: { heading: string; paragraphs: string[] }[];
+  sections: ArticleSection[];
   figure: { title: string; items: { label: string; text: string }[] };
   sources: string[];
 };

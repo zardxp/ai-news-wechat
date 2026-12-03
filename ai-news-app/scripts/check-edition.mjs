@@ -18,6 +18,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.edition) || !Number.isFinite(Date.parse(
 
 const ids = new Set();
 const usedCovers = new Set();
+const usedInlineImages = new Set();
 for (const article of edition.articles) {
   const { id, title, summary, category, published_at, cover, cover_caption, sections, figure, sources } = article;
   if (!/^\d{8}-[a-z0-9-]+$/.test(id) || ids.has(id) || !text(title) || !text(summary)
@@ -41,6 +42,33 @@ for (const article of edition.articles) {
     text(section.heading) && Array.isArray(section.paragraphs) && section.paragraphs.length
       && section.paragraphs.every(text))) {
     invalid(`文章缺少完整正文：${id}`);
+  }
+  let inlineCount = 0;
+  for (const section of sections) {
+    if (section.callout !== undefined && !text(section.callout)) {
+      invalid(`章节划重点不能为空：${id}`);
+    }
+    if (section.image !== undefined) {
+      const { src, caption, alt } = section.image ?? {};
+      if (!text(src) || !/^\/images\/inline\/[a-z0-9/_-]+\.webp$/.test(src) || !text(caption)) {
+        invalid(`文内插图路径或图注无效：${id}`);
+      }
+      if (alt !== undefined && !text(alt)) {
+        invalid(`文内插图替代说明不能为空：${id}`);
+      }
+      if (usedInlineImages.has(src)) {
+        invalid(`文内插图存在重复复用：${id} -> ${src}`);
+      }
+      const imgFile = fileURLToPath(new URL(src.replace(/^\//, ''), publicRoot));
+      if (!existsSync(imgFile)) {
+        invalid(`文内插图文件不存在：${id} -> ${src}`);
+      }
+      usedInlineImages.add(src);
+      inlineCount += 1;
+    }
+  }
+  if (inlineCount < 3) {
+    invalid(`文章文内插图数量不足（需至少 3 张）：${id} 当前 ${inlineCount} 张`);
   }
   if (!figure || !text(figure.title) || !Array.isArray(figure.items) || figure.items.length !== 3
     || !figure.items.every((item) => text(item.label) && text(item.text))) {

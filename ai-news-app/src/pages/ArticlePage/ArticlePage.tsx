@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Share2 } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { coverUrl, formatDate, readingMinutes } from '@/lib/data';
+import { coverUrl, dataUrl, formatDate, readingMinutes } from '@/lib/data';
 import { copyText, showToast } from '@/lib/clipboard';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
@@ -59,18 +59,41 @@ export default function ArticlePage() {
             <img src={coverUrl(article)} alt={article.cover_caption ?? article.title} className="aspect-[16/9] w-full rounded-sm object-cover" />
             <figcaption className="mt-1.5 text-right text-xs text-stone-600">{article.cover_caption ?? '文章配图 · AI 概念插图'}</figcaption>
           </figure>
-          <div className="mt-7 space-y-7">
-            {article.sections.map(({ heading, paragraphs }, index) => (
+          <div className="mt-8 space-y-9">
+            {article.sections.map(({ heading, paragraphs, callout, image }, index) => (
               <section key={heading}>
-                <h2 className="mb-2.5 text-xl font-bold">{heading}</h2>
-                {paragraphs.map((paragraph, pIndex) => <p key={`${heading}-${pIndex}`} className="mb-3.5 text-[17px] leading-[1.9] text-stone-800">{paragraph}</p>)}
+                <div className="mb-3 flex items-baseline gap-2.5 border-b border-stone-200/90 pb-2">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#b83b2b]">{String(index + 1).padStart(2, '0')}</span>
+                  <h2 className="text-xl font-extrabold leading-snug text-stone-950 sm:text-2xl">{heading}</h2>
+                </div>
+                {callout && (
+                  <blockquote className="mb-4 rounded-r-sm border-l-[3px] border-[#b83b2b] bg-[#f4efe4] px-4 py-3 text-[15px] font-medium leading-7 text-stone-800">
+                    {callout}
+                  </blockquote>
+                )}
+                {paragraphs.map((paragraph, pIndex) => (
+                  <p key={`${heading}-${pIndex}`} className="mb-4 text-[17px] leading-[1.9] text-stone-800">{paragraph}</p>
+                ))}
+                {image && (
+                  <figure className="my-6 overflow-hidden rounded-sm border border-stone-300/90 bg-white shadow-[0_2px_10px_rgba(28,25,23,0.05)]">
+                    <img
+                      src={dataUrl(image.src)}
+                      alt={image.alt ?? image.caption}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <figcaption className="border-t border-stone-200 bg-[#faf7f0] px-3.5 py-2 text-center text-xs leading-5 text-stone-600">
+                      {image.caption}
+                    </figcaption>
+                  </figure>
+                )}
                 {index === (article.sections.length >= 4 ? 1 : 0) && (
                   <figure className="mt-6 rounded-sm border border-stone-300 bg-[#efebe0] p-4 sm:p-5">
-                    <figcaption className="text-sm font-bold">{article.figure.title}</figcaption>
-                    <dl className="mt-3 grid gap-2 sm:grid-cols-3">
+                    <figcaption className="text-sm font-bold text-stone-950">{article.figure.title}</figcaption>
+                    <dl className="mt-3 grid gap-2.5 sm:grid-cols-3">
                       {article.figure.items.map(({ label, text }) => (
-                        <div key={label} className="border-l-2 border-[#b83b2b] bg-white/70 px-3 py-2.5">
-                          <dt className="font-bold">{label}</dt>
+                        <div key={label} className="border-l-2 border-[#b83b2b] bg-white/80 px-3 py-2.5">
+                          <dt className="font-bold text-stone-950">{label}</dt>
                           <dd className="mt-1 text-sm leading-6 text-stone-700">{text}</dd>
                         </div>
                       ))}
