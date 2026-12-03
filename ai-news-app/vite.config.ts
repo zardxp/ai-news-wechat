@@ -104,10 +104,10 @@ function collectRoutePaths(srcDir: string): string[] {
   return [...paths];
 }
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   plugins: [react(), tailwindcss(), miaodaOutputPlugin(), sparkJsonPlugin()],
   // 生产构建：JS/CSS 引用带 CDN 前缀（无 CDN 时退回 base path）；dev 恒为 /
-  base: command === 'build' ? cdnPrefix || basePath : '/',
+  base: isPreview ? basePath : command === 'build' ? cdnPrefix || basePath : '/',
   define: {
     // 路由 basename 与资源前缀解耦，单独注入
     'import.meta.env.MIAODA_CLIENT_BASE_PATH': JSON.stringify(basePath),
@@ -118,6 +118,6 @@ export default defineConfig(({ command }) => ({
     },
   },
   build: {
-    outDir: 'dist/client',
+    outDir: isPreview ? 'dist/output' : 'dist/client',
   },
 }));

@@ -52,14 +52,38 @@ cd "$ROOT/ai-news-app"
 npm run build
 echo "构建完成"
 
-release=$(lark-cli apps +deploy --app-id "$APP_ID" --as user --skip-build --no-verify --format json |
+release_id=$(lark-cli apps +deploy --app-id "$APP_ID" --as user --skip-build --no-verify --format json |
   "$PYTHON" -c 'import json, sys
 result = json.load(sys.stdin)
 data = result.get("data") or {}
 if result.get("ok") is not True or not data.get("release_id") or data.get("status") == "failed":
     sys.exit("提交发布失败：" + str(result.get("error") or data))
-print(json.dumps({key: data.get(key) for key in ("release_id", "status")}, ensure_ascii=False))')
-echo "已提交发布 $release"
+print(data["release_id"])')
+echo "已提交发布 $release_id"
+
+status=""
+for ((attempt = 1; attempt <= 15; attempt++)); do
+  if status=$(lark-cli apps +release-get --app-id "$APP_ID" --release-id "$release_id" --as user --format json |
+    "$PYTHON" -c 'import json, sys
+result = json.load(sys.stdin)
+if result.get("ok") is not True:
+    sys.exit("无法查询发布状态：" + str(result.get("error")))
+data = result["data"]
+if data["status"] == "failed" and data.get("error_logs"):
+    print(json.dumps(data["error_logs"], ensure_ascii=False), file=sys.stderr)
+print(data["status"])'); then
+    case "$status" in
+      finished) break ;;
+      failed) echo "发布失败 $release_id"; exit 1 ;;
+    esac
+  fi
+  if ((attempt < 15)); then sleep 20; fi
+done
+if [ "$status" != finished ]; then
+  echo "等待发布结果超时 $release_id"
+  exit 1
+fi
+echo "发布完成 $release_id"
 
 # 自动备份本次生成的数据，手动运行 sync_github.sh 仍可备份源码。
 bash "$ROOT/sync_github.sh" --articles-only "资讯数据同步：$(date '+%Y-%m-%d %H:%M')" || echo "GitHub 同步失败"
