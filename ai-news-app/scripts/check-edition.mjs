@@ -48,13 +48,17 @@ for (const article of edition.articles) {
     if (section.callout !== undefined && !text(section.callout)) {
       invalid(`章节划重点不能为空：${id}`);
     }
-    if (section.image !== undefined) {
-      const { src, caption, alt } = section.image ?? {};
+    const secImgs = Array.isArray(section.images) ? section.images : (section.image ? [section.image] : []);
+    for (const img of secImgs) {
+      const { src, caption, alt, after_paragraph } = img ?? {};
       if (!text(src) || !/^\/images\/inline\/[a-z0-9/_-]+\.webp$/.test(src) || !text(caption)) {
         invalid(`文内插图路径或图注无效：${id}`);
       }
       if (alt !== undefined && !text(alt)) {
         invalid(`文内插图替代说明不能为空：${id}`);
+      }
+      if (after_paragraph !== undefined && (!Number.isInteger(after_paragraph) || after_paragraph < 0 || after_paragraph >= section.paragraphs.length)) {
+        invalid(`文内插图段落位置无效：${id} -> ${after_paragraph}`);
       }
       if (usedInlineImages.has(src)) {
         invalid(`文内插图存在重复复用：${id} -> ${src}`);

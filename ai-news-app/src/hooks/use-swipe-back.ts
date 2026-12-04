@@ -80,6 +80,7 @@ export function useSwipeBack() {
     };
 
     const onStart = (e: TouchEvent) => {
+      if (document.body.dataset.lightboxOpen === 'true') return reset();
       if (e.touches.length !== 1) return reset();
       const t = e.touches[0];
       if (t.clientX > EDGE) return reset();

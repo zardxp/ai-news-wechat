@@ -2,6 +2,8 @@ export type SectionImage = {
   src: string;
   caption: string;
   alt?: string;
+  /** 可选：插入在该章节第几段（0 为首段）之后；缺省则排在章节末尾 */
+  after_paragraph?: number;
 };
 
 export type ArticleSection = {
@@ -9,7 +11,13 @@ export type ArticleSection = {
   paragraphs: string[];
   callout?: string;
   image?: SectionImage;
+  images?: SectionImage[];
 };
+
+export function sectionImages(section: ArticleSection): SectionImage[] {
+  if (Array.isArray(section.images) && section.images.length > 0) return section.images;
+  return section.image ? [section.image] : [];
+}
 
 export type Article = {
   id: string;
