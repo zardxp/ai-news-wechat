@@ -75,7 +75,7 @@ export default function ArticlePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-5 pt-4 sm:px-6">
       <div className="mb-5 flex items-center justify-between">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-[#9c3224]"><ArrowLeft className="h-4 w-4" /> 本期首页</Link>
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-[#9c3224]"><ArrowLeft className="h-4 w-4" /> 资讯首页</Link>
         {article && <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-sm hover:bg-white"><Share2 className="h-4 w-4" /> 分享</button>}
       </div>
       {loading && <CardSkeleton />}
@@ -88,6 +88,9 @@ export default function ArticlePage() {
               <CategoryBadge name={article.category} />
               <span>·</span>
               <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
+              {article.updated_at && (
+                <span>· 更新于 <time dateTime={article.updated_at}>{formatDate(article.updated_at)}</time></span>
+              )}
               <span>· {readingMinutes(article)} 分钟</span>
             </div>
             <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl">{article.title}</h1>

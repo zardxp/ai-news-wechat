@@ -25,6 +25,7 @@ export type Article = {
   summary: string;
   category: string;
   published_at: string;
+  updated_at?: string;
   is_top: boolean;
   cover?: string;
   cover_caption?: string;
@@ -77,6 +78,14 @@ export function formatDate(date: string) {
   }).format(new Date(date));
 }
 
+const archiveDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+export function articleUpdateDate(article: Article) {
+  return archiveDate.format(new Date(article.updated_at ?? article.published_at));
+}
+
 let cache: Promise<Feed> | null = null;
 
 export function loadFeed(): Promise<Feed> {
@@ -85,7 +94,11 @@ export function loadFeed(): Promise<Feed> {
       if (!response.ok) throw new Error(`加载失败 (${response.status})`);
       const data = await response.json() as Feed;
       if (!data.edition || !Array.isArray(data.articles)) throw new Error('资讯期刊格式无效');
-      return data;
+      return {
+        ...data,
+        articles: [...data.articles].sort((a, b) =>
+          Date.parse(b.updated_at ?? b.published_at) - Date.parse(a.updated_at ?? a.published_at)),
+      };
     }).catch((error) => {
       cache = null;
       throw error;

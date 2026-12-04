@@ -1,5 +1,10 @@
 # 更新日志
 
+## 2.0.0-preview.6 · 2026-12-04
+
+- 恢复 12 月 3 日刊，首页按更新日期倒序展示历期文章，并支持按日期和栏目筛选。
+- 期刊按日期存档，发布时合并所有期次，保留旧文链接与配图。
+
 ## 2.0.0-preview.5 · 2026-12-04
 
 - 刊发 2026 年 12 月 4 日全新一期共 15 篇原创深度长文（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 3 篇），聚焦过去 24–48 小时中外 AI 最新重磅进展：涵盖阿里开源「百慕大」科研大模型、亚马逊 1.1 万亿参数 Ergo 与 AWS Quick 办公套件、中国电信星辰 Xing4.1-Preview、OpenAI × Salesforce ChatGPTforce、Grok Bot 1.7.0 与 Grok Build 续约、Google MedGemma 2、DeepMind Gemini 4 数论猜想预印本、浪潮 AIStation 纳管 Jev 决策模型、Anthropic 入选纳斯达克 100 指数、Baseten 30 亿美元 G 轮融资、AWS Trainium3SR / Trainium4 芯片路线、八大科技巨头后量子密码联合声明、黄仁勋美参议院出口管制听证会及 Anthropic 2026 美国中期选举实测报告。

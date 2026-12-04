@@ -1,8 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { loadEditions } from './edition-feed.mjs';
 
 const publicRoot = new URL('../public/', import.meta.url);
-const edition = JSON.parse(readFileSync(new URL('data/articles.json', publicRoot), 'utf8'));
+const edition = loadEditions();
 const categories = new Map([
   ['模型前线', 'models'], ['工具实战', 'tools'], ['研究与开源', 'research'],
   ['算力与商业', 'infrastructure'], ['政策与治理', 'governance'],
@@ -11,19 +12,18 @@ const invalid = (message) => { throw new Error(message); };
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const localOnly = (value) => !/https?:\/\/|www\./i.test(JSON.stringify(value));
 
-if (!/^\d{4}-\d{2}-\d{2}$/.test(edition.edition) || !Number.isFinite(Date.parse(edition.generated_at))
-  || !Array.isArray(edition.articles) || !edition.articles.length) {
-  invalid('期刊需要有效日期、生成时间和至少一篇文章');
-}
-
 const ids = new Set();
 const usedCovers = new Set();
 const usedInlineImages = new Set();
 for (const article of edition.articles) {
-  const { id, title, summary, category, published_at, cover, cover_caption, sections, figure, sources } = article;
+  const { id, title, summary, category, published_at, updated_at, cover, cover_caption, sections, figure, sources } = article;
   if (!/^\d{8}-[a-z0-9-]+$/.test(id) || ids.has(id) || !text(title) || !text(summary)
     || !categories.has(category) || !Number.isFinite(Date.parse(published_at))) {
     invalid(`文章标识、栏目或基本信息无效：${id}`);
+  }
+  if (updated_at !== undefined && (!text(updated_at) || !Number.isFinite(Date.parse(updated_at))
+    || Date.parse(updated_at) < Date.parse(published_at))) {
+    invalid(`文章更新日期无效：${id}`);
   }
   if (!text(cover) || !/^\/covers\/[a-z0-9/_-]+\.webp$/.test(cover)) {
     invalid(`文章缺少有效的本地专属配图路径：${id}`);
@@ -91,4 +91,4 @@ for (const slug of categories.values()) {
   if (!existsSync(cover)) invalid(`缺少本地栏目插图：${slug}`);
 }
 
-console.log(`${edition.edition} 期刊校验通过，共 ${ids.size} 篇`);
+console.log(`期刊归档校验通过，最新一期 ${edition.edition}，共 ${ids.size} 篇`);

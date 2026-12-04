@@ -10,12 +10,13 @@ if [ "$(git branch --show-current)" != main ]; then
   exit 1
 fi
 
-articles="ai-news-app/public/data/articles.json"
+editions="ai-news-app/editions"
 if [ "${1:-}" = --articles-only ]; then
   shift
   msg="${1:-资讯数据同步：$(date '+%Y-%m-%d %H:%M')}"
-  if ! git diff --quiet HEAD -- "$articles"; then
-    git commit -q --only -m "$msg" -- "$articles"
+  git add -- "$editions"
+  if ! git diff --cached --quiet -- "$editions"; then
+    git commit -q --only -m "$msg" -- "$editions"
   fi
 else
   msg="${1:-自动同步：$(date '+%Y-%m-%d %H:%M') 更新}"

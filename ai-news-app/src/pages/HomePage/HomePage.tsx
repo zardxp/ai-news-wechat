@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { SLUG_TO_CATEGORY, coverUrl, formatDate, readingMinutes } from '@/lib/data';
+import { SLUG_TO_CATEGORY, articleUpdateDate, coverUrl, formatDate, readingMinutes, type Article } from '@/lib/data';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 
@@ -9,18 +9,30 @@ const PAGE = 20;
 
 export default function HomePage() {
   const { feed, error, loading } = useFeed();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const cat = params.get('cat') ?? '';
   const category = Object.hasOwn(SLUG_TO_CATEGORY, cat) ? SLUG_TO_CATEGORY[cat] : null;
+  const date = params.get('date') ?? '';
   const articles = feed?.articles ?? [];
-  const list = category ? articles.filter((article) => article.category === category) : articles;
-  const featured = category ? [] : articles.filter((article) => article.is_top);
-  const visible = featured.length ? list.filter((article) => !article.is_top) : list;
+  const categoryArticles = category ? articles.filter((article) => article.category === category) : articles;
+  const dates = [...new Set(categoryArticles.map(articleUpdateDate))];
+  const list = date ? categoryArticles.filter((article) => articleUpdateDate(article) === date) : categoryArticles;
+  const editionPrefix = `${feed?.edition.replaceAll('-', '') ?? ''}-`;
+  const featured = category || date ? [] : list.filter((article) => article.is_top && article.id.startsWith(editionPrefix));
+  const featuredIds = new Set(featured.map((article) => article.id));
+  const visible = list.filter((article) => !featuredIds.has(article.id));
   const [lead, ...highlights] = featured;
   const requested = Number(params.get('n'));
   const count = Number.isSafeInteger(requested) && requested >= PAGE ? requested : PAGE;
   const more = new URLSearchParams(params);
   more.set('n', String(count + PAGE));
+  const groups = new Map<string, Article[]>();
+  for (const article of visible.slice(0, count)) {
+    const day = articleUpdateDate(article);
+    const group = groups.get(day);
+    if (group) group.push(article);
+    else groups.set(day, [article]);
+  }
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-8 sm:px-6">
@@ -28,7 +40,7 @@ export default function HomePage() {
         <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{category ?? 'AI 资讯日刊'}</h1>
         {feed && <time dateTime={feed.edition} className="pb-1 text-sm text-stone-600">{formatDate(feed.edition)}</time>}
       </div>
-      <CategoryTabs category={category} />
+      <CategoryTabs category={category} date={date} />
       {error && <div className="mt-6"><ErrorBox message={error} /></div>}
       {loading && <div className="mt-6 grid gap-4 sm:grid-cols-2">{Array.from({ length: 4 }, (_, i) => <CardSkeleton key={i} />)}</div>}
       {lead && (
@@ -53,14 +65,41 @@ export default function HomePage() {
       )}
       {!loading && !error && (
         <section className="mt-7">
-          <div className="mb-4 flex items-end justify-between gap-3">
-            <h2 className="text-xl font-bold">{category ? '栏目文章' : '本期文章'}</h2>
-            <span className="text-xs text-stone-600">共 {list.length} 篇</span>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-baseline gap-2">
+              <h2 className="text-xl font-bold">{category ? '栏目文章' : '文章归档'}</h2>
+              <span className="text-xs text-stone-600">共 {list.length} 篇</span>
+            </div>
+            <label className="flex items-center gap-2 text-sm text-stone-700">
+              更新日期
+              <select
+                value={date}
+                onChange={(event) => {
+                  const next = new URLSearchParams(params);
+                  if (event.target.value) next.set('date', event.target.value);
+                  else next.delete('date');
+                  next.delete('n');
+                  setParams(next);
+                }}
+                className="rounded border border-stone-300 bg-white px-2 py-1.5"
+              >
+                <option value="">全部日期</option>
+                {date && !dates.includes(date) && <option value={date}>该日期暂无文章</option>}
+                {dates.map((day) => <option key={day} value={day}>{formatDate(day)}</option>)}
+              </select>
+            </label>
           </div>
-          {list.length === 0 && <p className="text-sm text-stone-600">这个栏目暂时没有文章。</p>}
-          <div className="grid gap-x-7 gap-y-5 sm:grid-cols-2">
-            {visible.slice(0, count).map((article) => <ArticleCard key={article.id} article={article} />)}
-          </div>
+          {list.length === 0 && <p className="text-sm text-stone-600">暂无符合筛选条件的文章。</p>}
+          {[...groups].map(([day, entries]) => (
+            <section key={day} className="mb-7">
+              <h3 className="mb-3 border-b border-stone-300 pb-2 text-base font-bold text-stone-800">
+                <time dateTime={day}>{formatDate(day)}</time>
+              </h3>
+              <div className="grid gap-x-7 gap-y-5 sm:grid-cols-2">
+                {entries.map((article) => <ArticleCard key={article.id} article={article} />)}
+              </div>
+            </section>
+          ))}
           {count < visible.length && (
             <Link to={`?${more.toString()}`} className="mt-5 inline-flex items-center gap-2 font-medium text-[#9c3224]">加载更多 <ArrowRight className="h-4 w-4" /></Link>
           )}

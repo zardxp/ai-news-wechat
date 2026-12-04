@@ -11,11 +11,13 @@ npm ci
 npm run dev
 ```
 
-浏览器打开 Vite 输出的地址。试刊包括 20 篇站内全文、五个栏目、正文搜索和版本更新日志。
+浏览器打开 Vite 输出的地址。首页按更新日期从新到旧查看历期文章，支持按日期筛选、五个栏目、正文搜索和版本更新日志。
 
 ## 内容与构建
 
-期刊文件为 `public/data/articles.json`，栏目插图存于 `public/covers/`。新版作者按栏目提交标题、导语、正文、图解和核验来源名称。每期附一份 GitHub 核验记录。运行 `npm run check:edition` 检查期刊结构、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。
+每期新增一份 `editions/YYYY-MM-DD.json`，保留历期稿件和图片。栏目插图存于 `public/covers/`。作者按栏目提交标题、导语、正文、图解和核验来源名称。修订文章时可填写 `updated_at`，保留原有文章 ID 和 `published_at`。每期附一份 GitHub 核验记录。
+
+运行 `npm run check:edition` 检查所有期刊的结构、文章 ID、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。构建会从全部期刊生成 `data/articles.json`。
 
 妙搭构建需要正确的应用路由前缀。要在本地预览同一份产物，可运行以下命令。
 

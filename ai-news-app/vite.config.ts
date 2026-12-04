@@ -3,6 +3,7 @@ import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { loadEditions } from './scripts/edition-feed.mjs';
 
 // ── 妙搭部署协议（参考《妙搭应用构建产物规范》）─────────────────────────
 // 构建期环境变量（托管构建时由部署链路自动注入；本地开发不需要，缺省回退）：
@@ -10,6 +11,31 @@ import tailwindcss from '@tailwindcss/vite';
 //   MIAODA_RESOURCE_CDN_PREFIX  JS/CSS 静态资源 CDN 前缀
 const basePath = process.env.MIAODA_CLIENT_BASE_PATH || '/';
 const cdnPrefix = process.env.MIAODA_RESOURCE_CDN_PREFIX;
+
+function editionFeedPlugin(): Plugin {
+  return {
+    name: 'next-ai-edition-feed',
+    configureServer(server) {
+      server.middlewares.use('/data/articles.json', (_req, res, next) => {
+        try {
+          const feed = JSON.stringify(loadEditions());
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-cache');
+          res.end(feed);
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'data/articles.json',
+        source: JSON.stringify(loadEditions()),
+      });
+    },
+  };
+}
 
 // 产物分层：vite 原生产物（dist/client，中间产物，整理后删除）→ 妙搭托管产物结构：
 //   dist/output/           index.html + public 同源资源 + routes.json（走应用权限校验）
@@ -105,7 +131,7 @@ function collectRoutePaths(srcDir: string): string[] {
 }
 
 export default defineConfig(({ command, isPreview }) => ({
-  plugins: [react(), tailwindcss(), miaodaOutputPlugin(), sparkJsonPlugin()],
+  plugins: [react(), tailwindcss(), editionFeedPlugin(), miaodaOutputPlugin(), sparkJsonPlugin()],
   // 生产构建：JS/CSS 引用带 CDN 前缀（无 CDN 时退回 base path）；dev 恒为 /
   base: isPreview ? basePath : command === 'build' ? cdnPrefix || basePath : '/',
   define: {
