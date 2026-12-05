@@ -6,6 +6,7 @@ import { coverUrl, dataUrl, formatDate, readingMinutes, sectionImages } from '@/
 import { copyText, showToast } from '@/lib/clipboard';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { ImageLightbox, type LightboxImage } from '@/components/shared/ImageLightbox';
+import { FeishuArticleSelection } from '@/components/shared/FeishuArticleSelection';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
 
 export default function ArticlePage() {
@@ -117,7 +118,7 @@ export default function ArticlePage() {
               <span className="text-right">{article.cover_caption ?? '文章配图 · AI 概念插图'}</span>
             </figcaption>
           </figure>
-          <div className="mt-8 space-y-9">
+          <FeishuArticleSelection key={article.id} title={article.title}>
             {article.sections.map((section, index) => {
               const { heading, paragraphs, callout } = section;
               const imgs = sectionImages(section);
@@ -187,7 +188,7 @@ export default function ArticlePage() {
                 </section>
               );
             })}
-          </div>
+          </FeishuArticleSelection>
           <div className="my-8 border-t border-stone-300 pt-4 text-sm text-stone-600">
             <strong className="font-semibold text-stone-950">事实核验</strong>
             <ul className="mt-1 space-y-0.5">{article.sources.map((source) => <li key={source}>{source}</li>)}</ul>
