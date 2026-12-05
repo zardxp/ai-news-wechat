@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Share2, ZoomIn } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
@@ -11,6 +11,7 @@ import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
 
 export default function ArticlePage() {
   const { id } = useParams();
+  const readingContent = useRef<HTMLDivElement>(null);
   const { feed, error, loading } = useFeed();
   const article = feed?.articles.find((item) => item.id === id);
   const related = feed?.articles.filter((item) => item.id !== id && item.category === article?.category).slice(0, 3) ?? [];
@@ -75,9 +76,12 @@ export default function ArticlePage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-5 pt-4 sm:px-6">
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-[#9c3224]"><ArrowLeft className="h-4 w-4" /> 资讯首页</Link>
-        {article && <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-sm hover:bg-white"><Share2 className="h-4 w-4" /> 分享</button>}
+        {article && <div className="flex flex-wrap items-center gap-2">
+          <FeishuArticleSelection key={article.id} title={article.title} content={readingContent} />
+          <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-sm hover:bg-white"><Share2 className="h-4 w-4" /> 分享</button>
+        </div>}
       </div>
       {loading && <CardSkeleton />}
       {error && <ErrorBox message={error} />}
@@ -118,7 +122,7 @@ export default function ArticlePage() {
               <span className="text-right">{article.cover_caption ?? '文章配图 · AI 概念插图'}</span>
             </figcaption>
           </figure>
-          <FeishuArticleSelection key={article.id} title={article.title}>
+          <div ref={readingContent} className="mt-8 space-y-9">
             {article.sections.map((section, index) => {
               const { heading, paragraphs, callout } = section;
               const imgs = sectionImages(section);
@@ -188,7 +192,7 @@ export default function ArticlePage() {
                 </section>
               );
             })}
-          </FeishuArticleSelection>
+          </div>
           <div className="my-8 border-t border-stone-300 pt-4 text-sm text-stone-600">
             <strong className="font-semibold text-stone-950">事实核验</strong>
             <ul className="mt-1 space-y-0.5">{article.sources.map((source) => <li key={source}>{source}</li>)}</ul>

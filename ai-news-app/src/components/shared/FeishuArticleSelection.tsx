@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { Highlighter } from 'lucide-react';
+import { showToast } from '@/lib/clipboard';
 import { feishuTaskApi, FeishuTaskError, getTaskSession, setTaskSession, taskRequest } from '@/lib/feishu-tasks';
 
 interface Excerpt {
@@ -46,8 +48,7 @@ async function authorize(signal: AbortSignal, showLink: (url: string) => void) {
   throw new Error('飞书授权已过期，请重试。');
 }
 
-export function FeishuArticleSelection({ title, children }: { title: string; children: ReactNode }) {
-  const content = useRef<HTMLDivElement>(null);
+export function FeishuArticleSelection({ title, content }: { title: string; content: RefObject<HTMLDivElement | null> }) {
   const request = useRef<AbortController | null>(null);
   const [excerpt, setExcerpt] = useState<Excerpt | null>(null);
   const [state, setState] = useState<SaveState>({ status: 'ready' });
@@ -90,7 +91,7 @@ export function FeishuArticleSelection({ title, children }: { title: string; chi
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [state.status]);
+  }, [content, state.status]);
 
   useEffect(() => () => request.current?.abort(), []);
 
@@ -103,7 +104,11 @@ export function FeishuArticleSelection({ title, children }: { title: string; chi
   }
 
   async function save() {
-    if (!excerpt || request.current) return;
+    if (request.current) return;
+    if (!excerpt) {
+      showToast('拖选或长按选中一段正文，再点「保存到飞书任务」。');
+      return;
+    }
     const controller = new AbortController();
     request.current = controller;
     const { signal } = controller;
@@ -141,13 +146,23 @@ export function FeishuArticleSelection({ title, children }: { title: string; chi
 
   const action = 'rounded-md bg-[#9c3224] px-4 py-2 text-sm font-semibold text-white hover:bg-[#842a1e]';
 
+  if (!feishuTaskApi) return null;
+
   return (
     <>
-      <div ref={content} className="mt-8 space-y-9">{children}</div>
+      <button
+        type="button"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#dbb5ac] px-3 py-1.5 text-sm font-medium text-[#8e3024] hover:bg-[#f8ece7]"
+        onPointerDown={(event) => event.preventDefault()}
+        onClick={() => void save()}
+        disabled={state.status === 'saving' || state.status === 'authorize' || state.status === 'saved'}
+      >
+        <Highlighter aria-hidden="true" className="h-4 w-4" /> 划线存飞书任务
+      </button>
       {excerpt && (state.status === 'ready' ? (
         <div className="fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex justify-center sm:inset-auto sm:left-(--selection-x) sm:top-(--selection-y) sm:-translate-x-1/2 sm:-translate-y-full"
           style={{ '--selection-x': `${excerpt.x}px`, '--selection-y': `${excerpt.y}px` } as React.CSSProperties}>
-          <button type="button" className={`${action} shadow-lg`} onMouseDown={(event) => event.preventDefault()} onClick={() => void save()}>
+          <button type="button" className={`${action} shadow-lg`} onPointerDown={(event) => event.preventDefault()} onClick={() => void save()}>
             保存到飞书任务
           </button>
         </div>

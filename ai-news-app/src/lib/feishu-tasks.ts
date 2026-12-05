@@ -1,6 +1,6 @@
 const nextAiHosts = ['pf7cgg38t0.doubao.link', 'pf7cgg38t0.feishuapp.com', 'pf7cgg38t0.feishu.link'];
 const taskAppPath = '/app/app_17kd2rme8m7';
-const deployedApi = nextAiHosts.includes(window.location.hostname)
+const deployedApi = (nextAiHosts.includes(window.location.hostname) || window.location.pathname.startsWith('/app/app_17k2re49n4a/'))
   ? `${taskAppPath}/api/feishu-task`
   : '';
 
