@@ -13,7 +13,7 @@ from urllib.parse import quote
 from PIL import Image
 
 APP_DIR = Path(__file__).resolve().parent.parent / "ai-news-app"
-DEFAULT_URL = "https://pf7cgg38t0.feishuapp.com/app/app_17k2re49n4a/"
+DEFAULT_URL = "https://pf7cgg38t0.feishuapp.com/app/app_17keb7xzvar/"
 MANIFEST_LINK = re.compile(r'(<link\s+rel="manifest"\s+href=")[^"]*(")')
 
 
