@@ -12,6 +12,7 @@ venv/
 
 # 运行时状态与日志（含翻译缓存、运行日志，不含源码）
 pipeline/.state/
+logs/
 *.log
 .tmp-tool-results/
 
