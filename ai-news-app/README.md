@@ -28,8 +28,8 @@ npm run dev
 妙搭构建需要正确的应用路由前缀。要在本地预览同一份产物，可运行以下命令。
 
 ```bash
-MIAODA_CLIENT_BASE_PATH=/app/app_17k2re49n4a npm run build
-MIAODA_CLIENT_BASE_PATH=/app/app_17k2re49n4a npm run preview
+MIAODA_CLIENT_BASE_PATH=/app/app_17keb7xzvar npm run build
+MIAODA_CLIENT_BASE_PATH=/app/app_17keb7xzvar npm run preview
 ```
 
 经审核的稿件在原妙搭云主机上可以通过 `bash pipeline/run.sh --publish` 发布。此命令从仓库根目录运行。旧版 RSS 导出写入 `pipeline/.state/legacy-export/`。上线切换时需要停掉原聚合定时任务。
