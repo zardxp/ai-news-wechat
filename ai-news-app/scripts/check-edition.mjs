@@ -12,6 +12,49 @@ const invalid = (message) => { throw new Error(message); };
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 const localOnly = (value) => !/https?:\/\/|www\./i.test(JSON.stringify(value));
 
+const allowedChartKinds = new Set(['kpi', 'flow', 'compare', 'bars', 'quadrant', 'checklist']);
+const validateChart = (chart, paragraphsLen, id) => {
+  if (!chart || typeof chart !== 'object') invalid(`图解格式无效：${id}`);
+  const { kind, title, caption, after_paragraph } = chart;
+  if (!allowedChartKinds.has(kind) || !text(title) || !text(caption)) {
+    invalid(`图解类型、标题或图注无效：${id}`);
+  }
+  if (after_paragraph !== undefined && (!Number.isInteger(after_paragraph) || after_paragraph < 0 || after_paragraph >= paragraphsLen)) {
+    invalid(`图解段落位置无效：${id} -> ${after_paragraph}`);
+  }
+  if (kind === 'kpi') {
+    const m = chart.metrics;
+    if (!Array.isArray(m) || m.length < 2 || m.length > 4 || !m.every((x) => x && text(x.value) && text(x.label))) {
+      invalid(`kpi 图解需包含 2–4 项有效的 value/label：${id}`);
+    }
+  } else if (kind === 'flow') {
+    const s = chart.steps;
+    if (!Array.isArray(s) || s.length < 3 || s.length > 5 || !s.every((x) => x && text(x.step) && text(x.title) && text(x.detail))) {
+      invalid(`flow 图解需包含 3–5 个有效的 step/title/detail：${id}`);
+    }
+  } else if (kind === 'compare') {
+    const validSide = (side) => side && text(side.title) && Array.isArray(side.points) && side.points.length >= 2 && side.points.every(text);
+    if (!validSide(chart.left) || !validSide(chart.right)) {
+      invalid(`compare 图解需包含有效的 left/right 对比条目：${id}`);
+    }
+  } else if (kind === 'bars') {
+    const b = chart.bars;
+    if (!Array.isArray(b) || b.length < 2 || b.length > 6 || !b.every((x) => x && text(x.label) && typeof x.value === 'number' && Number.isFinite(x.value) && x.value >= 0 && x.value <= 100 && text(x.display))) {
+      invalid(`bars 图解需包含 2–6 条有效的 label/value(0-100)/display：${id}`);
+    }
+  } else if (kind === 'quadrant') {
+    const q = chart.quadrants;
+    if (!Array.isArray(q) || q.length !== 4 || !q.every((x) => x && text(x.tag) && text(x.title) && text(x.detail))) {
+      invalid(`quadrant 图解需包含 4 个有效的 tag/title/detail：${id}`);
+    }
+  } else if (kind === 'checklist') {
+    const items = chart.items;
+    if (!Array.isArray(items) || items.length < 2 || items.length > 5 || !items.every((x) => x && text(x.title) && text(x.detail))) {
+      invalid(`checklist 图解需包含 2–5 条有效的 title/detail：${id}`);
+    }
+  }
+};
+
 const ids = new Set();
 const usedCovers = new Set();
 const usedInlineImages = new Set();
@@ -44,6 +87,7 @@ for (const article of edition.articles) {
     invalid(`文章缺少完整正文：${id}`);
   }
   let inlineCount = 0;
+  let chartCount = 0;
   for (const section of sections) {
     if (section.callout !== undefined && !text(section.callout)) {
       invalid(`章节划重点不能为空：${id}`);
@@ -70,9 +114,18 @@ for (const article of edition.articles) {
       usedInlineImages.add(src);
       inlineCount += 1;
     }
+    if (section.charts !== undefined) {
+      if (!Array.isArray(section.charts)) invalid(`section.charts 必须为数组：${id}`);
+      for (const chart of section.charts) {
+        validateChart(chart, section.paragraphs.length, id);
+        chartCount += 1;
+      }
+    }
   }
-  if (inlineCount < 3) {
-    invalid(`文章文内插图数量不足（需至少 3 张）：${id} 当前 ${inlineCount} 张`);
+  const visualCount = inlineCount + chartCount;
+  const minVisuals = article.is_top ? 2 : 1;
+  if (visualCount < minVisuals) {
+    invalid(`文章文内配图或原生图解数量不足（需至少 ${minVisuals} 组）：${id} 当前 ${visualCount} 组`);
   }
   if (!figure || !text(figure.title) || !Array.isArray(figure.items) || figure.items.length !== 3
     || !figure.items.every((item) => text(item.label) && text(item.text))) {

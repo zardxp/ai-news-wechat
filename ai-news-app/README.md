@@ -15,7 +15,13 @@ npm run dev
 
 ## 内容与构建
 
-每期新增一份 `editions/YYYY-MM-DD.json`，保留历期稿件和图片。栏目插图存于 `public/covers/`。作者按栏目提交标题、导语、正文、图解和核验来源名称。修订文章时可填写 `updated_at`，保留原有文章 ID 和 `published_at`。每期附一份 GitHub 核验记录。
+每期新增一份 `editions/YYYY-MM-DD.json`，保留历期稿件和图片。栏目插图存于 `public/covers/`。作者按栏目提交标题、导语、正文、图解（支持原生结构化 `section.charts` 或本地文内图 `section.images`）和核验来源名称。修订文章时可填写 `updated_at`，保留原有文章 ID 和 `published_at`。每期附一份 GitHub 核验记录。
+
+### 省流采编工具链
+
+- `../.venv/bin/python scripts/fetch-candidates.py --hours 72`：本地拉取并去重多源 RSS 候选池。
+- `node scripts/assemble-edition.mjs <YYYY-MM-DD> <batch1.json> ...`：汇总分批稿件生成期刊归档。
+- `../.venv/bin/python scripts/generate-covers.py editions/<YYYY-MM-DD>.json --skip-existing`：对未单独生图的文章按栏目色系与文章 ID 参数化生成 `1200×675` WebP 专属封面并校验尺寸。
 
 运行 `npm run check:edition` 检查所有期刊的结构、文章 ID、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。构建会从全部期刊生成 `data/articles.json`。
 

@@ -6,17 +6,40 @@ export type SectionImage = {
   after_paragraph?: number;
 };
 
+export type ChartKind = 'kpi' | 'flow' | 'compare' | 'bars' | 'quadrant' | 'checklist';
+
+export type SectionChart = {
+  kind: ChartKind;
+  title: string;
+  subtitle?: string;
+  caption: string;
+  /** 可选：插入在该章节第几段（0 为首段）之后；缺省则排在章节末尾 */
+  after_paragraph?: number;
+  metrics?: { value: string; label: string; note?: string }[];
+  steps?: { step: string; title: string; detail: string }[];
+  left?: { title: string; badge?: string; points: string[] };
+  right?: { title: string; badge?: string; points: string[] };
+  bars?: { label: string; value: number; display: string; note?: string }[];
+  quadrants?: { tag: string; title: string; detail: string }[];
+  items?: { title: string; detail: string; tag?: string }[];
+};
+
 export type ArticleSection = {
   heading: string;
   paragraphs: string[];
   callout?: string;
   image?: SectionImage;
   images?: SectionImage[];
+  charts?: SectionChart[];
 };
 
 export function sectionImages(section: ArticleSection): SectionImage[] {
   if (Array.isArray(section.images) && section.images.length > 0) return section.images;
   return section.image ? [section.image] : [];
+}
+
+export function sectionCharts(section: ArticleSection): SectionChart[] {
+  return Array.isArray(section.charts) ? section.charts : [];
 }
 
 export type Article = {

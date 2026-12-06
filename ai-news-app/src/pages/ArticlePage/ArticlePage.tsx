@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Share2, ZoomIn } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { coverUrl, dataUrl, formatDate, readingMinutes, sectionImages } from '@/lib/data';
+import { coverUrl, dataUrl, formatDate, readingMinutes, sectionCharts, sectionImages } from '@/lib/data';
 import { copyText, showToast } from '@/lib/clipboard';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
+import { EditorialInfographic } from '@/components/shared/EditorialInfographic';
 import { ImageLightbox, type LightboxImage } from '@/components/shared/ImageLightbox';
 import { FeishuArticleSelection } from '@/components/shared/FeishuArticleSelection';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
@@ -52,6 +53,11 @@ export default function ArticlePage() {
     });
     return map;
   }, [gallery]);
+
+  const totalCharts = useMemo(() => {
+    if (!article) return 0;
+    return article.sections.reduce((sum, sec) => sum + sectionCharts(sec).length, 0);
+  }, [article]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -118,7 +124,13 @@ export default function ArticlePage() {
               </span>
             </button>
             <figcaption className="mt-1.5 flex items-center justify-between gap-2 text-xs text-stone-600">
-              <span>全篇共 {gallery.length} 张配图 · 点击任意图片可放大浏览</span>
+              <span>
+                {gallery.length > 1
+                  ? `全篇共 ${gallery.length} 张配图 · 点击任意图片可放大浏览`
+                  : totalCharts > 0
+                    ? `封面可点击放大 · 文内含 ${totalCharts} 组原生图解`
+                    : '点击封面可放大查看'}
+              </span>
               <span className="text-right">{article.cover_caption ?? '文章配图 · AI 概念插图'}</span>
             </figcaption>
           </figure>
@@ -126,6 +138,7 @@ export default function ArticlePage() {
             {article.sections.map((section, index) => {
               const { heading, paragraphs, callout } = section;
               const imgs = sectionImages(section);
+              const charts = sectionCharts(section);
               const lastP = Math.max(0, paragraphs.length - 1);
               return (
                 <section key={heading}>
@@ -141,6 +154,10 @@ export default function ArticlePage() {
                   {paragraphs.map((paragraph, pIndex) => {
                     const matched = imgs.filter((img) => {
                       const slot = img.after_paragraph ?? lastP;
+                      return Math.min(Math.max(0, slot), lastP) === pIndex;
+                    });
+                    const matchedCharts = charts.filter((chart) => {
+                      const slot = chart.after_paragraph ?? lastP;
                       return Math.min(Math.max(0, slot), lastP) === pIndex;
                     });
                     return (
@@ -173,6 +190,13 @@ export default function ArticlePage() {
                             </figure>
                           );
                         })}
+                        {matchedCharts.map((chart, cIdx) => (
+                          <EditorialInfographic
+                            key={`${heading}-chart-${pIndex}-${cIdx}`}
+                            chart={chart}
+                            category={article.category}
+                          />
+                        ))}
                       </div>
                     );
                   })}

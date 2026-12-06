@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.0.0-preview.8 · 2026-12-06
+
+- 上线前端原生结构化信息图组件（`EditorialInfographic`），支持核心指标卡（`kpi`）、机制链路（`flow`）、横向对比（`compare`）、刻度对照（`bars`）、四象限（`quadrant`）与实操清单（`checklist`）六种自适应中文图解，同时完整保留历史期次的静态高清插图与灯箱浏览体验。
+- 落地 B 档省流采编与出图工具链：新增零 Token RSS 候选预筛（`scripts/fetch-candidates.py`）、参数化本地 WebP 封面生成器（`scripts/generate-covers.py`）与分批组装脚本（`scripts/assemble-edition.mjs`），并升级 `check:edition` 兼容校验静态插图与原生图解。
+- 刊发 2026 年 12 月 6 日全新一期共 10 篇原创资讯（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 2 篇，含 2 篇置顶深读与 8 篇精炼解读，全期配 10 张专属封面与 22 组原生图解），覆盖阿里开源 Qwen4-35B-A3B、台积电亚利桑那扩产千亿美元与英伟达内控季报延期、ChatGPT 合并额度池与语音模式切换、Anthropic 历代预训练 loss 曲线、Claude Code JS 编排与 Vercel 协同看板、MiniCPM5-15B-A2.5B 端侧 MoE、OpenAI `openai/math` 数学手稿与 BAIR FantasticML、OpenAI 500 亿美元营收与 YouTube 切断纯 AI 音轨分成、MI6/FBI 自主网络攻击警示及腾冲论坛与珠海 AIE 展动态，同步归档 `EDITORIAL-SOURCES-2026-12-06.md`。
+
 ## 2.0.0-preview.7 · 2026-12-05
 
 - 文章页顶部新增「划线存飞书任务」入口。选中正文后可保存原文和文章链接，生成分配给授权账号本人的飞书任务。
