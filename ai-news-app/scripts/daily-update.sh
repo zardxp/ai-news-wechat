@@ -83,9 +83,11 @@ files = sorted(glob.glob(os.path.join(ed_dir, "*.json")), reverse=True)[:3]
 lines = []
 for f in files:
     d = json.load(open(f, encoding="utf-8"))
-    lines.append(f"=== {d.get(\"edition\")} ===")
+    ed = d.get("edition")
+    lines.append(f"=== {ed} ===")
     for a in d.get("articles", []):
-        lines.append(f"{a.get(\"id\")} | {a.get(\"category\")} | {a.get(\"title\")}")
+        aid, cat, title = a.get("id"), a.get("category"), a.get("title")
+        lines.append(f"{aid} | {cat} | {title}")
 open(out_path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(f"Wrote {len(lines)} recent title lines to {out_path}")
 ' "$APP_DIR/editions" "$WORK_DIR/recent-titles.txt"
@@ -112,7 +114,7 @@ for k in ["TODAY", "TODAY_COMPACT", "ROOT_DIR", "WORK_DIR", "NEXT_VERSION"]:
 print(tpl)
 ')"
 
-  echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=$TODAY, next_version=$NEXT_VERSION）..."
+  echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=${TODAY}, next_version=${NEXT_VERSION}）..."
   cd "$ROOT_DIR"
   agy --print "$PROMPT" \
     --mode auto \
