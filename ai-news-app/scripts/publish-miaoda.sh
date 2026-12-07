@@ -160,7 +160,7 @@ for attempt in $(seq 1 15); do
 done
 
 if [[ "$STATUS" != "finished" ]]; then
-  echo "等待发布超时（release_id=$RELEASE_ID, status=$STATUS）" >&2
+  echo "等待发布超时（release_id=${RELEASE_ID}, status=${STATUS}）" >&2
   exit 1
 fi
 

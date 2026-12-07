@@ -67,10 +67,51 @@ if [[ "$FORCE" -eq 0 && -f "$MARKER_FILE" && -f "$EDITION_FILE" ]]; then
   exit 0
 fi
 
+START_TS="$(date +%s)"
+CURRENT_STAGE="初始化"
+NOTIFY_ON_EXIT=1
+NOTIFY_KEY="next-ai-ok-${TODAY}"
+if [[ "$FORCE" -eq 1 ]]; then
+  NOTIFY_KEY="next-ai-ok-${TODAY}-$(date +%H%M)"
+fi
+
+on_exit() {
+  local rc=$?
+  set +e
+  if [[ "${NOTIFY_ON_EXIT:-0}" -ne 1 ]]; then
+    return "$rc"
+  fi
+  local notify_script="$APP_DIR/scripts/notify-feishu.py"
+  if [[ ! -f "$notify_script" ]]; then
+    return "$rc"
+  fi
+  if [[ "$rc" -eq 0 ]]; then
+    "$ROOT_DIR/.venv/bin/python" "$notify_script" \
+      --status success \
+      --date "$TODAY" \
+      --start-ts "$START_TS" \
+      --log-file "$LOG_FILE" \
+      --idempotency-key "$NOTIFY_KEY" \
+      || echo "[$(date '+%F %T')] 警告：飞书成功通知发送失败" >&2
+  else
+    "$ROOT_DIR/.venv/bin/python" "$notify_script" \
+      --status failed \
+      --date "$TODAY" \
+      --stage "$CURRENT_STAGE" \
+      --exit-code "$rc" \
+      --start-ts "$START_TS" \
+      --log-file "$LOG_FILE" \
+      || echo "[$(date '+%F %T')] 警告：飞书失败通知发送失败" >&2
+  fi
+  return "$rc"
+}
+trap on_exit EXIT
+
 if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" ]]; then
   WORK_DIR="$LOG_DIR/work-${TODAY}"
   mkdir -p "$WORK_DIR"
 
+  CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目"
   echo "[$(date '+%F %T')] [Phase 1] 本地零 Token 拉取 RSS 候选池与近期篇目..."
   "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/fetch-candidates.py" \
     --hours 48 --limit 65 --out "$WORK_DIR/candidates.md"
@@ -114,6 +155,7 @@ for k in ["TODAY", "TODAY_COMPACT", "ROOT_DIR", "WORK_DIR", "NEXT_VERSION"]:
 print(tpl)
 ')"
 
+  CURRENT_STAGE="Phase 2：无头 agy 采编"
   echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=${TODAY}, next_version=${NEXT_VERSION}）..."
   cd "$ROOT_DIR"
   agy --print "$PROMPT" \
@@ -123,11 +165,13 @@ print(tpl)
     --print-timeout 25m
 fi
 
+CURRENT_STAGE="Phase 2 校验：检查期刊文件"
 if [[ ! -f "$EDITION_FILE" ]]; then
   echo "[$(date '+%F %T')] 错误：采编完成后未生成 $EDITION_FILE" >&2
   exit 1
 fi
 
+CURRENT_STAGE="Phase 3：妙搭构建与发布"
 echo "[$(date '+%F %T')] [Phase 3] 校验并发布到妙搭与 GitHub..."
 bash "$APP_DIR/scripts/publish-miaoda.sh" "$TODAY"
 echo "===== [$(date '+%F %T')] Next AI 每日更新全部完成 ====="
