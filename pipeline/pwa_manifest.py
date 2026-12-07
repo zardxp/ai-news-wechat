@@ -37,7 +37,7 @@ def main():
         "start_url": DEFAULT_URL,
         "scope": DEFAULT_URL,
         "display": "standalone",
-        "orientation": "portrait",
+        "orientation": "any",
         "background_color": "#f8fafc",
         "theme_color": "#4f46e5",
         "icons": [

@@ -105,6 +105,22 @@ patch('client/src/pages/HomePage/HomePage.tsx', (s) =>
     )
 );
 
+const appIndex = fs.readFileSync('$APP_DIR/index.html', 'utf8');
+const manifestMatch = appIndex.match(/<link\s+rel=\"manifest\"\s+href=\"([^\"]+)\"/);
+if (!manifestMatch) {
+  throw new Error('未在 ai-news-app/index.html 中找到 manifest link');
+}
+const miaodaIndexPath = path.join(miaoda, 'client/index.html');
+const miaodaIndexBefore = fs.readFileSync(miaodaIndexPath, 'utf8');
+const miaodaManifestRe = /(<link\s+rel=\"manifest\"\s+href=\")([^\"]+)(\")/;
+if (!miaodaManifestRe.test(miaodaIndexBefore)) {
+  throw new Error('未在 client/index.html 中找到 manifest link');
+}
+const miaodaIndexAfter = miaodaIndexBefore.replace(miaodaManifestRe, (_, p1, _href, p3) => p1 + manifestMatch[1] + p3);
+if (miaodaIndexAfter !== miaodaIndexBefore) {
+  fs.writeFileSync(miaodaIndexPath, miaodaIndexAfter, 'utf8');
+}
+
 const feed = loadEditions();
 fs.mkdirSync(path.join(miaoda, 'client/public/data'), { recursive: true });
 fs.writeFileSync(path.join(miaoda, 'client/public/data/articles.json'), JSON.stringify(feed));
