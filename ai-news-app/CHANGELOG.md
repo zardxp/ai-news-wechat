@@ -1,6 +1,6 @@
 # 更新日志
 
-## 2.0.0-preview.9 · 2026-12-07
+## 2.0.0 · 2026-12-07
 
 - 刊发 2026 年 12 月 7 日全新一期共 10 篇原创资讯（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 2 篇，含 2 篇置顶深读与 8 篇精炼解读，全期配 10 张专属封面与 22 组原生图解），覆盖谷歌 MaxText 1400 万 Token 上下文四种序列并行策略、Anthropic 单日 30,401 次合并逼退 Git 自研 Scion 与 George Hotz 底层编程反思、脸谱心智 LoopBench 回环基准与国产算力 DiT 预告、Confluent 用 AI 重写 Kafka 客户端踩坑与 AI 修 CI 假绿灯隐患、DeepMind 开源 2.4 万篇 Lean 4 形式化语料 Formal Papers、arXiv 智能体自改脚手架/可控裁判/侧信道验真新批次、Panthalassa 太平洋漂浮数据中心测试与 Anything 关停对比、OpenAI 首尔快闪店推 Dots 与地瓜机器人破千万出货预告旭日 7、欧盟拟就沙盒越狱调查 Anthropic 与 OpenAI 及评测总分盲区研究、美司法部长表态英伟达未涉走私犯罪及 Anthropic/OpenAI 联合收紧加密护栏，同步归档 `EDITORIAL-SOURCES-2026-12-07.md`。
 

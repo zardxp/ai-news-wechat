@@ -136,13 +136,10 @@ print(f"Wrote {len(lines)} recent title lines to {out_path}")
   NEXT_VERSION="$(node -e "
     const fs = require('node:fs');
     const v = JSON.parse(fs.readFileSync('$APP_DIR/package.json', 'utf8')).version;
-    const m = v.match(/^(.*preview\.)(\d+)$/);
-    if (m) console.log(m[1] + (Number(m[2]) + 1));
-    else {
-      const p = v.split('.');
-      p[p.length - 1] = String(Number(p[p.length - 1] || 0) + 1);
-      console.log(p.join('.'));
-    }
+    const p = v.split('-')[0].split('.').map((n) => Number(n) || 0);
+    while (p.length < 3) p.push(0);
+    p[2] += 1;
+    console.log(p.slice(0, 3).join('.'));
   ")"
 
   PROMPT="$(ROOT_DIR="$ROOT_DIR" WORK_DIR="$WORK_DIR" TODAY="$TODAY" TODAY_COMPACT="$TODAY_COMPACT" NEXT_VERSION="$NEXT_VERSION" \
