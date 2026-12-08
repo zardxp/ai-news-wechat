@@ -1,70 +1,58 @@
-# Next AI 2026-12-08 期事实核验记录
+# Next AI 2026-12-08 事实核验记录（v2.1.0 新智元前线版）
 
-本期日期为 2026 年 12 月 8 日，按北京时间编排，采用 **B 档精刊 + 原生前端信息图** 省流采编工作流产出，共收录 10 篇原创深度与精炼解读文章（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 2 篇；含 2 篇置顶重点报道与 8 篇精炼分析）。站内 JSON 仅显示简短媒体名称，严禁包含外部 URL；以下保留完整核验出处与参考链接以供复查。
+本期随 Next AI 2.1.0 全面改版重塑上线，参考头部科技媒体高密度内容架构，聚焦美国御三家（OpenAI / Anthropic / Google DeepMind）与全球主流大模型（xAI Grok / Cohere / DeepSeek / MiniMax）最新重磅动态，共刊发 10 篇原创资讯（2 篇置顶头条 + 8 篇高密度解读）。`editions/2026-12-08.json` 内仅保留简短来源名称，完整核验 URL 归档于本文件。
 
-## 01 `20261208-nvidia-mellanox-nonpublic-deal-deepseek` — 69 亿美元收购藏两项非公开承诺？英伟达 Mellanox 旧协议遭美国国会深挖，高速互联成出口管制新焦点（置顶 · 政策与治理）
+## 01 `20261208-openai-anthropic-crypto-warning` — 刚刚，OpenAI 联手 Anthropic 罕见发声！未公开前沿模型竟攻破经典加密弱点（置顶 · 大模型头条）
 
-- **TechCrunch AI**（`https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/`）· 12 月 7 日：披露美国国会对英伟达 2020 年以 69 亿美元收购以色列高速网络厂商 Mellanox 时与中方反垄断监管机构（国家市场监督管理总局 SAMR）签署的协议展开密集追问。当年 SAMR 批准收购附带 7 项条件，其中 2 项未公开；英伟达总法律顾问 Tim Teter 与 CEO 黄仁勋在 12 月听证及质询中确认相关条款存在（黄仁勋将其定性为“非公开协议 non-public agreement”而非“秘密协议”），条文涉及不得将关键 Mellanox 技术回流本土化（onshore）至美国以及持续向中国市场供应芯片与网络硬件。
-- **CBS News 及美国国会听证公开报道**（经 12 月 8 日检索核验）：核验美方限制 H100 等旗舰芯片对华出口后英伟达推出互联带宽受限的合规版本（如 H800），而中国 AI 实验室 DeepSeek 在其 V3 技术报告中明确阐述通过在每个节点配置多张 Mellanox InfiniBand 高速网卡弥补单卡通信带宽限制以支撑高效训练；众议院中国问题特别委员会主席 John Moolenaar 等议员质疑当年对华让步客观削弱出口管制效果，推动美方监管视野由单一 GPU 算力延伸至高速网络互联层与跨国并购承诺。
+- OpenAI 官方公告（`https://openai.com/index/joint-statement-recent-advances-cryptography`）· 12 月 5 日：确认在测试未公开前沿模型时独立发现部分经典互联网加密体系（含椭圆曲线密码学等传统数学框架）存在此前未知的数学弱点，强调该缺陷客观存在已久且暂无证据显示构成对现有公众网络的即时威胁。
+- Anthropic 新闻稿（`https://www.anthropic.com/news/joint-statement-cryptography`）· 12 月 5 日：同步确认独立评估发现并共同倡导加速迁移至数学原理不受此次发现影响的 NIST 后量子密码（PQC）标准。
+- The Verge（`https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography`）：核验 12 月 2 日美国 NSA、CISA 与白宫国家网络主任办公室已因 AI 进展发布紧急安全指引；九大巨头联名支持加速 PQC 迁移；报道相关消息曾致加密资产短线承压及“先截获存储、日后解密”风险提前兑现。
 
-## 02 `20261208-alibaba-happywan-45s-video` — 单次原生直出 45 秒、支持 70 个全模态参考：阿里 ATH 实验室首作 HappyWan 联合首发（置顶 · 模型前线）
+## 02 `20261208-gemini4-neon-audio-ecosystem` — 谷歌 Gemini 4 全面压上！Neon 杀入全球搜索 AI Mode，DeepMind 同步亮出 70+ 语言实时语音卡（置顶 · 大模型头条）
 
-- **量子位**（`https://www.qbitai.com/2026/12/515917.html`）· 12 月 8 日：报道阿里巴巴由通义万相 Wan 团队与 HappyHorse 团队合并组建的 ATH 多模态生成实验室正式发布旗舰级视频生成大模型 HappyWan，并在 LibTV、千问 AI 平台与官网联合首发；核验单次原生直出最长 45 秒（可容纳约 150 字口播或 64 节拍舞蹈 MV）、单次最多支持 70 个全模态参考（50 张图片 + 10 个视频 + 10 个音频）、简笔构图/预演站位图/白模视频控制、真实皮肤纹理与材质光影、数十种语言与方言支持及按时间戳逐秒编辑功能。
-- **行业综合报道**（IT之家/爱范儿经公开检索核验）：核验官方 API 标准版定价（720P 约 0.60 元/秒、480P 约 0.30 元/秒，45 秒成片起步约 13.5 元起）、LibTV 首发限时特惠折算低至每秒几分钱，以及配合 Agent 与 Skills 串联分镜、选角与成片的工作流形态。
+- Google DeepMind 官方博客（`https://deepmind.google/blog/`）：核验 **Gemini 4 Audio** 官方模型卡（涵盖 Gemini 4 Live 与 Live Translate），基于 Gemini 3 Pro 与 Hydrogen 架构实现超 70 种语言的端到端低延迟实时语音对话与同传；另据外媒报道 DeepMind 招募消费级变现工程总监探索对话式搜索广告落地。
+- Google AI 官方博客（`https://blog.google/technology/ai/`）：核验 **Gemini 4 Neon** 向全球 Google AI Pro 和 Ultra 订阅用户的 Google Search AI Mode 推送，专攻多步骤复杂查询与实时联网检索；**Gemini 4 Argon** 确认将于 12 月 15 日下线并自动路由至 Carbon。
+- Google AI Studio 文档：核验 Interactions API（`v1beta`）上线预览特性，支持多轮对话中途动态注入 `system_input` 或通过 `added_tools` / `removed_tools` 热增删函数工具而不破坏既有 Prompt Cache。
 
-## 03 `20261208-minimax-m4-mflashkv-msa2` — KV Cache 成本狂降 99.4%！MiniMax M4 携开源 MFlashKV 与 MSA2 撬动长文本推理经济学（模型前线）
+## 03 `20261208-cohere-transcribe-2-nano` — 450M 小模型跑出 8000 倍实时速度！Cohere 开源语音识别新王者 Transcribe 2 登顶 HN（大模型头条）
 
-- **量子位**（`https://www.qbitai.com/2026/12/515883.html`）· 12 月 8 日：报道 MiniMax 推出 M4 大模型及其开源高性能基础组件 MFlashKV 和 MSA2（MiniMax Sparse Attention 2）稀疏注意力架构；核验 MFlashKV 将绝大部分 KV Cache 动态卸载到普通远端 NVMe SSD（含国产 SSD，并已适配华为昇腾 950DT），相比全 HBM 方案使 KV Cache 存储容量成本下降约 99.4%。
-- **Google AI 更新动态**（经 12 月 8 日公开检索核验）：核验 Google 于 12 月 4 日为 Gemini 4 API 上线持久隐式 SSD 缓存（最长保留 12 小时且不加收额外存储费），并于 12 月 3 日为 Interactions API 开放对话中动态系统指令公测。
+- Cohere 官方博客（`https://cohere.com/blog/transcribe-2`）· 12 月 7 日：核验开源 **Transcribe 2**（20 亿参数）与 **Transcribe 2 Nano**（4.5 亿参数），采用 Apache 2.0 协议在 Hugging Face 开放权重；支持 14 种语言、10 毫秒级词级时间戳、强制对齐、原音保留/洁净文本双模式；单张 NVIDIA H100 经 vLLM 优化吞吐突破 8,000x 实时因子。
+- Simon Willison 技术笔记（`https://simonwillison.net/2026/Dec/7/transcribe-2/`）· 12 月 7 日：核验当日在 Hacker News 斩获 295+ 高赞，并基于其构建浏览器端实时转写应用。
+- The Decoder（`https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/`）：核验 Nano 在 Hugging Face Open ASR 英文子集词错率 5.22%–5.77%、14 语种 FLEURS 均值 4.51%、长音频英文 8.20%。
 
-## 04 `20261208-interoperable-context-agent-alliance` — 告别重复调教智能体！Nvidia、微软、OpenAI 与 Notion 联手推进 Interoperable Context（工具实战）
+## 04 `20261208-minimax-m4-mflashkv` — KV Cache 存储成本狂降 99.4%！MiniMax M4 开源 MFlashKV 与第二代稀疏注意力 MSA2（大模型头条）
 
-- **The Verge AI**（`https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect`）· 12 月 7 日：报道 Nvidia、Microsoft、OpenAI 与 Notion 联合启动“Interoperable Context”行业工作组与公开倡议；核验其基于 Anthropic MCP、`AGENTS.md`、Agent Skills 与 Agent Plugins 等既有标准演进，打通 skills、plugins、instructions、shared knowledge bases 与 documents 的跨平台迁移，同时将私人对话历史、深度记忆与平台级个性化配置保留在各平台内部。
-- **Grok Build 与 Anthropic Claude Code 公开报道**（经 12 月 8 日检索核验）：核验 12 月 7 日 xAI 旗下 Grok Build 上线“多人协同云端智能体（Multiplayer Cloud Agents）”（支持在 Slack、Microsoft Teams、Linear、GitHub 与 Jira 中 `@Build` 协同操控同一实时会话并使用团队服务账号），以及 Anthropic 同日发布的 Claude Code 随机对照试验（RCT）数据（使用团队新启动研究项目数提升 14%，论文终稿撰写与发表仍受限于传统流程瓶颈）。
+- 量子位（`https://www.qbitai.com/2026/12/515883.html`）· 12 月 8 日：核验 MiniMax 发布旗舰多模态大模型 **MiniMax M4**（总参数 2.74 万亿、激活参数 660 亿，原生支持 100 万 Token 上下文）并随后开源核心推理基础设施 **MFlashKV**。
+- MiniMax 官方公告与开源仓库技术报告：核验 **MFlashKV** 与第二代稀疏注意力 **MSA2** 协同机制，将海量长上下文 KV Cache 从 GPU HBM 卸载至远端企业级 NVMe SSD 集群，同等容量下存储介质成本削减约 99.4%，并深度适配 CUDA 与华为昇腾等国产算力路径。
 
-## 05 `20261208-aws-agentcore-policy-and-agentic-os` — 给生产级智能体装上“操作系统”：AWS 披露 Agentic OS 与 AgentCore 四大基建新能力（工具实战）
+## 05 `20261208-anthropic-fde-agent-evals` — Anthropic 工程师首次彻底摊牌：从灵感到生产级 AI Agent，为什么只靠「肉眼抽查」必死？（Agent实战）
 
-- **AWS ML Blog** · 12 月 7 日（严格依据已披露原文事实，不补全截断数值）：
-  - Agentic OS 架构（`https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/`）：披露 AWS Quick 运行于确定性协调器（deterministic coordinator）、隔离 Worker 与持久只追加（append-only）日志架构之上。
-  - Policy 内容安全护栏（`https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/`）：介绍在 AgentCore Gateway 后端通过 Policy 对智能体和工具统一施加内容安全护栏。
-  - Gateway 统一认证（`https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/`）：通过 AgentCore Gateway 统一多后端服务凭据管理。
-  - ElastiCache 多级缓存（`https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/`）：解决多轮文档与图像问答重复下载、抽取和重调视觉模型问题。
-  - AWS Batch 批处理扩展（`https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/`）：支持现成单任务 agent CLI 无需改动代码即可横向扩展至数千条批量任务。
-  - 企业落地案例：`https://aws.amazon.com/blogs/machine-learning/how-carbon-arc-builds-data-pipelines-in-hours-with-amazon-bedrock-agentcore/`（Carbon Arc 将数据管道接入周期压缩至数小时级别）与 `https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/`（Telia Play 推行各团队自建并自负其责模式）。
+- Anthropic Claude 官方博客（`https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents`）· 12 月 7 日：核验《How Anthropic's engineers turn ideas into AI agents》与评估方法论，首次完整公开前线部署工程师（FDE）将企业需求转化为生产级 AI Agent 的 5 阶段 13 步生命周期、“瑞士奶酪”三层混合评分体系（确定性代码断言 + 工具调用轨迹核查 + 专家校准窄范围 LLM-as-a-Judge 裁判）以及回归用例固化与 A/B 量化门禁机制。
 
-## 06 `20261208-microsoft-sico-gui-qwen35` — 基于阿里千问 3.5 微调！微软开源 Sico-GUI 本地安卓代理：9B 跑赢基座 16 个百分点（研究与开源）
+## 06 `20261208-interoperable-context-apple-agent` — 拒绝被单一模型锁死！OpenAI、微软、英伟达联手打通 Agent 上下文，苹果也要造「Agent 版 App Store」（Agent实战）
 
-- **IT之家**（`https://www.ithome.com/1/038/385.htm`）· 12 月 8 日：报道微软于 12 月 4–5 日开源面向安卓端侧操作的多模态 GUI 智能体 Sico-GUI，提供 0.8B、2B、4B 与 9B 四档参数规模，全部基于阿里巴巴 Qwen3.5 开源基座微调并支持 262,144 tokens 上下文。
-- **微软 Sico-GUI 模型与评测公开资料**（经 12 月 8 日检索核验）：核验其在 Hugging Face 与 GitHub 以 MIT 协议开源模型权重、评测脚手架与技术报告；纯视觉闭环输出 `[0, 1000]` 归一化坐标 JSON 动作（`tap`、`type`、`scroll`、`navigate`、`answer`）经 ADB 或模拟器执行；2026 年 10–11 月通过构建应用状态机图（SMG）完成 7 轮 LoRA 协同迭代（Data–Model Co-Evolution）；AndroidWorld 116 项真实应用任务平均成功率分别为 0.8B 约 29.0%、2B 约 41.1%、4B 约 54.3%、9B 达 61.5%（对比未微调基座 Qwen3.5-9B 约 45.4%），并警示勿在无人工监督下用于真实金融或高风险账户。
+- The Verge（`https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect`）· 12 月 7 日：报道 OpenAI、NVIDIA、微软与 Notion 联合发布 **Interoperable Context** 开放倡议并成立工作组，界定共享知识库、Plugins/Skills/System Instructions 与中间产物等可携带资产（延续 MCP、`AGENTS.md` 等规范），同时排除聊天记录与内部记忆以守住隐私安全边界。
+- The Verge / Bloomberg（`https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store`）· 12 月 6–7 日：转引彭博社 Mark Gurman 披露苹果正内部讨论将第三方 AI Agent 纳入 App Store 分发与生态抽成体系。
 
-## 07 `20261208-iflytek-rexrank-and-ant-zkvm` — 1万例盲测登顶哈佛 ReXrank！医疗、科研与端侧正在集体转向“可验证智能”（研究与开源）
+## 07 `20261208-anthropic-claude-code-rct` — 400 名学者半年随机对照实测！Anthropic 揭开残酷真相：Claude Code 让开题暴增 14%，论文交付却零增长？（硬核论文）
 
-- **量子位**（`https://www.qbitai.com/2026/12/515891.html`）：报道讯飞医疗影像大模型在 1 万例未公开病例盲测中排名第一并登顶哈佛 ReXrank，同时形成“影像云平台 + 大模型”的长期运营新模式。
-- **量子位**（`https://www.qbitai.com/2026/12/515914.html`）：报道 OmAI（联汇）正式发布面向物理 AI 的端侧原生多模态决策模型 VLX-Decide，构建完整端侧通用大脑底座。
-- **InfoQ**（`https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article`）：报道蚂蚁数科宣布开源高安全零知识证明虚拟机（ZK-VM），面向 AI 时代算力与智能分析对传统密码算法的冲击，以可验证计算增强数据与推理链路的密码学抗风险能力。
-- **Google AI Blog**（`https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/`）：12 月 7 日宣布 Google 联合 Kaggle 将于 2027 年 1 月开启全新的 AI Evaluation Intensive 集训营，聚焦系统化大模型评测工程能力；同日 Anthropic 公布的 Claude Code 随机对照试验（RCT）显示，研究团队接入后启动新项目数提升 14%，但论文终稿撰写与出版环节仍存在传统瓶颈。
+- Anthropic Research（`https://www.anthropic.com/research/social-science-rct`）· 12 月 7 日：发布历时 6 个月的大规模随机对照实验（RCT），追踪美加定量社会科学学者（400 名实验组 vs 560 名对照组）：核验数据清洗（34% vs 25%）、跑统计分析（42% vs 35%）、稳健性检验（39% vs 28%）全面提速，新启动实证研究项目大涨 14%；但半年节点已提交或发表的完整论文数量未显著高于对照组；免费试用结束后 31% 实验组学者自费订阅 Claude Max（对照组 14%）。
 
-## 08 `20261208-moore-threads-20k-gpu-cluster` — 2 万张 MTT S5000 全集群点亮！国产 GPU 跨过万卡门槛，生态协同向超节点纵深（算力与商业）
+## 08 `20261208-deepseek-v41-flash-b200` — B200 反向跑赢 GB300！Double AI 用 Maxwell 栈压榨 DeepSeek-V4.1-Flash 推理极限（硬核论文）
 
-- **InfoQ**（`https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&utm_medium=article`）：报道摩尔线程官方公告旗下全功能 GPU 产品 MTT S5000 首次在单体智算集群层面完成 2 万张（卡）批量交付，终端客户反馈该 2 万卡集群已全部上架并顺利点亮，主要服务于大规模 LLM 训练与综合智算推理任务，标志国产训练型 GPU 从百卡、千卡跨越至万卡级超级集群工程落地。
-- **InfoQ**（`https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE?utm_source=rss&utm_medium=article`）：报道面向智能体算力底座，Arm AGI CPU 与 OpenCloudOS 9 完成兼容认证，夯实服务器通用计算与操作系统底座协同能力。
-- **InfoQ**（`https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp?utm_source=rss&utm_medium=article`）：报道 AICon 北京议程聚焦“面向企业私有化场景的推理基础设施”，重点拆解真实 Agent 负载下的 M890 超节点推理优化与 ASpeed 集群协同。
+- Double AI Research（`https://www.doubleai.com/research/gb300-speed-on-b200-hardware`）· 12 月 7 日：报道推理优化研究团队 Double AI 凭借自研 Maxwell 软件优化技术栈，让 552B 参数的 MoE 多模态模型 DeepSeek-V4.1-Flash 在上一代 NVIDIA B200 硬件上跑出超越默认配置 GB300 的推理速度，并登上 Hacker News 热榜（108+ 赞）。
 
-## 09 `20261208-amd-robotec-ai-and-instinct-doordash` — AMD 收购 Robotec.ai 加码物理仿真，Instinct 联手 DoorDash 把点餐外卖交给智能体（算力与商业）
+## 09 `20261208-amodei-mafia-threats-openai-lawsuit` — Dario Amodei 曝遭投资人「黑手党式威胁」！法官拒绝封存 ChatGPT 聊天记录，硅谷合规暗战全面引爆（硅谷大咖）
 
-- **IT之家**（`https://www.ithome.com/1/038/386.htm`）：报道 AMD 于当地时间 12 月 7 日宣布收购总部位于波兰华沙的机器人仿真技术企业 Robotec.ai；该公司在机器人与自动驾驶车辆仿真领域拥有端到端仿真工具堆栈，助力补强 AI 走向物理世界部署前的仿真与验证基础设施能力。
-- **TechCrunch AI**（`https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/`）：12 月 7 日报道 Instinct 与 DoorDash 达成合作，推进由 AI 智能体主导的外卖点餐与配送交付链路，将自主智能体推向高频本地生活商业交易。
-- **量子位**（`https://www.qbitai.com/2026/12/515914.html`）：报道同日国内 OmAI 联汇发布面向物理 AI 的端侧原生多模态决策模型 VLX-Decide，印证软硬两端物理智能的同步加注。
+- The Decoder（`https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/`）· 12 月 7 日：报道 Dario Amodei 在 X 长文披露 2024 年加州 SB 1047 法案博弈期间曾遭一名投资人“黑手党式威胁”，并重申支持 5 项核心前沿监管。
+- TechCrunch（`https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/`）· 12 月 7 日：报道加州北区联邦法官 Jacqueline Corley 驳回 OpenAI 全面封存加拿大 Tumbler Ridge 校园枪击案嫌疑人 ChatGPT 对话记录的请求，仅允许窄范围脱敏；OpenAI 同步申请驳回相关过失诉讼。
 
-## 10 `20261208-suno-human-authored-label-and-meta-nda` — Suno 拟推“人类参与创作”徽章，Meta 取消数据中心 NDA：AI 产业打响透明度保卫战（政策与治理）
+## 10 `20261208-duan-yongping-claude-grok-builders` — 「Claude 已写 99% 代码，码农要没了？」段永平一句话引爆热搜，xAI 急推 Grok for Builders 抢开发者（硅谷大咖）
 
-- **TechCrunch AI**（`https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/`）：12 月 7 日报道 AI 音乐生成平台 Suno 宣布推出透明度工具与可选的“human-authored（人类创作参与）”徽章。Suno 联合创始人兼 CEO Mikey Shulman 公开支持 YouTube 和 Tidal 等流媒体将“零人类投入的 100% 纯 AI 生成音轨”排除出订阅分成与曲库之外的规则；拟议框架将单条低投入提示词生成的歌曲标记为极少人类输入，将多轮提示词迭代、自定义歌词、风格修改及使用 Custom Mode（据披露超过 80% 用户使用）的作品认定为实质性人类参与，并推出只读私密链接 Liner Notes 供向发行商和流媒体展示创作过程，但主流流媒体尚未正式承诺采纳为行业认证标准。
-- **IT之家**（`https://www.ithome.com/1/038/383.htm`）：援引《纽约时报》报道 Meta 同日宣布不再要求地方政府官员就数据中心项目签署保密协议（NDA），该调整自今年 8 月起开始酝酿，旨在主动建立地方社区信任，与过去超大规模数据中心选址的严格保密惯例形成对比。
+- IT之家 / 凤凰网科技（`https://www.ithome.com/1/038/388.htm`）· 12 月 7–8 日：报道段永平在雪球回复网友时直言“Claude 已经写了 99% 的代码了，码农的工作大概是没了啊”，结合 Anthropic 内部工程师 70%–90% 代码由 Claude 辅助生成的公开比例与段永平关于人类原创把关的补充分析。
+- xAI Grok for Builders / Grok Build 公开动态（`https://grok.com/builders`）· 12 月 4–8 日：核验 xAI 启动 Grok for Builders 计划（Ultra 权益 + 工程直连 + 早期内测）、Grok Build 2.0 更新及与 OpenAI 达成的协议，以及 Grok 4.7 旗舰在架与 Grok 4.8 有限灰度状态。
 
 ## 配图与图解说明
 
-- **封面图（10 张 `1200×675` WebP，零文字、零水印）**：
-  - 置顶头条 `20261208-alibaba-happywan-45s-video` 由图像生成子代理产出专属 `16:9` 主视觉，经 Pillow 转为 `1200×675` WebP（`129KB`）；
-  - 另 1 篇置顶头条 `20261208-nvidia-mellanox-nonpublic-deal-deepseek` 因生图服务端容量受限（`503 UNAVAILABLE`）未重试，按规范与其余 8 篇常规报道一并由仓库内置参数化封面引擎 `ai-news-app/scripts/generate-covers.py` 按栏目色系与文章 ID 哈希本地零 Token 定制生成（`12KB–56KB`），10 篇封面全站互不重复。
-- **文内信息图（22 组前端原生图解）**：
-  - 沿用前端原生结构化信息图组件 `EditorialInfographic`（涵盖 `kpi`、`flow`、`compare`、`bars`、`quadrant`、`checklist` 六种版式），2 篇置顶深读各配 3 组图解、8 篇精炼解读各配 2 组图解，由浏览器自适应高清渲染。
+- 本期全部 10 篇稿件均由本地参数化封面生成器（`scripts/generate-covers.py`）按新智元五大板块科技色系生成 `1200×675` WebP 专属封面（无文字无水印），并通过 `verify_cover` 尺寸与方差校验。
+- 文内图解全部采用前端原生结构化信息图组件（`EditorialInfographic`）渲染，共包含 **22 组**原生 `charts`（2 篇置顶头条各 3 组、8 篇常规精读各 2 组），覆盖核心指标卡（`kpi`）、机制链路（`flow`）、横向对比（`compare`）、刻度对照（`bars`）、四象限（`quadrant`）与实操清单（`checklist`）。

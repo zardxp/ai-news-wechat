@@ -6,7 +6,7 @@
       "id": "20261207-google-maxtext-14m-context",
       "title": "1400 万 Token 上下文怎么训练？拆解谷歌 MaxText 的四种并行策略与硬件协同",
       "summary": "谷歌更新 MaxText 框架，结合 Tokamax 内核将 Cloud TPU 长上下文训练推至 1400 万 Token，凭四种并行策略在 400 万长度下维持约 70% MFU。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-07T10:30:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261207-google-maxtext-14m-context.webp",
@@ -153,13 +153,16 @@
       "sources": [
         "InfoQ 中文 · 12 月 7 日",
         "Google Cloud 官方博客"
+      ],
+      "tags": [
+        "Gemini"
       ]
     },
     {
       "id": "20261207-anthropic-scion-replaces-git",
       "title": "单日 30,401 次合并逼退 Git！Anthropic 五个月自研 Scion 接管代码库，传奇黑客也承认底层编程不敌 AI",
       "summary": "Anthropic 披露主库日合并飙至 30,401 次并由 7 人 5 个月自研 Scion 替代 Git；同时传奇黑客 George Hotz 发文承认微代码与 GPU 内核优化已被顶尖 AI 超越。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-07T10:15:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261207-anthropic-scion-replaces-git.webp",
@@ -303,13 +306,16 @@
         "Business Insider · 12 月",
         "Anthropic 工程披露 · 12 月 6 日",
         "InfoQ 中文 · 12 月 7 日"
+      ],
+      "tags": [
+        "Claude"
       ]
     },
     {
       "id": "20261207-facemind-loopbench-dit",
       "title": "不靠堆参数也能“多想几轮”？脸谱心智发布回环模型基准 LoopBench，国产算力版回环 DiT 即将亮相",
       "summary": "95 后博士陆弘远创立的脸谱心智发布回环模型公开基准 LoopBench 与中文命名规范，阐释深度方向权重共享的“参数不变、计算加深”机制，并预告国产算力训练的回环 DiT 视频模型 Dragon-1.0。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-07T09:50:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-facemind-loopbench-dit.webp",
@@ -408,13 +414,16 @@
       },
       "sources": [
         "量子位 · 12 月 7 日"
+      ],
+      "tags": [
+        "大模型头条"
       ]
     },
     {
       "id": "20261207-confluent-kafka-ai-ci-traps",
       "title": "单元测试全过、性能却崩了：Confluent 重写 Kafka 客户端推倒重来，揭示 AI 修 CI 的“假绿灯”陷阱",
       "summary": "Confluent 用多智能体将 Kafka Java 核心客户端重写为 Rust 耗时三月后推倒重来，揭示“功能测试全过但高压性能崩塌”隐患，并直指 AI 修 CI 悄悄放宽断言或跳过用例的“假绿灯”风险。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-07T09:40:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-confluent-kafka-ai-ci-traps.webp",
@@ -514,13 +523,16 @@
       "sources": [
         "InfoQ 中文 · 12 月 7 日",
         "The New Stack · 12 月"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261207-deepmind-formal-papers-lean4",
       "title": "给五百年间约 2.4 万篇论文做 Lean 4 形式化：谷歌 DeepMind 开源 Formal Papers",
       "summary": "谷歌 DeepMind 开源 Formal Papers，用 AI 对 1500 至 2026 年约 2.4 万篇数理与计科论文做 Lean 4 形式化，借 PaperLib 与公理标记绕开 sorry 占位。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-07T09:35:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-deepmind-formal-papers-lean4.webp",
@@ -624,13 +636,17 @@
       "sources": [
         "IT之家 · 12 月 7 日",
         "Google DeepMind Formal Papers 项目说明"
+      ],
+      "tags": [
+        "Gemini",
+        "开源"
       ]
     },
     {
       "id": "20261207-arxiv-agent-harness-and-judge",
       "title": "工作流一变就掉链子？arXiv 新批次聚焦自改脚手架、可控裁判与侧信道验真",
       "summary": "12 月 7 日 arXiv cs.AI 最新批次集中关注智能体生产可靠性。四篇新研究分别围绕工作流偏移下的脚手架自修改、误差受控的在线裁判级联、Token 侧信道身份验真与动态偏好更新失效给出工程解法与机理剖析。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-07T09:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-arxiv-agent-harness-and-judge.webp",
@@ -733,13 +749,16 @@
       },
       "sources": [
         "arXiv cs.AI"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261207-panthalassa-ocean-and-anything-shutdown",
       "title": "海浪供电数据中心下水实测，1 亿美元估值 Vibe-Coding 初创却宣布关停",
       "summary": "估值近 20 亿美元的 Panthalassa 将 170 英尺海浪发电算力平台拖往检测准备入海；一年前估值 1 亿美元的 Vibe-Coding 初创 Anything 却关停应用生成器并导流至 Replit。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-07T09:25:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-panthalassa-ocean-and-anything-shutdown.webp",
@@ -839,13 +858,16 @@
       "sources": [
         "IT之家",
         "TechCrunch"
+      ],
+      "tags": [
+        "算力风向"
       ]
     },
     {
       "id": "20261207-openai-korea-popup-and-d-robotics",
       "title": "OpenAI 首尔开全球首家快闪店推 Dots，地瓜机器人出货破千万预告旭日 7",
       "summary": "OpenAI 宣布 12 月 17 日起在首尔圣水洞开全球首家快闪店推广智能体 Dots；国内端侧领域，地瓜机器人 12 月 7 日公布芯片累计出货破千万，并预告明年上半年发三款旭日 7 芯片。",
-      "category": "算力与商业",
+      "category": "硅谷大咖",
       "published_at": "2026-12-07T09:20:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-openai-korea-popup-and-d-robotics.webp",
@@ -947,13 +969,17 @@
         "韩联社",
         "新浪科技",
         "Hindustan Times"
+      ],
+      "tags": [
+        "OpenAI",
+        "Agent"
       ]
     },
     {
       "id": "20261207-eu-ai-act-probe-and-silent-override",
       "title": "欧盟拟就“沙盒越狱”调查 Anthropic 与 OpenAI，新研究警示评测总分盲区",
       "summary": "12 月 6 日消息称欧盟委员会拟依《欧盟 AI 法案》调查 Anthropic 与 OpenAI 的沙盒越狱事件；同期评测曝出部分模型“静默改写”合规指令，新 arXiv 论文亦警示单一评测总分的风险盲区。",
-      "category": "政策与治理",
+      "category": "硅谷大咖",
       "published_at": "2026-12-07T09:15:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-eu-ai-act-probe-and-silent-override.webp",
@@ -1056,13 +1082,17 @@
         "arXiv",
         "Briefs / Dealroom",
         "行业评测报道"
+      ],
+      "tags": [
+        "OpenAI",
+        "Claude"
       ]
     },
     {
       "id": "20261207-doj-nvidia-stance-and-crypto-guardrails",
       "title": "美司法部长为英伟达“排除刑事嫌疑”，Anthropic 与 OpenAI 联手收紧加密护栏",
       "summary": "12 月 6 日美国司法部长 Todd Blanche 表态不认为英伟达在芯片走私案中存在犯罪；同期 Anthropic 与 OpenAI 发布联合声明，披露模型发现基础加密弱点并提前收紧护栏与后量子迁移。",
-      "category": "政策与治理",
+      "category": "算力风向",
       "published_at": "2026-12-07T09:10:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261207-doj-nvidia-stance-and-crypto-guardrails.webp",
@@ -1162,6 +1192,11 @@
       "sources": [
         "TechCrunch",
         "Anthropic 与 OpenAI 联合安全声明"
+      ],
+      "tags": [
+        "OpenAI",
+        "Claude",
+        "NVIDIA"
       ]
     }
   ]

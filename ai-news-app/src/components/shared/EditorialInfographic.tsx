@@ -9,14 +9,14 @@ type Palette = {
 };
 
 const PALETTES: Record<string, Palette> = {
-  模型前线: { primary: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe', badgeText: '#1e40af' },
-  工具实战: { primary: '#b83b2b', soft: '#fef3f2', border: '#fecaca', badgeText: '#9c3224' },
-  研究与开源: { primary: '#0f766e', soft: '#f0fdfa', border: '#99f6e4', badgeText: '#115e59' },
-  算力与商业: { primary: '#b45309', soft: '#fffbeb', border: '#fde68a', badgeText: '#92400e' },
-  政策与治理: { primary: '#5b21b6', soft: '#f5f3ff', border: '#ddd6fe', badgeText: '#4c1d95' },
+  大模型头条: { primary: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe', badgeText: '#1e40af' },
+  Agent实战: { primary: '#ea580c', soft: '#fff7ed', border: '#fed7aa', badgeText: '#c2410c' },
+  硬核论文: { primary: '#0f766e', soft: '#f0fdfa', border: '#99f6e4', badgeText: '#115e59' },
+  硅谷大咖: { primary: '#7c3aed', soft: '#f5f3ff', border: '#ddd6fe', badgeText: '#6d28d9' },
+  算力风向: { primary: '#b45309', soft: '#fffbeb', border: '#fde68a', badgeText: '#92400e' },
 };
 
-const DEFAULT_PALETTE: Palette = PALETTES['模型前线'];
+const DEFAULT_PALETTE: Palette = PALETTES['大模型头条'];
 
 const KIND_LABELS: Record<ChartKind, string> = {
   kpi: '图解 · 核心指标',

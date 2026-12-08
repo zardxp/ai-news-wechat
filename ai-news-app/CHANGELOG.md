@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.0 · 2026-12-08
+
+- **内容板块与「新智元」前线风格全面重构**：将原有的五大均衡板块升级为更聚焦全球前沿大模型的五大板块——**大模型头条**（科技蓝）、**Agent实战**（极客炽橙）、**硬核论文**（科研青翠）、**硅谷大咖**（锋芒绛紫）与**算力风向**（琥珀金），并完成历史 5 期共 55 篇文章的精准迁移与标签标注。
+- **首页与阅读页视觉升级**：切换至冷峻高对比科技白灰底色，新增首页「**焦点阵营**」快速筛选条（OpenAI / Claude / Gemini / Grok / 开源与国产）、强化多篇幅「今日焦点速递」头条矩阵；文章详情页新增「核心导读」卡、科技蓝章节编号与内联 `**加粗**` / `` `代码` `` 重点高亮，大幅提升首屏抓取效率与可阅读性。
+- **RSS 源头与采编规范升级**：重构 `fetch-candidates.py` 为三级分层直采架构（Tier 1 直采 OpenAI / Anthropic / Google DeepMind 官方源，Tier 2 覆盖 xAI / Meta / Mistral / Cohere / Cursor / Windsurf / Ollama / HuggingFace，Tier 3 接入 HN AI Hot / Simon Willison / The Decoder / Verge / TechCrunch 等并过滤非 AI 噪声），重写 `daily-prompt.md` 确立「御三家优先 + 爆款高密度短段」采编铁律。
+- **重塑 2026 年 12 月 8 日首期全新内容（10 篇 + 22 组原生图解）**：全面聚焦 OpenAI 与 Anthropic 罕见联合加密安全声明、谷歌 Gemini 4 Neon 全球搜索推送与 70+ 语言语音模型卡、Cohere 开源语音识别新王者 Transcribe 2 & Nano、MiniMax M4 + MFlashKV 降本 99.4%、Anthropic FDE 智能体三层评测体系、OpenAI/NVIDIA/微软/Notion 启动 Interoperable Context 倡议与苹果 Agent App Store 传闻、Anthropic 400 名学者半年 Claude Code 随机对照实验、Double AI Maxwell 栈压榨 DeepSeek-V4.1-Flash、Dario Amodei 爆料投资人威胁与 OpenAI 法庭记录解封裁定、段永平热议「Claude 写 99% 代码」与 xAI Grok for Builders 抢滩开发者生态，同步更新 `EDITORIAL-SOURCES-2026-12-08.md`。
+
 ## 2.0.2 · 2026-12-08
 
 - 刊发 2026 年 12 月 8 日全新一期共 10 篇原创资讯（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 2 篇，含 2 篇置顶深读与 8 篇精炼解读，全期配 10 张专属封面与 22 组原生图解），覆盖英伟达收购 Mellanox 非公开协议遭美国国会深挖与 DeepSeek InfiniBand 组网讨论、阿里 ATH 实验室发布 45 秒直出与 70 个全模态参考视频大模型 HappyWan、MiniMax M4 携 MFlashKV 与 MSA2 将 KV Cache 成本降 99.4% 及 Gemini 4 持久隐式缓存、Nvidia/微软/OpenAI/Notion 联合启动 Interoperable Context 开放倡议及 Grok Build 多人协同与 Claude Code RCT 实证、AWS Agentic OS 与 AgentCore 四大生产级基建能力、微软基于 Qwen3.5 开源端侧安卓代理 Sico-GUI、讯飞医疗影像大模型 1 万例盲测登顶哈佛 ReXrank 与蚂蚁数科开源高安全零知识证明虚拟机、摩尔线程 2 万张 MTT S5000 单体智算集群全点亮与 Arm AGI CPU 生态协同、AMD 收购机器人仿真公司 Robotec.ai 与 Instinct × DoorDash 智能体履约合作、Suno 推出“人类参与创作”徽章与 Meta 取消数据中心地方政府 NDA，同步归档 `EDITORIAL-SOURCES-2026-12-08.md`。

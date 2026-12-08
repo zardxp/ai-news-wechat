@@ -5,8 +5,8 @@ import { loadEditions } from './edition-feed.mjs';
 const publicRoot = new URL('../public/', import.meta.url);
 const edition = loadEditions();
 const categories = new Map([
-  ['模型前线', 'models'], ['工具实战', 'tools'], ['研究与开源', 'research'],
-  ['算力与商业', 'infrastructure'], ['政策与治理', 'governance'],
+  ['大模型头条', 'frontier'], ['Agent实战', 'agents'], ['硬核论文', 'papers'],
+  ['硅谷大咖', 'silicon'], ['算力风向', 'compute'],
 ]);
 const invalid = (message) => { throw new Error(message); };
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
@@ -130,6 +130,9 @@ for (const article of edition.articles) {
   if (!figure || !text(figure.title) || !Array.isArray(figure.items) || figure.items.length !== 3
     || !figure.items.every((item) => text(item.label) && text(item.text))) {
     invalid(`文章图解不完整：${id}`);
+  }
+  if (article.tags !== undefined && (!Array.isArray(article.tags) || !article.tags.every(text))) {
+    invalid(`文章标签格式无效：${id}`);
   }
   if (!Array.isArray(sources) || !sources.length || !sources.every(text) || !localOnly(article)
     || 'url' in article) {

@@ -6,7 +6,7 @@ import { useSwipeBack } from '@/hooks/use-swipe-back';
 export function Layout() {
   useSwipeBack();
   return (
-    <div className="flex min-h-dvh flex-col bg-[#f8f6ef] text-stone-950">
+    <div className="flex min-h-dvh flex-col bg-[#f4f6fa] text-slate-950">
       <SiteHeader />
       <div className="flex flex-1 flex-col"><Outlet /></div>
       <SiteFooter />

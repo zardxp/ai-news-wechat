@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Share2, ZoomIn } from 'lucide-react';
+import { ArrowLeft, Share2, Sparkles, ZoomIn } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { coverUrl, dataUrl, formatDate, readingMinutes, sectionCharts, sectionImages } from '@/lib/data';
+import {
+  coverUrl,
+  dataUrl,
+  extractArticleLabs,
+  formatDate,
+  getCategoryMeta,
+  readingMinutes,
+  sectionCharts,
+  sectionImages,
+} from '@/lib/data';
+import { renderInlineMarkdown } from '@/lib/rich-text';
 import { copyText, showToast } from '@/lib/clipboard';
 import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
 import { EditorialInfographic } from '@/components/shared/EditorialInfographic';
@@ -73,30 +83,52 @@ export default function ArticlePage() {
       try {
         await navigator.share({ title: article.title, url: window.location.href });
         return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
       }
     }
     showToast(await copyText(window.location.href) ? '站内文章链接已复制' : '请从地址栏复制文章链接');
   }
 
+  const meta = article ? getCategoryMeta(article.category) : null;
+  const labs = article ? extractArticleLabs(article) : [];
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-5 pt-4 sm:px-6">
+    <main className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 sm:px-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium hover:text-[#9c3224]"><ArrowLeft className="h-4 w-4" /> 资讯首页</Link>
-        {article && <div className="flex flex-wrap items-center gap-2">
-          <FeishuArticleSelection key={article.id} title={article.title} content={readingContent} />
-          <button type="button" onClick={share} className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-sm hover:bg-white"><Share2 className="h-4 w-4" /> 分享</button>
-        </div>}
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#1d4ed8]">
+          <ArrowLeft className="h-4 w-4" /> 资讯首页
+        </Link>
+        {article && (
+          <div className="flex flex-wrap items-center gap-2">
+            <FeishuArticleSelection key={article.id} title={article.title} content={readingContent} />
+            <button
+              type="button"
+              onClick={share}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-[#1d4ed8]"
+            >
+              <Share2 className="h-4 w-4" /> 分享
+            </button>
+          </div>
+        )}
       </div>
+
       {loading && <CardSkeleton />}
       {error && <ErrorBox message={error} />}
-      {!loading && !error && !article && <p className="border-y border-stone-300 py-8 text-stone-700">这篇文章已下架或不存在。</p>}
-      {article && (
+      {!loading && !error && !article && (
+        <p className="border-y border-slate-200 py-8 text-slate-600">这篇文章已下架或不存在。</p>
+      )}
+
+      {article && meta && (
         <article>
-          <header className="border-t border-stone-300 pt-5 sm:pt-7">
-            <div className="flex flex-wrap items-center gap-2 text-sm text-stone-600">
+          <header className="border-t border-slate-200 pt-5 sm:pt-7">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm">
               <CategoryBadge name={article.category} />
+              {article.is_top && (
+                <span className="rounded-sm bg-orange-50 px-1.5 py-0.5 text-[11px] font-bold text-[#ea580c]">
+                  本期重磅
+                </span>
+              )}
               <span>·</span>
               <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
               {article.updated_at && (
@@ -104,26 +136,53 @@ export default function ArticlePage() {
               )}
               <span>· {readingMinutes(article)} 分钟</span>
             </div>
-            <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl">{article.title}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-stone-700 sm:text-xl">{article.summary}</p>
+
+            <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-[42px]">
+              {article.title}
+            </h1>
+
+            {labs.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {labs.map((lab) => (
+                  <Link
+                    key={lab.slug}
+                    to={`/?lab=${lab.slug}`}
+                    className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-[#1d4ed8]"
+                  >
+                    #{lab.shortLabel}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-5 rounded-r-lg border-l-4 border-[#1d4ed8] bg-[#eef4ff] px-4 py-3.5">
+              <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#1e40af]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                核心导读
+              </div>
+              <p className="text-[15px] font-medium leading-7 text-slate-800 sm:text-base">
+                {renderInlineMarkdown(article.summary)}
+              </p>
+            </div>
           </header>
+
           <figure className="mt-6">
             <button
               type="button"
               onClick={() => openLightbox(0)}
               aria-label="点击放大查看封面图"
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-sm text-left focus:outline-none focus:ring-2 focus:ring-[#b83b2b]/50"
+              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 text-left focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/50"
             >
               <img
                 src={coverUrl(article)}
                 alt={article.cover_caption ?? article.title}
                 className="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.015]"
               />
-              <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs transition group-hover:bg-black/80">
+              <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-slate-950/65 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs transition group-hover:bg-slate-950/85">
                 <ZoomIn className="h-3.5 w-3.5" /> 放大查看
               </span>
             </button>
-            <figcaption className="mt-1.5 flex items-center justify-between gap-2 text-xs text-stone-600">
+            <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span>
                 {gallery.length > 1
                   ? `全篇共 ${gallery.length} 张配图 · 点击任意图片可放大浏览`
@@ -134,6 +193,7 @@ export default function ArticlePage() {
               <span className="text-right">{article.cover_caption ?? '文章配图 · AI 概念插图'}</span>
             </figcaption>
           </figure>
+
           <div ref={readingContent} className="mt-8 space-y-9">
             {article.sections.map((section, index) => {
               const { heading, paragraphs, callout } = section;
@@ -142,15 +202,31 @@ export default function ArticlePage() {
               const lastP = Math.max(0, paragraphs.length - 1);
               return (
                 <section key={heading}>
-                  <div className="mb-3 flex items-baseline gap-2.5 border-b border-stone-200/90 pb-2">
-                    <span className="font-mono text-xs font-bold tracking-wider text-[#b83b2b]">{String(index + 1).padStart(2, '0')}</span>
-                    <h2 className="text-xl font-extrabold leading-snug text-stone-950 sm:text-2xl">{heading}</h2>
+                  <div className="mb-3.5 flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+                    <span
+                      className="inline-flex h-6 min-w-7 items-center justify-center rounded px-1.5 font-mono text-xs font-bold text-white"
+                      style={{ backgroundColor: meta.color }}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h2 className="text-xl font-extrabold leading-snug text-slate-950 sm:text-2xl">{heading}</h2>
                   </div>
+
                   {callout && (
-                    <blockquote className="mb-4 rounded-r-sm border-l-[3px] border-[#b83b2b] bg-[#f4efe4] px-4 py-3 text-[15px] font-medium leading-7 text-stone-800">
-                      {callout}
+                    <blockquote
+                      className="mb-4 rounded-r-md border-l-[3px] px-4 py-3 text-[15px] font-semibold leading-7 text-slate-800"
+                      style={{
+                        borderColor: meta.color,
+                        backgroundColor: meta.softBg,
+                      }}
+                    >
+                      <span className="mr-2 font-mono text-xs font-bold uppercase tracking-wider" style={{ color: meta.badgeText }}>
+                        划重点
+                      </span>
+                      {renderInlineMarkdown(callout)}
                     </blockquote>
                   )}
+
                   {paragraphs.map((paragraph, pIndex) => {
                     const matched = imgs.filter((img) => {
                       const slot = img.after_paragraph ?? lastP;
@@ -162,17 +238,19 @@ export default function ArticlePage() {
                     });
                     return (
                       <div key={`${heading}-${pIndex}`}>
-                        <p className="mb-4 text-[17px] leading-[1.9] text-stone-800">{paragraph}</p>
+                        <p className="mb-4 text-[17px] leading-[1.85] text-slate-800">
+                          {renderInlineMarkdown(paragraph)}
+                        </p>
                         {matched.map((img) => {
                           const resolvedSrc = dataUrl(img.src);
                           const gIdx = galleryIndexBySrc.get(resolvedSrc) ?? 0;
                           return (
-                            <figure key={img.src} className="my-6 overflow-hidden rounded-sm border border-stone-300/90 bg-white shadow-[0_2px_10px_rgba(28,25,23,0.05)]">
+                            <figure key={img.src} className="my-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
                               <button
                                 type="button"
                                 onClick={() => openLightbox(gIdx)}
                                 aria-label={`放大查看：${img.caption}`}
-                                className="group relative block w-full cursor-zoom-in overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#b83b2b]/50"
+                                className="group relative block w-full cursor-zoom-in overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/50"
                               >
                                 <img
                                   src={resolvedSrc}
@@ -180,11 +258,11 @@ export default function ArticlePage() {
                                   loading="lazy"
                                   className="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.01]"
                                 />
-                                <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-stone-900/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs transition group-hover:bg-stone-900/90">
+                                <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs transition group-hover:bg-slate-900/95">
                                   <ZoomIn className="h-3.5 w-3.5" /> 点击放大
                                 </span>
                               </button>
-                              <figcaption className="border-t border-stone-200 bg-[#faf7f0] px-3.5 py-2 text-center text-xs leading-5 text-stone-600">
+                              <figcaption className="border-t border-slate-200 bg-slate-50 px-3.5 py-2 text-center text-xs leading-5 text-slate-600">
                                 {img.caption}
                               </figcaption>
                             </figure>
@@ -200,14 +278,20 @@ export default function ArticlePage() {
                       </div>
                     );
                   })}
+
                   {index === (article.sections.length >= 4 ? 1 : 0) && (
-                    <figure className="mt-6 rounded-sm border border-stone-300 bg-[#efebe0] p-4 sm:p-5">
-                      <figcaption className="text-sm font-bold text-stone-950">{article.figure.title}</figcaption>
-                      <dl className="mt-3 grid gap-2.5 sm:grid-cols-3">
+                    <figure className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
+                      <figcaption className="flex items-center justify-between bg-slate-950 px-4 py-2.5 text-sm font-bold text-white">
+                        <span>{article.figure.title}</span>
+                        <span className="font-mono text-[11px] font-medium text-blue-300">KEY TAKEAWAYS</span>
+                      </figcaption>
+                      <dl className="grid gap-3 p-4 sm:grid-cols-3">
                         {article.figure.items.map(({ label, text }) => (
-                          <div key={label} className="border-l-2 border-[#b83b2b] bg-white/80 px-3 py-2.5">
-                            <dt className="font-bold text-stone-950">{label}</dt>
-                            <dd className="mt-1 text-sm leading-6 text-stone-700">{text}</dd>
+                          <div key={label} className="rounded-md border border-slate-200 bg-slate-50/70 px-3 py-2.5">
+                            <dt className="text-xs font-extrabold uppercase tracking-wide" style={{ color: meta.badgeText }}>
+                              {label}
+                            </dt>
+                            <dd className="mt-1 text-sm leading-6 text-slate-700">{text}</dd>
                           </div>
                         ))}
                       </dl>
@@ -217,18 +301,30 @@ export default function ArticlePage() {
               );
             })}
           </div>
-          <div className="my-8 border-t border-stone-300 pt-4 text-sm text-stone-600">
-            <strong className="font-semibold text-stone-950">事实核验</strong>
-            <ul className="mt-1 space-y-0.5">{article.sources.map((source) => <li key={source}>{source}</li>)}</ul>
+
+          <div className="my-8 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600">
+            <strong className="font-bold text-slate-950">信源与事实核验</strong>
+            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+              {article.sources.map((source) => (
+                <li key={source} className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#1d4ed8]" aria-hidden="true" />
+                  {source}
+                </li>
+              ))}
+            </ul>
           </div>
+
           {related.length > 0 && (
             <section className="mt-8">
-              <h2 className="mb-4 text-lg font-bold">同栏文章</h2>
-              <div className="grid gap-4">{related.map((item) => <ArticleCard key={item.id} article={item} compact />)}</div>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-950">同栏推荐</h2>
+              <div className="grid gap-3">
+                {related.map((item) => <ArticleCard key={item.id} article={item} compact />)}
+              </div>
             </section>
           )}
         </article>
       )}
+
       {lightboxIndex !== null && gallery.length > 0 && (
         <ImageLightbox
           images={gallery}

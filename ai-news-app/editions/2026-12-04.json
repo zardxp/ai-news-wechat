@@ -6,7 +6,7 @@
       "id": "20261204-alibaba-bermuda",
       "title": "阿里向全球开放「百慕大」科研大模型，AI 开始走进数学猜想与运筹求解深水区",
       "summary": "阿里巴巴 12 月 4 日宣布向全球科学家开放基于通义千问的「百慕大」科研大模型系统。从刷新 105 道 MIPLIB 最优解到协助证伪近二十年偏微分方程猜想，AI 科研的竞争正从「全自动替代」转向「可审计的人机协同」。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-04T19:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261204-alibaba-bermuda.webp",
@@ -117,13 +117,16 @@
         "新华社 · 12 月 4 日",
         "人民网 · 12 月 4 日",
         "科技日报 · 12 月 4 日"
+      ],
+      "tags": [
+        "大模型头条"
       ]
     },
     {
       "id": "20261204-amazon-ergo",
       "title": "亚马逊放出 1.1 万亿参数开源推理模型 Ergo，云巨头也来打低价开放权重牌",
       "summary": "在 AWS re:Invent 2026 期间，亚马逊首次发布 1.1 万亿+ 参数开放权重推理模型 Ergo，Bedrock 定价低至每百万输入 1 美元、输出 3 美元，并用自研 Trainium3 跑出超 400 tokens/s 速度。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-04T18:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-amazon-ergo.webp",
@@ -217,13 +220,16 @@
         "Amazon 官方博客 · 12 月",
         "AWS re:Invent 2026 发布说明 · 12 月",
         "Forbes · 12 月"
+      ],
+      "tags": [
+        "开源"
       ]
     },
     {
       "id": "20261204-ct-xing41",
       "title": "星辰 Xing4.1-Preview 发布：8192 张昇腾 910C 训出百万上下文，全栈国产路线进入编程与智能体考场",
       "summary": "中国电信 12 月 4 日发布星辰大模型 Xing4.1-Preview，依托 8,192 张昇腾 910C 与 MindSpore 完成全栈国产化训练，采用 285B/17B 稀疏 MoE 架构并原生支持 1M 上下文。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-04T18:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-ct-xing41.webp",
@@ -316,13 +322,16 @@
       "sources": [
         "中国电信官方发布 · 12 月 4 日",
         "魔搭社区模型说明 · 12 月 4 日"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261204-aws-quick-office",
       "title": "AWS 推出 Quick Docs 与 Quick Sheets，当 AI 在文档里有了自己的光标",
       "summary": "AWS re:Invent 2026 发布 AI 原生办公套件 AWS Quick，Quick Docs 引入专属「Agent Cursor」与人类同屏协同，Quick Sheets 与 Quick Slides 明年 1 月跟进预览，正面挑战微软与谷歌。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-04T17:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-aws-quick-office.webp",
@@ -416,13 +425,17 @@
         "AWS 官方博客 · 12 月",
         "TechCrunch · 12 月 3 日",
         "TechRepublic · 12 月"
+      ],
+      "tags": [
+        "Gemini",
+        "Agent"
       ]
     },
     {
       "id": "20261204-openai-salesforce-mcp",
       "title": "OpenAI 联手 Salesforce 推出 ChatGPTforce，用 MCP 把 CRM 权限和后台代理打通",
       "summary": "OpenAI 与 Salesforce 宣布扩大合作推出 ChatGPTforce，借助 MCP 服务器把 Sales、Revenue 与 Marketing Cloud 接入 ChatGPT 与全天候后台代理 Dots，同时严格沿用既有企业权限体系。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-04T17:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-openai-salesforce-mcp.webp",
@@ -516,13 +529,17 @@
         "OpenAI 官方公告 · 12 月 2 日",
         "CMSWire · 12 月 3 日",
         "TechRadar · 12 月 3 日"
+      ],
+      "tags": [
+        "OpenAI",
+        "Agent"
       ]
     },
     {
       "id": "20261204-grok-bot-170-and-build",
       "title": "Grok Bot 1.7 允许定时任务调用已存登录态，OpenAI 也和 Grok Build 握手言和",
       "summary": "xAI 发布 Grok Bot 1.7.0，放开个人定时例程安全调用已保存网站登录凭证；同一时间 OpenAI 与 SpaceX 达成新协议，撤销对原 Cursor（现 Grok Build）的断供计划，GPT-6.2 继续留在开发者工作台。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-04T16:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-grok-bot-170-and-build.webp",
@@ -617,13 +634,17 @@
         "OpenAI 官方说明 · 12 月 2 日",
         "The Next Web · 12 月 3 日",
         "Tesla North · 12 月 3 日"
+      ],
+      "tags": [
+        "OpenAI",
+        "Grok"
       ]
     },
     {
       "id": "20261204-google-medgemma-2",
       "title": "Google 开源 MedGemma 2：把电子病历接口和端侧离线推理塞进医疗模型",
       "summary": "Google Research 12 月 3 日发布基于 Gemma 4 的医疗多模态开放权重模型 MedGemma 2，提供医院私有云 26B MoE 与手机可离线运行的 E4B 双版本，原生打通 FHIR 病历查询、指南引用与临床评分沙盒计算。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-04T16:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-google-medgemma-2.webp",
@@ -717,13 +738,17 @@
         "Google Research 官方博客 · 12 月 3 日",
         "Hugging Face MedGemma 2 模型卡 · 12 月 3 日",
         "Forbes · 12 月 3 日"
+      ],
+      "tags": [
+        "Gemini",
+        "开源"
       ]
     },
     {
       "id": "20261204-deepmind-cohen-lenstra",
       "title": "DeepMind 用 Gemini 4 代理攻克 42 年数论猜想，但 Lean 验证代码还没公开",
       "summary": "Google DeepMind 联合数学家 Carlo Pagano 在 GitHub 上传两篇总计 261 页的数论预印本，宣称由 Gemini 4 驱动的 Cogentic 代理在 Lean 4 下形式化证明了 1984 年 Cohen-Lenstra 猜想关键情形，但源码暂未开源，学界等待独立复验。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-04T15:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-deepmind-cohen-lenstra.webp",
@@ -817,13 +842,17 @@
         "Google DeepMind GitHub 预印本 · 12 月",
         "Crypto Briefing · 12 月 3 日",
         "MLQ.ai · 12 月 3 日"
+      ],
+      "tags": [
+        "Gemini",
+        "开源"
       ]
     },
     {
       "id": "20261204-inspur-jev-decision",
       "title": "为什么智能体需要 170 倍速「小裁判」？浪潮 AIStation 纳管 Jev 类决策模型",
       "summary": "浪潮信息 12 月 4 日宣布 AIStation 平台全面支持 Jev 类决策模型统一纳管与调度，将智能体工作流中高频分类、评分与工具路由交给专职决策模型，实测速度最高达参测大语言模型的 170 倍。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-04T15:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-inspur-jev-decision.webp",
@@ -916,13 +945,16 @@
       "sources": [
         "浪潮信息官方发布 · 12 月 4 日",
         "美通社 · 12 月 4 日"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261204-anthropic-nasdaq100",
       "title": "Anthropic 快速通道入选纳斯达克 100 指数，纯前沿大模型公司首次进入主流被动资金池",
       "summary": "纳斯达克宣布 Anthropic（代码 ANT）将通过「快速纳入」机制于 12 月 21 日正式入选纳斯达克 100 指数。全球跟踪 QQQ 等被动指数基金将按权重强制配置，前沿 AI 实验室迈入公开资本市场核心基准。",
-      "category": "算力与商业",
+      "category": "硅谷大咖",
       "published_at": "2026-12-04T19:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261204-anthropic-nasdaq100.webp",
@@ -1033,13 +1065,16 @@
         "Nasdaq 官方公告 · 12 月 3 日",
         "TipRanks · 12 月 3 日",
         "Trending Topics · 12 月 4 日"
+      ],
+      "tags": [
+        "Claude"
       ]
     },
     {
       "id": "20261204-baseten-3b-inference",
       "title": "推理底座公司 Baseten 融资 30 亿美元、估值冲至 300 亿，开源模型红利正在重估算力中间层",
       "summary": "AI 推理基础设施公司 Baseten 完成 30 亿美元 G 轮融资，两档交割估值达 260 亿与 300 亿美元，英伟达与多家顶级资本加注。当企业大规模自托管开放权重模型，推理云正成为最值钱的算力中间层。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-04T14:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-baseten-3b-inference.webp",
@@ -1132,13 +1167,17 @@
       "sources": [
         "General Atlantic 官方公告 · 12 月",
         "TechCrunch · 12 月 3 日"
+      ],
+      "tags": [
+        "NVIDIA",
+        "开源"
       ]
     },
     {
       "id": "20261204-aws-trainium4-roadmap",
       "title": "AWS 亮出 Trainium3SR 与 Trainium4 路线图：云厂商开始把 SRAM 和 4-bit 编码写进芯片底牌",
       "summary": "AWS re:Invent 2026 技术演讲公开最新自研芯片路线：推出配载 SRAM 的极速推理系统 Trainium3SR，并预览 2027 年下半年商用的 Trainium4，目标较上代实现 10 倍算力与 5 倍内存带宽跃升。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-04T14:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-aws-trainium4-roadmap.webp",
@@ -1232,13 +1271,16 @@
         "AWS re:Invent 2026 官方发布 · 12 月 3 日",
         "Amazon Science · 12 月",
         "Forbes · 12 月 3 日"
+      ],
+      "tags": [
+        "算力风向"
       ]
     },
     {
       "id": "20261204-pqc-tech-giants-warning",
       "title": "八大科技巨头罕见联署催促迁移后量子密码，前沿 AI 数学能力正在提前改写加密安全倒计时",
       "summary": "Anthropic、OpenAI、Google、Apple、Amazon、Microsoft、Cloudflare 与 Oracle 罕见发表联合声明，力挺美国政府指南呼吁加速迁移至 NIST 后量子密码标准。前沿 AI 在密码分析上的数学突破，让原本遥远的加密换代突然迫近。",
-      "category": "政策与治理",
+      "category": "算力风向",
       "published_at": "2026-12-04T19:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261204-pqc-tech-giants-warning.webp",
@@ -1350,13 +1392,18 @@
         "OpenAI 官方声明 · 12 月 2 日",
         "美国白宫国家网络总监办公室公告 · 12 月",
         "Fortune · 12 月 3 日"
+      ],
+      "tags": [
+        "OpenAI",
+        "Claude",
+        "Gemini"
       ]
     },
     {
       "id": "20261204-jensen-huang-senate",
       "title": "黄仁勋赴美参议院听证会遭两党连番质询，AI 芯片出口管制焦点从「卖不卖」转向「去哪了」",
       "summary": "12 月 3 日英伟达 CEO 黄仁勋出席美国参议院银行委员会出口管制听证会，遭两党议员就高端芯片经新加坡等第三地流入中国的追踪责任连番质询。芯片监管焦点正从出厂许可全面延伸至全生命周期流向追责。",
-      "category": "政策与治理",
+      "category": "硅谷大咖",
       "published_at": "2026-12-04T13:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-jensen-huang-senate.webp",
@@ -1451,13 +1498,16 @@
         "PBS · 12 月 3 日",
         "TechCrunch · 12 月 3 日",
         "Tech Policy Press · 12 月 3 日"
+      ],
+      "tags": [
+        "NVIDIA"
       ]
     },
     {
       "id": "20261204-anthropic-midterms-report",
       "title": "选民真的在问 AI「该投给谁」吗？Anthropic 公布 2026 美国中期选举 Claude 实测数据",
       "summary": "Anthropic 12 月 3 日公布 2026 年美国中期选举 Claude.ai 使用报告：选举日涉政对话占比约 9.6%，直接问「该投给谁」仅占 0.2%，但在信息稀缺的司法与地方基层选举中，高达 73% 的对话在请 AI 帮着权衡选项。",
-      "category": "政策与治理",
+      "category": "硅谷大咖",
       "published_at": "2026-12-04T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261204-anthropic-midterms-report.webp",
@@ -1550,6 +1600,9 @@
       "sources": [
         "Anthropic 官方研究报告 · 12 月 3 日",
         "ExplainX · 12 月 3 日"
+      ],
+      "tags": [
+        "Claude"
       ]
     }
   ]

@@ -6,7 +6,7 @@
       "id": "20261206-qwen4-35b-a3b",
       "title": "阿里开源 Qwen4-35B-A3B：把 20B 查找表与百万上下文装进 3B 激活架构",
       "summary": "12 月 4 日，阿里云 Qwen 团队以 Apache 2.0 协议开源多模态 MoE 模型 Qwen4-35B-A3B，以 35B 核心网络配合约 3B 激活参数起步，叠加 20B 查找表与 3:1 混合注意力，原生支持 1M 上下文与主流本地端部署。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-06T11:10:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261206-qwen4-35b-a3b.webp",
@@ -155,13 +155,17 @@
         "TechNode · 12 月 5 日",
         "VentureBeat · 12 月 5 日",
         "vLLM 官方支持说明 · 12 月 4 日"
+      ],
+      "tags": [
+        "Qwen",
+        "开源"
       ]
     },
     {
       "id": "20261206-tsmc-nvidia-supply-shift",
       "title": "台积电再砸千亿美元扩产亚利桑那，英伟达内控亮红灯折射算力周期双面性",
       "summary": "本周末全球 AI 算力供应链呈现冰火两重天：台积电宣布在美追加千亿美元扩大先进制程与封装产能，而英伟达则在 SEC 文件中自曝内控重大缺陷并推迟季报，叠加机构预测 2027 年云巨头 AI 发债降温，基建狂飙正步入审慎核查期。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-06T11:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261206-tsmc-nvidia-supply-shift.webp",
@@ -296,13 +300,16 @@
         "SEC 公告 / CBS News · 12 月 5 日",
         "IT之家 · 12 月 6 日",
         "AI Weekly（花旗/巴克莱报告）"
+      ],
+      "tags": [
+        "NVIDIA"
       ]
     },
     {
       "id": "20261206-chatgpt-unified-limits",
       "title": "ChatGPT 额度体系大洗牌：合并共享池、致歉重置与语音模式倒计时",
       "summary": "12 月初，OpenAI 调整 ChatGPT 订阅体系：Chat 与 Work/Codex 并入共享额度池，修复 GPT-6.2 计费漏洞引发限额加速后致歉并提供一次性重置，同时确认传统语音将于 12 月 11 日切至 GPT-Live。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-06T10:50:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-chatgpt-unified-limits.webp",
@@ -399,13 +406,16 @@
         "OpenAI 官方说明 · 12 月初",
         "UNILAD Tech · 12 月初",
         "Clarín · 12 月初"
+      ],
+      "tags": [
+        "OpenAI"
       ]
     },
     {
       "id": "20261206-anthropic-loss-curve",
       "title": "Anthropic 罕见亮出历代 Claude loss 曲线：算力门槛正在失去解释力",
       "summary": "12 月 4 日，Anthropic 首席科学官公开从 Claude 1 至新一代模型的预训练 loss 曲线，联合创始人同步披露多数 2026 年 Claude 模型算力低于加州 10^26 FLOPs 门槛，直指单看预训练指标测算能力与风险的局限。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-06T10:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-anthropic-loss-curve.webp",
@@ -511,13 +521,16 @@
         "量子位 · 12 月 5 日",
         "Latent Space · 12 月 4 日",
         "MLQ.ai · 12 月 4 日"
+      ],
+      "tags": [
+        "Claude"
       ]
     },
     {
       "id": "20261206-claude-code-js-mode",
       "title": "代码智能体告别逐轮串行：Claude Code 试水 JS 编排，Vercel 推出人机协同看板",
       "summary": "Anthropic 在 Claude Code v2.1.323 引入实验性 Code Mode（JavaScript 模式），让模型单步编写 JS 脚本并发编排工具并过滤冗余输出；Vercel 亦推出人机协同看板与 AI SDK 7.1。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-06T10:10:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-claude-code-js-mode.webp",
@@ -617,13 +630,17 @@
         "Flavio Copes 技术解析 · 12 月",
         "Vercel 官方发布 · 12 月",
         "ExplainX · 12 月"
+      ],
+      "tags": [
+        "Claude",
+        "Agent"
       ]
     },
     {
       "id": "20261206-minicpm5-edge-moe",
       "title": "15B 开源模型跑进手机做竞赛级数学？拆解 MiniCPM5-15B-A2.5B 的端侧 MoE 路径",
       "summary": "12 月初，面壁智能与清华大学联合支持的 OpenBMB 团队开源端侧智能体模型 MiniCPM5-15B-A2.5B。该模型总参 15B、单步仅激活 2.5B 参数，凭借专家预取路由优化实现手机本地运行，在高难度竞赛数学评测中表现突出。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-06T10:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-minicpm5-edge-moe.webp",
@@ -723,13 +740,17 @@
         "量子位 · 12 月 5 日",
         "魔搭社区（ModelScope）· 12 月初",
         "Pandaily · 12 月初"
+      ],
+      "tags": [
+        "开源",
+        "Agent"
       ]
     },
     {
       "id": "20261206-openai-math-simons",
       "title": "OpenAI 公开超 730 篇 AI 数学手稿并捐资核验，BAIR 推出 FantasticML 纠偏科研评测",
       "summary": "12 月初，OpenAI 在 GitHub 公开仓库发布逾 730 篇机器撰写数学手稿，并向 Simons 基金会捐赠 500 万美元资助独立核验；同周 BAIR 推出涵盖 48 项活跃任务的 FantasticML 基准，力图把 AI 科研拉回可复核轨道。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-06T09:50:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-openai-math-simons.webp",
@@ -830,13 +851,16 @@
         "OpenAI 官方博客 / GitHub openai/math",
         "BAIR (berkeley.edu) · 12 月 5 日",
         "量子位 · 12 月 5 日"
+      ],
+      "tags": [
+        "OpenAI"
       ]
     },
     {
       "id": "20261206-openai-50b-and-youtube-ai",
       "title": "OpenAI 年化营收徘徊 500 亿美元转攻政务大单，YouTube 切断纯 AI 音轨会员分成",
       "summary": "周末两则商业动态折射 AI 行业迈入精算周期：OpenAI 据报年化营收徘徊 500 亿美元且季增速趋平，转而向加州政府推出免基础费半价大单；YouTube 则宣布将纯 AI 生成音轨移出会员订阅分成池，守住人类创作者收益。",
-      "category": "算力与商业",
+      "category": "硅谷大咖",
       "published_at": "2026-12-06T09:40:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-openai-50b-and-youtube-ai.webp",
@@ -941,13 +965,16 @@
         "TechCrunch · 12 月 5 日",
         "OpenAI 官方公告 · 12 月 4 日",
         "Music Business Worldwide / TechCrunch · 12 月 5 日"
+      ],
+      "tags": [
+        "OpenAI"
       ]
     },
     {
       "id": "20261206-mi6-fbi-agentic-cyber",
       "title": "MI6 局长多哈论坛警示 AI 灾难风险，FBI 与 DoorDash 披露自主渗透攻击实战化",
       "summary": "12 月 5 日，英国军情六处局长在多哈论坛警告 AI 恐引发广泛网络破坏与认知操纵；几乎同步，美国 FBI 与 CISA 预警黑客正利用开源自主渗透框架攻击基础设施，DoorDash 亦证实遭自动化 AI 工具入侵泄密。",
-      "category": "政策与治理",
+      "category": "硅谷大咖",
       "published_at": "2026-12-06T09:30:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-mi6-fbi-agentic-cyber.webp",
@@ -1057,13 +1084,16 @@
         "英国政府官网 (gov.uk) / CBS News · 12 月 5 日",
         "The Hacker News · 12 月 5 日",
         "The Verge · 12 月 4 日"
+      ],
+      "tags": [
+        "开源"
       ]
     },
     {
       "id": "20261206-china-tengchong-aie-education",
       "title": "腾冲论坛与珠海 AIE 展密集落地自主智能体与端侧硬件，AI 进校园边界引发跨境热议",
       "summary": "12 月 5–6 日，腾冲科学家论坛人工智能论坛聚焦自主智能体与科研算力协同，珠海 AIE 电子展集中首发智能眼镜与具身终端；同期澳门基础教育研讨与美国校园集体诉讼形成对照，凸显 AI 育人边界的合规考量。",
-      "category": "政策与治理",
+      "category": "算力风向",
       "published_at": "2026-12-06T09:15:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261206-china-tengchong-aie-education.webp",
@@ -1164,6 +1194,9 @@
         "新华社 / 中国网 · 12 月 5–6 日",
         "东方财富 / 人民网 · 12 月 6 日",
         "Law Commentary · 12 月初"
+      ],
+      "tags": [
+        "Agent"
       ]
     }
   ]

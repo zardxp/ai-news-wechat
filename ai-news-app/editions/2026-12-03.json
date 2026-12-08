@@ -6,7 +6,7 @@
       "id": "20261203-gemini-live",
       "title": "Gemini 4 Live 把开口压到约 0.39 秒，真正的考验还在下一句",
       "summary": "谷歌发布实时对话模型 Gemini 4 Live，将首音延迟压至约 0.39 秒。开口更快只是第一拍，语音产品真正的胜负在打断重规划、并行办事与端到端可控性。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261203-gemini-live.webp",
@@ -146,13 +146,16 @@
       "sources": [
         "Google 官方模型公告 · 12 月 2 日",
         "IT之家 · 12 月 3 日"
+      ],
+      "tags": [
+        "Gemini"
       ]
     },
     {
       "id": "20261203-claude-model-tiers",
       "title": "Claude 下一轮训练暂缓，今天选 Opus 还是 Fable？",
       "summary": "Anthropic 将下一代预训练至少延至一月，但现有 Opus 5.5 与 Fable 5.2 仍在稳定服役。把研发排期与当前选型拆开，用失败样本划清边界才清醒。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261203-claude-model-tiers.webp",
@@ -293,13 +296,16 @@
         "Anthropic Claude 5.2 发布说明",
         "Claude Platform 选型文档",
         "Axios · 12 月 1 日"
+      ],
+      "tags": [
+        "Claude"
       ]
     },
     {
       "id": "20261203-chatgpt-62",
       "title": "ChatGPT 进入 GPT‑6.2 这一代，同个名字背后要看三个入口",
       "summary": "GPT-6.2 已分化出 Astra、Sol 与安全专用 Cyber 等变体，在消费端、开放接口与云托管渠道各有节奏。读懂三层入口差异，团队才能避免版本错判。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261203-chatgpt-62.webp",
@@ -440,13 +446,16 @@
         "OpenAI GPT‑6.2 Astra 与 Sol 发布说明",
         "OpenAI 模型更新记录",
         "OpenAI 与 AWS 公告 · 12 月 1 日"
+      ],
+      "tags": [
+        "OpenAI"
       ]
     },
     {
       "id": "20261203-grok-model-status",
       "title": "Grok Build 有新动作，Grok 模型版本应去哪里确认？",
       "summary": "Cursor 正式更名 Grok Build，带动社区热议 Grok 新版号。拆清产品更名与模型发布两条线，以官方模型列表与可调用标识为准，才能避免被传闻带偏选型。",
-      "category": "模型前线",
+      "category": "大模型头条",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": true,
       "cover": "/covers/articles/20261203-grok-model-status.webp",
@@ -588,13 +597,16 @@
         "xAI API 发布记录",
         "Cursor 官方公告 · 11 月 30 日",
         "Epoch AI 模型目录"
+      ],
+      "tags": [
+        "Grok"
       ]
     },
     {
       "id": "20261203-dots-plus",
       "title": "ChatGPT Dots 扩到 Plus，先给它一件能验收的小事",
       "summary": "OpenAI 向 Plus 用户滚动推送 Dots，初期由 GPT-6.2 Sol 驱动。与其先放开跨系统权限，不如用单场会议纪要测出真实的验收净收益。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-dots-plus.webp",
@@ -679,13 +691,16 @@
       "sources": [
         "ChatGPT 更新记录 · 12 月 2 日",
         "OpenAI Dots 扩展系统卡 · 12 月 2 日"
+      ],
+      "tags": [
+        "OpenAI"
       ]
     },
     {
       "id": "20261203-gemini-translation-test",
       "title": "Gemini 实时翻译更快了，跨语言会议先试这三段话",
       "summary": "Google 称新实时翻译把初始等待降至两秒以内并覆盖七十余种语言。跨国会议能否真正减负，关键要拿真实数字、术语与抢话场景来验。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-gemini-translation-test.webp",
@@ -770,13 +785,16 @@
       "sources": [
         "Google 官方模型公告 · 12 月 2 日",
         "IT之家 · 12 月 3 日"
+      ],
+      "tags": [
+        "Gemini"
       ]
     },
     {
       "id": "20261203-claude-bedrock-agents",
       "title": "Claude Managed Agents 进 Bedrock，工程师少搭一层，谁来验收？",
       "summary": "AWS 将 Claude 托管智能体引入 Bedrock 预览，运行层并入 IAM 与审计体系。部署变轻后，试点成败更取决于权限边界与业务验收。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-claude-bedrock-agents.webp",
@@ -861,13 +879,17 @@
       "sources": [
         "AWS Bedrock 预览公告 · 12 月 1 日",
         "AWS re:Invent 智能体路线说明"
+      ],
+      "tags": [
+        "Claude",
+        "Agent"
       ]
     },
     {
       "id": "20261203-grok-build-migration",
       "title": "Cursor 改名 Grok Build，团队迁移先查这三处",
       "summary": "Cursor 宣布编码产品统一整合至 Grok Build，12 月 7 日起以 @Build 替代 @Cursor。团队平滑切换须紧盯入口、触发词与回归基线。",
-      "category": "工具实战",
+      "category": "Agent实战",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-grok-build-migration.webp",
@@ -951,13 +973,16 @@
       },
       "sources": [
         "Cursor 官方产品公告 · 11 月 30 日"
+      ],
+      "tags": [
+        "Grok"
       ]
     },
     {
       "id": "20261203-frontiercs2",
       "title": "把论文的关键算法拆掉，AI 能把成绩做回来吗？",
       "summary": "伯克利 BAIR 发布 FrontierCS 2，拆掉 48 篇计算机论文的核心算法让 AI 限时重构，并在私密负载上硬碰原作者基线，为科研智能体立起新标尺。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-frontiercs2.webp",
@@ -1042,13 +1067,16 @@
       "sources": [
         "Berkeley Artificial Intelligence Research · 12 月 2 日",
         "FrontierCS 项目"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261203-molmoweb-2",
       "title": "Ai2 开放 MolmoWeb 2，网页助手能否让别人复查？",
       "summary": "Ai2 开源 MolmoWeb 2 多尺寸视觉网页智能体，同步公开训练代码、数据配方与在线强化学习管线，让浏览器操作从黑箱演示迈向可复查的工程基线。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-molmoweb-2.webp",
@@ -1132,13 +1160,17 @@
       },
       "sources": [
         "Allen Institute for AI · 12 月 2 日"
+      ],
+      "tags": [
+        "开源",
+        "Agent"
       ]
     },
     {
       "id": "20261203-insightpro",
       "title": "25.6 万篇论文压成研究地图，InsightPro 让人先找到哪条路？",
       "summary": "Einsia 与清华等团队开源 InsightPro，将约 25.6 万篇论文压缩为 856 个领域的洞见与开放问题索引，以全局上下文替代碎片检索，但仍须回归原文验证。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-insightpro.webp",
@@ -1224,13 +1256,16 @@
         "Einsia 与清华项目页",
         "研究预印本",
         "Einsia 开源公告 · 12 月 2 日"
+      ],
+      "tags": [
+        "开源"
       ]
     },
     {
       "id": "20261203-ladder-poliact",
       "title": "机器人长任务中的 75.7%，应该沿着哪一列读？",
       "summary": "千诀 PoliAct1-Preview 搭档 Qwen3.8-Max 在 LADDER-Lite 拿下 75.7%。读懂成绩须看清误差累积、子榜口径与真机边界。",
-      "category": "研究与开源",
+      "category": "硬核论文",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-ladder-poliact.webp",
@@ -1315,13 +1350,16 @@
       "sources": [
         "LADDER 机器人长任务公开榜单",
         "AITNT · 12 月 3 日日报"
+      ],
+      "tags": [
+        "硬核论文"
       ]
     },
     {
       "id": "20261203-cerebras-nvidia",
       "title": "英伟达联手 Cerebras，为什么把「读提示词」和「写答案」分开？",
       "summary": "NVIDIA 与 Cerebras 宣布面向 2027 年的多年合作，将预填充与解码拆分到异构计算资源。本文拆解分离式推理的工程瓶颈、算力账本与企业压测清单。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-cerebras-nvidia.webp",
@@ -1460,13 +1498,16 @@
       },
       "sources": [
         "NVIDIA 与 Cerebras 联合公告 · 12 月 1 日"
+      ],
+      "tags": [
+        "NVIDIA"
       ]
     },
     {
       "id": "20261203-aws-ai-factories",
       "title": "Claude 和 OpenAI 模型进客户机房，买到的是哪种本地部署？",
       "summary": "AWS 12 月 2 日宣布 AI Factories 可将 Anthropic 与 OpenAI 模型带入客户机房。本文拆解云管本地架构、商业账本与安全验证清单。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-aws-ai-factories.webp",
@@ -1551,13 +1592,17 @@
       "sources": [
         "AWS AI Factories 公告 · 12 月 2 日",
         "OpenAI 与 AWS 合作公告 · 12 月 1 日"
+      ],
+      "tags": [
+        "OpenAI",
+        "Claude"
       ]
     },
     {
       "id": "20261203-lenovo-dsx-pod",
       "title": "AI 工厂开始拼交付，联想的 15 个工作日从哪儿算？",
       "summary": "联想基于 NVIDIA DSX POD 方案打出最快 15 个工作日发货的交付牌。本文拆解整机柜预集成工程、交付账本与机房土建瓶颈，梳理验收清单。",
-      "category": "算力与商业",
+      "category": "算力风向",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-lenovo-dsx-pod.webp",
@@ -1642,13 +1687,16 @@
       "sources": [
         "IT之家 · 12 月 2 日",
         "NVIDIA DSX POD 官方说明"
+      ],
+      "tags": [
+        "NVIDIA"
       ]
     },
     {
       "id": "20261203-deepseek-ascend",
       "title": "DeepSeek 把昇腾推理代码放出来，硬件适配的账终于能拆开算",
       "summary": "DeepSeek 12 月 2 日开放 DeepInfer 在华为昇腾平台的生产级推理代码。本文拆解算子与集合通信适配逻辑、迁移隐性成本与企业复核清单。",
-      "category": "算力与商业",
+      "category": "硬核论文",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-deepseek-ascend.webp",
@@ -1733,13 +1781,16 @@
       "sources": [
         "DeepSeek DeepInfer 项目与部署说明",
         "动点科技 · 12 月 2 日"
+      ],
+      "tags": [
+        "DeepSeek"
       ]
     },
     {
       "id": "20261203-city-governance",
       "title": "九部门谈 AI 城市治理，先从一件设施故障怎样处理看起",
       "summary": "九部门公开“人工智能+城市治理”行动意见，提出建设基础信息库、高质量数据集与治理智能体。政策能否走出演示大屏，最终取决于一次真实设施故障从感知到闭环处置的效率。",
-      "category": "政策与治理",
+      "category": "算力风向",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-city-governance.webp",
@@ -1823,13 +1874,16 @@
       },
       "sources": [
         "国家数据局转载九部门意见 · 12 月 2 日"
+      ],
+      "tags": [
+        "Agent"
       ]
     },
     {
       "id": "20261203-eu-ai-imagery",
       "title": "欧盟 AI 禁令开始适用，应用商店和搜索平台也在回答问题",
       "summary": "12 月 2 日起，欧盟针对非自愿私密内容的 AI 禁令开始适用，欧委会同步依《数字服务法》向应用商店和搜索平台发出信息请求，治理视线正式从模型端延伸至分发入口。",
-      "category": "政策与治理",
+      "category": "算力风向",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-eu-ai-imagery.webp",
@@ -1914,13 +1968,16 @@
       "sources": [
         "欧盟委员会数字战略公告 · 12 月 2 日",
         "欧盟委员会说明 · 12 月 2 日"
+      ],
+      "tags": [
+        "算力风向"
       ]
     },
     {
       "id": "20261203-frontier-pacing",
       "title": "Anthropic 和 OpenAI 都谈放慢脚步，真正要比较的是谁能按暂停",
       "summary": "Anthropic 暂缓下轮预训练并呼吁行业减速，OpenAI 创始团队同期撰文探讨人类控制与能力门槛。只有拆开企业自律、共同提案与外部规则，才能看清谁真能按暂停。",
-      "category": "政策与治理",
+      "category": "硅谷大咖",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-frontier-pacing.webp",
@@ -2007,13 +2064,17 @@
         "OpenAI 创始团队公开文章",
         "Axios · 12 月 1 日",
         "36氪 · 12 月 2 日"
+      ],
+      "tags": [
+        "OpenAI",
+        "Claude"
       ]
     },
     {
       "id": "20261203-sme-ai-handbook",
       "title": "工信部发布中小企业 AI 读本，小公司可以从一张工单开始",
       "summary": "工信部中小企业局发布 2026 年版 AI 应用参考读本，并同期公开“智赋万企”通知。对人力与预算紧绷的小公司来说，从一张可复核工单试起远比批量买账号更稳妥。",
-      "category": "政策与治理",
+      "category": "Agent实战",
       "published_at": "2026-12-03T13:00:00+08:00",
       "is_top": false,
       "cover": "/covers/articles/20261203-sme-ai-handbook.webp",
@@ -2099,6 +2160,9 @@
         "工信部中小企业局读本 · 12 月 2 日",
         "工信部读本解读 · 12 月 2 日",
         "工信部“智赋万企”通知 · 12 月 2 日"
+      ],
+      "tags": [
+        "Agent实战"
       ]
     }
   ]

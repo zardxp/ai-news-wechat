@@ -12,41 +12,49 @@ W, H = 1600, 900
 OUT_W, OUT_H = 1200, 675
 
 PALETTES = {
-    "模型前线": {
+    "大模型头条": {
         "center": (20, 48, 108),
         "edge": (7, 13, 28),
         "primary": (56, 189, 248),
-        "secondary": (37, 99, 235),
+        "secondary": (29, 78, 216),
         "highlight": (251, 191, 36),
     },
-    "工具实战": {
-        "center": (68, 28, 24),
-        "edge": (18, 11, 12),
-        "primary": (239, 108, 77),
-        "secondary": (184, 59, 43),
-        "highlight": (251, 191, 36),
+    "Agent实战": {
+        "center": (76, 30, 14),
+        "edge": (18, 10, 8),
+        "primary": (251, 146, 60),
+        "secondary": (234, 88, 12),
+        "highlight": (253, 224, 71),
     },
-    "研究与开源": {
+    "硬核论文": {
         "center": (16, 68, 64),
         "edge": (6, 20, 20),
         "primary": (52, 211, 153),
         "secondary": (15, 118, 110),
         "highlight": (125, 211, 252),
     },
-    "算力与商业": {
+    "硅谷大咖": {
+        "center": (52, 24, 96),
+        "edge": (13, 9, 28),
+        "primary": (167, 139, 250),
+        "secondary": (124, 58, 237),
+        "highlight": (96, 165, 250),
+    },
+    "算力风向": {
         "center": (76, 42, 16),
         "edge": (18, 12, 7),
         "primary": (245, 158, 11),
         "secondary": (180, 83, 9),
         "highlight": (254, 243, 199),
     },
-    "政策与治理": {
-        "center": (46, 26, 86),
-        "edge": (12, 9, 26),
-        "primary": (167, 139, 250),
-        "secondary": (91, 33, 182),
-        "highlight": (96, 165, 250),
-    },
+}
+
+CATEGORY_SLUGS = {
+    "大模型头条": "frontier",
+    "Agent实战": "agents",
+    "硬核论文": "papers",
+    "硅谷大咖": "silicon",
+    "算力风向": "compute",
 }
 
 
@@ -349,41 +357,64 @@ def verify_cover(path: Path):
     return True, f"{OUT_W}x{OUT_H} ({size // 1024}KB)"
 
 
+def render_cover(seed_key: str, category: str, out_path: Path):
+    s = seed_values(seed_key)
+    pal = PALETTES.get(category, PALETTES["大模型头条"])
+    motif_idx = int(s[0] * 1000) % len(MOTIFS)
+    canvas = MOTIFS[motif_idx](pal, s)
+    final = canvas.convert("RGB").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
+    final.save(out_path, "WEBP", quality=90, method=6)
+    ok, info = verify_cover(out_path)
+    return ok, motif_idx, info
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate parameterized 1200x675 WebP covers for Next AI")
-    parser.add_argument("edition_json", type=Path, help="Path to editions/YYYY-MM-DD.json")
+    parser.add_argument("edition_json", type=Path, nargs="?", default=None, help="Path to editions/YYYY-MM-DD.json")
     parser.add_argument("--skip-existing", action="store_true", help="Keep existing valid cover files")
+    parser.add_argument("--category-covers", action="store_true", help="Also generate 5 fallback category covers")
     parser.add_argument("--public-dir", type=Path, default=None, help="Override ai-news-app/public directory")
     args = parser.parse_args()
 
-    edition = json.loads(args.edition_json.read_text("utf-8"))
-    public_dir = args.public_dir or (args.edition_json.resolve().parent.parent / "public")
+    if not args.edition_json and not args.category_covers:
+        parser.error("必须提供 edition_json 或指定 --category-covers")
+
+    default_public = Path(__file__).resolve().parent.parent / "public"
+    public_dir = args.public_dir or (args.edition_json.resolve().parent.parent / "public" if args.edition_json else default_public)
 
     generated = 0
     skipped = 0
     failures = 0
-    for article in edition["articles"]:
-        cover_rel = article["cover"].lstrip("/")
-        out_path = public_dir / cover_rel
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        if args.skip_existing and out_path.exists():
-            ok, info = verify_cover(out_path)
-            if ok:
-                skipped += 1
-                print(f"[SKIP] {article['id']}: {info}")
-                continue
-        s = seed_values(article["id"])
-        pal = PALETTES.get(article["category"], PALETTES["模型前线"])
-        motif_idx = int(s[0] * 1000) % len(MOTIFS)
-        canvas = MOTIFS[motif_idx](pal, s)
-        final = canvas.convert("RGB").resize((OUT_W, OUT_H), Image.Resampling.LANCZOS)
-        final.save(out_path, "WEBP", quality=90, method=6)
-        ok, info = verify_cover(out_path)
-        status = "OK" if ok else "FAIL"
-        if not ok:
-            failures += 1
-        generated += 1
-        print(f"[{status}] {article['id']} (motif #{motif_idx}): {info}")
+
+    if args.category_covers:
+        for cat_name, slug in CATEGORY_SLUGS.items():
+            out_path = public_dir / "covers" / f"{slug}.webp"
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            ok, motif_idx, info = render_cover(f"category-{slug}", cat_name, out_path)
+            status = "OK" if ok else "FAIL"
+            if not ok:
+                failures += 1
+            generated += 1
+            print(f"[{status}] category/{slug} (motif #{motif_idx}): {info}")
+
+    if args.edition_json:
+        edition = json.loads(args.edition_json.read_text("utf-8"))
+        for article in edition["articles"]:
+            cover_rel = article["cover"].lstrip("/")
+            out_path = public_dir / cover_rel
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            if args.skip_existing and out_path.exists():
+                ok, info = verify_cover(out_path)
+                if ok:
+                    skipped += 1
+                    print(f"[SKIP] {article['id']}: {info}")
+                    continue
+            ok, motif_idx, info = render_cover(article["id"], article["category"], out_path)
+            status = "OK" if ok else "FAIL"
+            if not ok:
+                failures += 1
+            generated += 1
+            print(f"[{status}] {article['id']} (motif #{motif_idx}): {info}")
 
     print(f"Summary: generated={generated}, skipped={skipped}, failures={failures}")
     if failures:

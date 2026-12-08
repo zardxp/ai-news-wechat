@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-浏览器打开 Vite 输出的地址。首页按更新日期从新到旧查看历期文章，支持按日期筛选、五个栏目、正文搜索和版本更新日志。
+浏览器打开 Vite 输出的地址。首页按更新日期从新到旧查看历期文章，支持按日期筛选、五大板块（大模型头条 / Agent实战 / 硬核论文 / 硅谷大咖 / 算力风向）、焦点阵营（OpenAI / Claude / Gemini / Grok / 开源与国产）、正文搜索和版本更新日志。
 
 ## 内容与构建
 
@@ -19,7 +19,7 @@ npm run dev
 
 ### 省流采编与每日定时发布
 
-- `../.venv/bin/python scripts/fetch-candidates.py --hours 72`：本地拉取并去重多源 RSS 候选池。
+- `../.venv/bin/python scripts/fetch-candidates.py --hours 72`：本地三级分层拉取并去重全球御三家与主流大模型官方 RSS/HN 候选池。
 - `node scripts/assemble-edition.mjs <YYYY-MM-DD> <batch1.json> ...`：汇总分批稿件生成期刊归档。
 - `../.venv/bin/python scripts/generate-covers.py editions/<YYYY-MM-DD>.json --skip-existing`：对未单独生图的文章按栏目色系与文章 ID 参数化生成 `1200×675` WebP 专属封面并校验尺寸。
 - `bash scripts/publish-miaoda.sh [YYYY-MM-DD] [--dry-run]`：将前端源码与期刊归档同步至常驻妙搭仓 `/Users/xiejicong/Projects/next-ai-miaoda`（`app_17keb7xzvar`）、校验构建并发布上线，同时备份 GitHub。

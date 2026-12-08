@@ -114,7 +114,7 @@ if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" ]]; then
   CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目"
   echo "[$(date '+%F %T')] [Phase 1] 本地零 Token 拉取 RSS 候选池与近期篇目..."
   "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/fetch-candidates.py" \
-    --hours 48 --limit 65 --out "$WORK_DIR/candidates.md"
+    --hours 72 --limit 75 --out "$WORK_DIR/candidates.md"
 
   "$ROOT_DIR/.venv/bin/python" -c '
 import glob, json, os, sys

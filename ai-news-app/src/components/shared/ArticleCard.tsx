@@ -1,31 +1,73 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { Article, coverUrl, readingMinutes } from '@/lib/data';
+import { Article, coverUrl, extractArticleLabs, getCategoryMeta, readingMinutes } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 export function CategoryBadge({ name }: { name: string }) {
-  return <span className="font-semibold text-[#a33526]">{name}</span>;
+  const meta = getCategoryMeta(name);
+  return (
+    <span
+      className="inline-flex items-center rounded-sm px-1.5 py-0.5 text-[11px] font-bold tracking-tight"
+      style={{
+        backgroundColor: meta.softBg,
+        color: meta.badgeText,
+        border: `1px solid ${meta.border}`,
+      }}
+    >
+      {name}
+    </span>
+  );
 }
 
 export function ArticleCard({ article, compact = false }: { article: Article; compact?: boolean }) {
+  const labs = extractArticleLabs(article).slice(0, 2);
   return (
     <Link
       to={`/a/${article.id}`}
-      className={cn('group grid min-w-0 gap-3 border-b border-stone-300 pb-4 sm:gap-4',
-        compact ? 'grid-cols-[1fr_4rem]' : 'grid-cols-[1fr_5.5rem] sm:grid-cols-[1fr_7rem]')}
+      className={cn(
+        'group grid min-w-0 gap-3 rounded-lg border border-slate-200/90 bg-white p-3.5 transition active:bg-slate-50 sm:gap-4 sm:p-4 sm:hover:-translate-y-0.5 sm:hover:border-blue-300/80 sm:hover:shadow-md',
+        compact ? 'grid-cols-[1fr_4.5rem]' : 'grid-cols-[1fr_5.5rem] sm:grid-cols-[1fr_7.5rem]',
+      )}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-xs text-stone-600">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
           <CategoryBadge name={article.category} />
+          {article.is_top && (
+            <span className="rounded-sm bg-orange-50 px-1.5 py-0.5 text-[10px] font-bold text-[#ea580c]">
+              头条
+            </span>
+          )}
           <span>· {readingMinutes(article)} 分钟</span>
         </div>
-        <h3 className={cn('mt-1.5 font-bold leading-snug text-stone-950 group-hover:text-[#9c3224]', compact ? 'text-base' : 'text-lg')}>
+        <h3
+          className={cn(
+            'mt-1.5 font-extrabold leading-snug text-slate-950 transition group-hover:text-[#1d4ed8]',
+            compact ? 'text-base' : 'text-[17px] sm:text-lg',
+          )}
+        >
           {article.title}
-          <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 align-baseline text-stone-500" aria-hidden="true" />
+          <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 align-baseline text-slate-400 group-hover:text-[#1d4ed8]" aria-hidden="true" />
         </h3>
-        {!compact && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-stone-600">{article.summary}</p>}
+        {!compact && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">{article.summary}</p>}
+        {!compact && labs.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {labs.map((lab) => (
+              <span
+                key={lab.slug}
+                className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600"
+              >
+                #{lab.shortLabel}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      <img src={coverUrl(article)} alt={article.cover_caption ?? article.title} loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />
+      <img
+        src={coverUrl(article)}
+        alt={article.cover_caption ?? article.title}
+        loading="lazy"
+        className="aspect-[4/3] w-full self-start rounded-md object-cover"
+      />
     </Link>
   );
 }

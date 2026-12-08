@@ -97,6 +97,11 @@ def build_success_markdown(
 
     top_articles = [a for a in articles if a.get("is_top")]
     other_articles = [a for a in articles if not a.get("is_top")]
+    cat_counts: Dict[str, int] = {}
+    for art in articles:
+        cat = art.get("category") or "资讯"
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+    cat_summary = " · ".join(f"{k} {v}" for k, v in cat_counts.items())
 
     release_id = log_info.get("release_id")
     version_line = f"- **版本**：`v{version}`"
@@ -109,6 +114,8 @@ def build_success_markdown(
         version_line,
         f"- **内容**：共 {len(articles)} 篇（头条 {len(top_articles)} 篇）",
     ]
+    if cat_summary:
+        lines.append(f"- **板块分布**：{cat_summary}")
     if duration:
         lines.append(f"- **耗时**：{duration}")
     lines.extend([

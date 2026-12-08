@@ -3,25 +3,28 @@ import { CATEGORIES } from '@/lib/data';
 export default function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-black tracking-tight sm:text-4xl">关于 Next AI</h1>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-stone-700">
-        Next AI 是一本中文科技日刊。我们从国内外媒体、机构公告和原始研究中选题，写清楚发生了什么、为什么重要，以及证据能说明什么。
+      <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">关于 Next AI</h1>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
+        Next AI 是一本聚焦全球前沿大模型的中文科技日刊。自 2.1 版起，我们参考头部科技媒体的高密度前线采编架构，重点追踪美国御三家（OpenAI / Anthropic / Google DeepMind）与全球主流大模型（Grok / Meta / DeepSeek / Qwen / Cohere）的最新发布、Agent 实战、硬核论文与硅谷风向。
       </p>
-      <section className="mt-8 border-t border-stone-300 pt-5">
-        <h2 className="font-bold">五个栏目</h2>
-        <dl className="mt-3 divide-y divide-stone-300">
-          {CATEGORIES.map(({ name, description }) => (
-            <div key={name} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr]">
-              <dt className="font-semibold">{name}</dt>
-              <dd className="text-stone-700">{description}</dd>
+      <section className="mt-8 border-t border-slate-200 pt-5">
+        <h2 className="font-extrabold text-slate-950">五大板块</h2>
+        <dl className="mt-3 divide-y divide-slate-200">
+          {CATEGORIES.map(({ name, color, description }) => (
+            <div key={name} className="grid gap-1 py-3.5 sm:grid-cols-[9rem_1fr]">
+              <dt className="flex items-center gap-2 font-bold text-slate-950">
+                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+                {name}
+              </dt>
+              <dd className="text-sm leading-6 text-slate-600">{description}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <section className="mt-8 border-t border-stone-300 pt-5">
-        <h2 className="font-bold">内容与图片</h2>
-        <p className="mt-2 text-sm leading-7 text-stone-700">
-          每篇文章在 App 内提供全文及出处名称。图片为栏目概念插图，图解由编辑制作。涉及厂商自测、研究基准、预览资格或未来计划时，正文会标明证据范围。
+      <section className="mt-8 border-t border-slate-200 pt-5">
+        <h2 className="font-extrabold text-slate-950">编辑与核验原则</h2>
+        <p className="mt-2 text-sm leading-7 text-slate-600">
+          每篇文章在站内提供完整正文、信息图解与核验信源名称。高密度短段配合关键结论高亮，拒绝水文与公文腔；涉及厂商基准自测、预览资格或路线图时，正文会标明证据范围。
         </p>
       </section>
     </main>
