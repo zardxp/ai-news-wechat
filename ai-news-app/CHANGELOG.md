@@ -1,5 +1,9 @@
 # 更新日志
 
+## 2.0.2 · 2026-12-08
+
+- 刊发 2026 年 12 月 8 日全新一期共 10 篇原创资讯（模型前线、工具实战、研究与开源、算力与商业、政策与治理每栏 2 篇，含 2 篇置顶深读与 8 篇精炼解读，全期配 10 张专属封面与 22 组原生图解），覆盖英伟达收购 Mellanox 非公开协议遭美国国会深挖与 DeepSeek InfiniBand 组网讨论、阿里 ATH 实验室发布 45 秒直出与 70 个全模态参考视频大模型 HappyWan、MiniMax M4 携 MFlashKV 与 MSA2 将 KV Cache 成本降 99.4% 及 Gemini 4 持久隐式缓存、Nvidia/微软/OpenAI/Notion 联合启动 Interoperable Context 开放倡议及 Grok Build 多人协同与 Claude Code RCT 实证、AWS Agentic OS 与 AgentCore 四大生产级基建能力、微软基于 Qwen3.5 开源端侧安卓代理 Sico-GUI、讯飞医疗影像大模型 1 万例盲测登顶哈佛 ReXrank 与蚂蚁数科开源高安全零知识证明虚拟机、摩尔线程 2 万张 MTT S5000 单体智算集群全点亮与 Arm AGI CPU 生态协同、AMD 收购机器人仿真公司 Robotec.ai 与 Instinct × DoorDash 智能体履约合作、Suno 推出“人类参与创作”徽章与 Meta 取消数据中心地方政府 NDA，同步归档 `EDITORIAL-SOURCES-2026-12-08.md`。
+
 ## 2.0.1 · 2026-12-07
 
 - 修复安卓端查看资讯图片无法横屏的问题：解除 PWA 清单 `orientation: portrait` 锁定（调整为 `any`），并在发布脚本中自动同步内联清单至妙搭前端模板。
