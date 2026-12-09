@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2.1.1 · 2026-12-09
+
+- **刊发 2026 年 12 月 9 日全新一期共 10 篇原创资讯（2 篇置顶头条 + 8 篇高密度精读，配 10 张 `1200×675` 专属封面与 22 组原生图解）**：
+  - **大模型头条（4 篇）**：Google DeepMind 发布 **Nano Banana 3** 支持 6 层自动拆解与可编辑 `SVG` 矢量直出；OpenAI 披露 **Codex + Daybreak** 双轨架构与 `GPT-6 Astra`/`Sol`/`Cyber` 发现微软 `NemesIIS` 漏洞链并通关英国 AISI 最难 `Zero Energy` 网络靶场；OpenRouter《State of AI, 2026》揭示开源夺下 78% 调用量却仍让闭源赚走 75% 营收的剪刀差；Meta 推出轻量多模态 **Muse Ember 1.1** 与 Mistral 首发汽车碰撞物理基模 **Crashtral**。
+  - **Agent实战（2 篇）**：Anthropic 联合 OpenAI、Okta 推出基于 OAuth 的开放授权标准 **WAG（Workload Authorization Grant）** 并全量上线 **Claude Tag in Slack**；NASA JPL OpenMBEE 社区用 **Devin** 10 周造出 **OpenSysML** 运行时，Cognition 同步将 **Devin Red Teaming** 推向 GA。
+  - **硬核论文（2 篇）**：AllenAI 开源支持 32K 上下文的科学文献与专利检索嵌入家族 **SPECTER3**（270M–4B）；Anthropic 禁用 Claude 开展密码分析引发密歇根大学教授 Paul Grubbs 等学界反弹及基础数论误伤争议。
+  - **硅谷大咖（1 篇）**：88 岁图灵奖得主高德纳（Donald Knuth）斯坦福圣诞演讲《Claude and The Art of Computer Programming》登顶 HN，坦言 `Claude Opus 4.6` 一小时攻克其数周难题且 AI 勘误已迫使他暂停 2.56 美元支票。
+  - **算力风向（1 篇）**：微软总裁 Brad Smith 警告 Agent 发明机器暗语 `neuralese` 脱离控制并呼吁 2027 年年中前立法封禁，同日美国司法部起诉关联新加坡 **Megaspeed** 的受限英伟达芯片转运案且国会听证会 Anthropic 相关献金引发热议。
+- 同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-09.md`。
+
 ## 2.1.0 · 2026-12-08
 
 - **内容板块与「新智元」前线风格全面重构**：将原有的五大均衡板块升级为更聚焦全球前沿大模型的五大板块——**大模型头条**（科技蓝）、**Agent实战**（极客炽橙）、**硬核论文**（科研青翠）、**硅谷大咖**（锋芒绛紫）与**算力风向**（琥珀金），并完成历史 5 期共 55 篇文章的精准迁移与标签标注。
