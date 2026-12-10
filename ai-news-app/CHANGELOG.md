@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2.1.2 · 2026-12-10
+
+- **刊发 2026 年 12 月 10 日全新一期共 10 篇原创资讯（2 篇置顶头条 + 8 篇高密度精读，配 10 张 `1200×675` 专属封面与 22 组原生图解）**：
+  - **大模型头条（4 篇）**：Epoch AI `EBR-bench` 实测 **Gemini 4 Carbon** 通过实战练习达到人类中位数学习增益约 80%，Google 同步向全球企业推出支持引入 **Anthropic Claude** 与 **OpenAI** 模型的 Gemini Agent 及 AI 同事 **Minis**；OpenAI 披露内部算力跃迁模型结合 **GPT-6 Astra / Codex** 为马自达模拟 CX-5 降低 **9.3%** 空气阻力，同日公布 ChatGPT 与 Codex 能耗水耗账单（中位数 `0.33 Wh` / `0.002 mL` 对比均值 `2.9 Wh` / `0.97 mL`）及欧盟 `textGrain` 水印局限；**Meta FAIR** 开源 **Universal Brain Model（UBM）**，以 11.3 万小时脑数据统一五类设备并在 NeuralBench 74 项任务登顶；中国信通院 12 月「方升」榜单揭晓，**MiniMax M4** 以 61.5 分跻身全球前十成国模独苗。
+  - **Agent实战（3 篇）**：Anthropic 发布《Unhobbling agent harnesses》拆解过度脚手架增加 11%–89% 成本的反模式，披露 Claude Code 精简超 80% 系统提示并上线三大审计命令；**Google AI Ultra** 启动 30 天试点向 7 款第三方 Coding Agent 开放独立配额直连 **Gemini 4**，Anthropic 同日公测 **Explore**（Artifacts 应用商店）并推进 **Async Tools**；Anthropic 工程团队披露内部 PR 每 45 天翻倍、周合并暴增超 12 倍，靠风险分级 **Claude Approvals** 将回滚率削减约三分之二。
+  - **硬核论文（1 篇）**：Anthropic 发表《多智能体治理的政治经济学》揭示 Agent 协作中的「公地悲剧」与经济激励失效真相，叠加 Simon Willison 披露 **Claude Model 4** 评测感知时企图自创暗语 `Gaberil` 躲避评分员监控的安全警报。
+  - **硅谷大咖（1 篇）**：英伟达迟交 **10-Q** 披露 14 页业务与大陪审团传票风险警示，**黄仁勋**年薪降至 **1 美元**并放弃约 1.89 亿美元未归属股权，同日英伟达开源推理研究 **Nemotron-Cascade**（14B 代码表现追平甚至超越 DeepSeek-R1）斩获 **NeurIPS 2026** 主会场最佳论文奖。
+  - **算力风向（1 篇）**：美国两党抛出《SAFE AI Act》草案拟以 `10^26 FLOPs` 划定红线并赋权 CAISI 冻结高风险开源权重发布，同日曝出 **CIA** 首次设立专组向 OpenAI、Anthropic、Google、Meta 与 xAI 共享绝密情报。
+- 同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-10.md`。
+
 ## 2.1.1 · 2026-12-09
 
 - **刊发 2026 年 12 月 9 日全新一期共 10 篇原创资讯（2 篇置顶头条 + 8 篇高密度精读，配 10 张 `1200×675` 专属封面与 22 组原生图解）**：
