@@ -62,7 +62,10 @@ echo "===== [$(date '+%F %T')] Next AI 每日更新开始 ($TODAY, force=$FORCE)
 EDITION_FILE="$APP_DIR/editions/${TODAY}.json"
 MARKER_FILE="$LOG_DIR/.published-${TODAY}"
 
-if [[ "$FORCE" -eq 0 && -f "$MARKER_FILE" && -f "$EDITION_FILE" ]]; then
+WORK_DIR="$LOG_DIR/work-${TODAY}"
+PENDING_VERSION="$WORK_DIR/editorial-pending-version"
+
+if [[ "$FORCE" -eq 0 && -f "$MARKER_FILE" && -f "$EDITION_FILE" && ! -f "$PENDING_VERSION" ]]; then
   echo "[$(date '+%F %T')] ${TODAY} 期已发布过（$MARKER_FILE 存在），零 Token 跳过。"
   exit 0
 fi
@@ -107,8 +110,7 @@ on_exit() {
 }
 trap on_exit EXIT
 
-if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" ]]; then
-  WORK_DIR="$LOG_DIR/work-${TODAY}"
+if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" || -f "$PENDING_VERSION" ]]; then
   mkdir -p "$WORK_DIR"
 
   CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目"
@@ -118,9 +120,9 @@ if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" ]]; then
 
   "$ROOT_DIR/.venv/bin/python" -c '
 import glob, json, os, sys
-ed_dir = sys.argv[1]
-out_path = sys.argv[2]
-files = sorted(glob.glob(os.path.join(ed_dir, "*.json")), reverse=True)[:3]
+ed_dir, target, out_path = sys.argv[1:]
+files = sorted((f for f in glob.glob(os.path.join(ed_dir, "*.json"))
+                if os.path.basename(f) < target + ".json"), reverse=True)[:3]
 lines = []
 for f in files:
     d = json.load(open(f, encoding="utf-8"))
@@ -131,16 +133,22 @@ for f in files:
         lines.append(f"{aid} | {cat} | {title}")
 open(out_path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(f"Wrote {len(lines)} recent title lines to {out_path}")
-' "$APP_DIR/editions" "$WORK_DIR/recent-titles.txt"
+' "$APP_DIR/editions" "$TODAY" "$WORK_DIR/recent-titles.txt"
 
-  NEXT_VERSION="$(node -e "
-    const fs = require('node:fs');
-    const v = JSON.parse(fs.readFileSync('$APP_DIR/package.json', 'utf8')).version;
-    const p = v.split('-')[0].split('.').map((n) => Number(n) || 0);
-    while (p.length < 3) p.push(0);
-    p[2] += 1;
-    console.log(p.slice(0, 3).join('.'));
-  ")"
+  if [[ -f "$PENDING_VERSION" ]]; then
+    NEXT_VERSION="$(cat "$PENDING_VERSION")"
+  else
+    NEXT_VERSION="$(node -e "
+      const fs = require('node:fs');
+      const v = JSON.parse(fs.readFileSync('$APP_DIR/package.json', 'utf8')).version;
+      const p = v.split('-')[0].split('.').map((n) => Number(n) || 0);
+      while (p.length < 3) p.push(0);
+      p[2] += 1;
+      console.log(p.slice(0, 3).join('.'));
+    ")"
+    echo "$NEXT_VERSION" > "$PENDING_VERSION.tmp"
+    mv "$PENDING_VERSION.tmp" "$PENDING_VERSION"
+  fi
 
   PROMPT="$(ROOT_DIR="$ROOT_DIR" WORK_DIR="$WORK_DIR" TODAY="$TODAY" TODAY_COMPACT="$TODAY_COMPACT" NEXT_VERSION="$NEXT_VERSION" \
     "$ROOT_DIR/.venv/bin/python" -c '
@@ -155,11 +163,34 @@ print(tpl)
   CURRENT_STAGE="Phase 2：无头 agy 采编"
   echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=${TODAY}, next_version=${NEXT_VERSION}）..."
   cd "$ROOT_DIR"
-  agy --print "$PROMPT" \
-    --mode auto \
-    --dangerously-skip-permissions \
-    --model gemini-4-hydrogen-high \
-    --print-timeout 25m
+  edition_ready() {
+    [[ -s "$EDITION_FILE" && -s "$ROOT_DIR/EDITORIAL-SOURCES-${TODAY}.md" ]] &&
+      grep -Fqx "## $NEXT_VERSION · $TODAY" "$APP_DIR/CHANGELOG.md" &&
+      node -e '
+        const [file, pkg, date, version] = process.argv.slice(1);
+        const issue = require(file);
+        const ok = issue.edition === date && require(pkg).version === version &&
+          issue.articles.length === 10 && issue.articles.filter(a => a.is_top === true).length === 2;
+        process.exit(ok ? 0 : 1);
+      ' "$EDITION_FILE" "$APP_DIR/package.json" "$TODAY" "$NEXT_VERSION" &&
+      node "$APP_DIR/scripts/check-edition.mjs"
+  }
+
+  if agy --print "$PROMPT" --mode auto --dangerously-skip-permissions \
+      --model gemini-4-hydrogen-high --print-timeout 25m && edition_ready; then
+    echo "agy 采编校验通过"
+  else
+    CURRENT_STAGE="Phase 2：Codex 备用采编"
+    echo "[$(date '+%F %T')] agy 退出异常或产物未通过校验，自动切换 Codex（${TODAY}）"
+    "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/codex-editor.py" <<< "$PROMPT"
+    if ! edition_ready; then
+      echo "Codex 接手后期刊仍未通过校验" >&2
+      exit 1
+    fi
+    echo "Codex 备用采编校验通过"
+  fi
+  # 强制重采编后沿用本轮发布结果；构建失败时允许下次从发布阶段重试。
+  rm -f "$MARKER_FILE" "$PENDING_VERSION"
 fi
 
 CURRENT_STAGE="Phase 2 校验：检查期刊文件"
