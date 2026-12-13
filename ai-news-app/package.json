@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.app.json",
     "lint": "concurrently npm:typecheck npm:lint:eslint",
     "lint:eslint": "eslint src",
-    "check:edition": "node scripts/check-edition.mjs"
+    "check:edition": "node scripts/check-edition.mjs && node scripts/check-duplicate-editions.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "5.4.0",
