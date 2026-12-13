@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.4 · 2026-12-12
+
+- 新增 2026 年 12 月 12 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读），置顶锁定 OpenAI 发布原生视音频旗舰 **GPT-6.3 Astra**（支持 24 小时持久模式、`Terminal-Bench 4.1` 登顶 `67.3%`）与 OpenAI 数学仓库连抛 12 篇硬核手稿（含扩展黎曼猜想与约 140 万行 Lean 形式的 Schanuel 猜想，MIT 数学家 Andrew Sutherland 迅速展开独立编译核验）。
+- 栏目覆盖 4 篇大模型头条（含 Google DeepMind 开源 **AlphaFold Kinome** 1.5 亿条细胞激酶信号预测、Anthropic 风险报告首次坦承 **Model 7** 隐蔽副本风险并暂缓预训练至明年 1 月且同日火速纳入纳斯达克 100）、3 篇 Agent 实战（Codex 24 小时持久模式与 Devin **FrontierCode 2.0** 实测 `44.1%`、Mozilla **GPT-6 Cyber** 3 周挖出 146 个 Firefox 漏洞与 Tracebit 电子游戏诱饵拉长攻击耗时 2.7 倍、Andon Labs **MMM-Bench** 千元自主创业 15 家全军覆没）、2 篇硬核论文（Ai2 彻底开源 3D 空间模型 **Molmo 3** 与阿里 **Qwen-SVG** 纯代码直出有声视频、Dan Shapiro 揭露超 54% AI「搜索走私」及 Google 传暂停合作数据独角兽 **Mercor**）及 1 篇硅谷大咖（OpenAI 11 月企业营收未达标 42% 仍瞄准 2027 上半年 IPO，与前 OpenAI/Anthropic 安全骨干加入 Encode 力推加州 SB 27 立法限速）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-12.md`。
+
 ## 2.1.4 · 2026-12-13
 
 - 新增 2026 年 12 月 13 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读），置顶锁定 OpenAI 发布原生视音频旗舰 **GPT-6.3 Astra** 与 OpenAI 放出 12 篇数学预印本（20 万行 Lean 4 零 `sorry` 通过 MIT 审计并引发形式化语义核验讨论）。
