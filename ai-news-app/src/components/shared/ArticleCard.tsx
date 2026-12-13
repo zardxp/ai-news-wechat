@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { Article, coverUrl, extractArticleLabs, getCategoryMeta, readingMinutes } from '@/lib/data';
+import { type Article, articleUpdateTime, coverUrl, extractArticleLabs, getCategoryMeta } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 export function CategoryBadge({ name }: { name: string }) {
@@ -16,6 +16,24 @@ export function CategoryBadge({ name }: { name: string }) {
     >
       {name}
     </span>
+  );
+}
+
+const articleYearFormat = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric' });
+const articleTimeFormat = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+
+export function ArticleTime({ article }: { article: Article }) {
+  const timestamp = articleUpdateTime(article);
+  const fullTime = articleTimeFormat.format(new Date(timestamp));
+  const shortTime = fullTime.replace(articleYearFormat.format(), '');
+  const label = article.updated_at ? '更新' : '发布';
+  return (
+    <time dateTime={timestamp} className="break-keep tabular-nums" title={`北京时间 ${fullTime}`}>
+      {shortTime} {label}
+    </time>
   );
 }
 
@@ -37,7 +55,7 @@ export function ArticleCard({ article, compact = false }: { article: Article; co
               头条
             </span>
           )}
-          <span>· {readingMinutes(article)} 分钟</span>
+          <ArticleTime article={article} />
         </div>
         <h3
           className={cn(

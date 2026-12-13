@@ -218,9 +218,8 @@ export function coverUrl(article: Pick<Article, 'category' | 'cover'>) {
   return dataUrl(`/covers/${slug}.webp`);
 }
 
-export function readingMinutes(article: Article) {
-  const count = article.sections.reduce((total, { paragraphs }) => total + paragraphs.join('').length, 0);
-  return Math.max(1, Math.ceil(count / 360));
+export function articleUpdateTime(article: Article) {
+  return article.updated_at ?? article.published_at;
 }
 
 export function formatDate(date: string) {
@@ -234,7 +233,7 @@ const archiveDate = new Intl.DateTimeFormat('en-CA', {
 });
 
 export function articleUpdateDate(article: Article) {
-  return archiveDate.format(new Date(article.updated_at ?? article.published_at));
+  return archiveDate.format(new Date(articleUpdateTime(article)));
 }
 
 let cache: Promise<Feed> | null = null;
@@ -248,7 +247,7 @@ export function loadFeed(): Promise<Feed> {
       return {
         ...data,
         articles: [...data.articles].sort((a, b) =>
-          Date.parse(b.updated_at ?? b.published_at) - Date.parse(a.updated_at ?? a.published_at)),
+          Date.parse(articleUpdateTime(b)) - Date.parse(articleUpdateTime(a))),
       };
     }).catch((error) => {
       cache = null;

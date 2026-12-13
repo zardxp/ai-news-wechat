@@ -11,10 +11,9 @@ import {
   formatDate,
   getCategoryMeta,
   matchLabFilter,
-  readingMinutes,
   type Article,
 } from '@/lib/data';
-import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
+import { ArticleCard, ArticleTime, CategoryBadge } from '@/components/shared/ArticleCard';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { cn } from '@/lib/utils';
 
@@ -157,7 +156,7 @@ export default function HomePage() {
                   #{tag.shortLabel}
                 </span>
               ))}
-              <span className="text-slate-300">· {readingMinutes(lead)} 分钟</span>
+              <span className="text-slate-200"><ArticleTime article={lead} /></span>
             </div>
             <h2 className="mt-2.5 max-w-2xl text-2xl font-black leading-tight tracking-tight group-hover:underline sm:text-[34px]">
               {lead.title}
@@ -186,7 +185,7 @@ export default function HomePage() {
                         头条
                       </span>
                     )}
-                    <span>· {readingMinutes(article)} 分钟</span>
+                    <ArticleTime article={article} />
                   </div>
                   <h3 className="mt-1.5 text-base font-extrabold leading-snug text-slate-950 group-hover:text-[#1d4ed8]">
                     {article.title}

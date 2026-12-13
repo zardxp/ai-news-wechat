@@ -8,13 +8,12 @@ import {
   extractArticleLabs,
   formatDate,
   getCategoryMeta,
-  readingMinutes,
   sectionCharts,
   sectionImages,
 } from '@/lib/data';
 import { renderInlineMarkdown } from '@/lib/rich-text';
 import { copyText, showToast } from '@/lib/clipboard';
-import { ArticleCard, CategoryBadge } from '@/components/shared/ArticleCard';
+import { ArticleCard, ArticleTime, CategoryBadge } from '@/components/shared/ArticleCard';
 import { EditorialInfographic } from '@/components/shared/EditorialInfographic';
 import { ImageLightbox, type LightboxImage } from '@/components/shared/ImageLightbox';
 import { FeishuArticleSelection } from '@/components/shared/FeishuArticleSelection';
@@ -129,12 +128,10 @@ export default function ArticlePage() {
                   本期重磅
                 </span>
               )}
-              <span>·</span>
-              <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
               {article.updated_at && (
-                <span>· 更新于 <time dateTime={article.updated_at}>{formatDate(article.updated_at)}</time></span>
+                <time dateTime={article.published_at}>{formatDate(article.published_at)} 首发</time>
               )}
-              <span>· {readingMinutes(article)} 分钟</span>
+              <ArticleTime article={article} />
             </div>
 
             <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-[42px]">
