@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.4 · 2026-12-13
+
+- 新增 2026 年 12 月 13 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读），置顶锁定 OpenAI 发布原生视音频旗舰 **GPT-6.3 Astra** 与 OpenAI 放出 12 篇数学预印本（20 万行 Lean 4 零 `sorry` 通过 MIT 审计并引发形式化语义核验讨论）。
+- 栏目覆盖 4 篇大模型头条（含 DeepMind **AlphaFold Kinome** 1.5 亿预测开源与 Anthropic 风险报告首曝 **Model 7** 触及自动研发阈值及纳指 100 纳入）、3 篇 Agent 实战（Codex 24 小时 `∞` 持久模式与 Devin FrontierCode 2.0 实测、Mozilla **GPT-6 Cyber** 挖出 146 个 Firefox 漏洞与 Tracebit 游戏诱偏实验、Andon Labs **MMM-Bench** 千元创业全军覆没）、2 篇硬核论文（AllenAI 开源 **Molmo 3** 与阿里 **Qwen-SVG**、Dan Shapiro 揭露 54%「搜索走私」与训练数据集中度）及 1 篇硅谷大咖（OpenAI 11 月营收增速骤降与 2027 IPO vs DeepSeek 冲刺 2500 亿美元科创板 IPO 及前安全骨干倒戈立法限速）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-13.md`。
+
 ## 2.1.3 · 2026-12-11
 
 - 新增十二月十一日期刊，共十篇，置顶为谷歌 Gemini 双转录模型与 Claude Duet 结束研究预览。
