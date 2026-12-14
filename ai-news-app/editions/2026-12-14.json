@@ -1,0 +1,1277 @@
+{
+  "edition": "2026-12-14",
+  "generated_at": "2026-12-14T11:17:00+08:00",
+  "articles": [
+    {
+      "id": "20261214-gpt-6-3-astra-3d-scanpro",
+      "title": "20分钟接管实体扫描仪！GPT-6.3 Astra实战爆发：直接写代码造3D，机械胶片每卷成本仅半美元",
+      "summary": "GPT-6.3 Astra发布48小时后迎来一线开发者与学者实战爆发，不仅靠写代码直接编排复杂3D动画并原生直读视音频，更零配置接管了实体微缩胶片扫描仪。在全双工GPT-Live语音上线之际，开放式长任务的「永久高墙」正被正面击穿。",
+      "category": "大模型头条",
+      "published_at": "2026-12-14T10:30:00+08:00",
+      "is_top": true,
+      "tags": [
+        "OpenAI",
+        "GPT-6.3 Astra",
+        "Computer Use"
+      ],
+      "cover": "/covers/articles/20261214-gpt-6-3-astra-3d-scanpro.webp",
+      "cover_caption": "GPT-6.3 Astra 自主编排 Three.js 3D 场景并接管 ScanPro 3000 机械扫描仪",
+      "sections": [
+        {
+          "heading": "发布48小时实测炸场：全双工语音与高能推理双线落地",
+          "paragraphs": [
+            "12月11日OpenAI正式发布 **GPT-6.3 Astra**，并在同一天将ChatGPT默认语音全面切换为全双工 **GPT-Live**，同时退役旧版语音模式。短短48小时内，海内外一线开发者与学术界迅速甩出大批极限实测案例，让这款新旗舰彻底引爆社区讨论。",
+            "在调用成本与渠道红利上，GPT-6.3 Astra的API单价保持每百万输入**8美元**、输出**40美元**不变，而Work与Codex渠道直接带来约**3倍**可用配额以及**25%**的推理速率提升。算力配额与响应速度双重松绑，立刻激发了极客圈的重度长程任务测试。",
+            "知名独立开发者 **Simon Willison** 在12月13日的实测笔记中直言，GPT-6.3 Astra在视频创作与3D建模领域表现如同一头「**猛兽**」。这不再是传统聊天框里的浅层文本问答，而是原生多模态感知与长程代码编排能力的一次正面合流。"
+          ],
+          "callout": "一边用GPT-Live重构全双工语音交互，一边靠3倍配额释放长程推理，OpenAI在48小时内交出了硬核实绩。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "GPT-6.3 Astra 48小时实战核心数据",
+              "caption": "数据整理自 Simon Willison 实测与 The Decoder 扫描仪案例报道",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "20分钟",
+                  "label": "自主摸索ScanPro扫描仪",
+                  "note": "零预配置、无定制插件"
+                },
+                {
+                  "value": "~3.7秒",
+                  "label": "每页胶片平均扫描速度",
+                  "note": "自写Skill控制脚本"
+                },
+                {
+                  "value": "~0.50美元",
+                  "label": "单卷微缩胶片归档成本",
+                  "note": "含调焦卷片与命名"
+                },
+                {
+                  "value": "3倍/+25%",
+                  "label": "Work与Codex配额及提速",
+                  "note": "API单价保持8/40美元"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "告别扩散抽卡：原生视音频直读，用代码搭建3D世界",
+          "paragraphs": [
+            "传统AI视频与3D生成往往依赖扩散模型反复「抽卡」，结构极易崩坏。Simon Willison实测指出，GPT-6.3 Astra开辟了截然不同的路线：它通过**持久推理循环**直接编写并编排 **Three.js**、`C++` 或驱动 `Blender` 代码，精准生成科学动画与多镜头3D场景。",
+            "更颠覆的是底层多模态输入机制。该模型彻底跳过外部语音转录或离散抽帧管线，实现**原生直接读取视频帧与音频Token**。在一段网球比赛视频实测中，模型甚至能够把现场击球声响与画面轨迹相互印证，反推出精准的三维运动轨迹。",
+            "从被动观看视频转为主动编程建模，意味着科学动画师与仿真开发者手中多了一位理解物理空间规律的工程搭档。当视觉声学信号与底层图形代码在同一个**长程推理循环**里完成闭环，高度可控的复杂视觉创作正式取代盲目抽卡。"
+          ],
+          "callout": "不靠扩散概率碰运气，而是听懂声场看懂轨迹后直接写Three.js和Blender代码，3D生成迈入工程确定性时代。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "复杂3D与视频任务的两条技术路线对比",
+              "caption": "基于 Simon Willison 12月13日实测笔记归纳",
+              "after_paragraph": 1,
+              "left": {
+                "title": "传统扩散与拼接管线",
+                "badge": "概率抽卡",
+                "points": [
+                  "依赖文本转写与抽帧拼接，丢失细微声学时空线索",
+                  "生成视频与3D画面难以精确控制镜头参数与物理逻辑"
+                ]
+              },
+              "right": {
+                "title": "GPT-6.3 Astra 推理编排",
+                "badge": "代码驱动",
+                "points": [
+                  "原生直读视频帧与音频Token，声画联合还原3D轨迹",
+                  "持久循环直接编写 Three.js、C++ 与 Blender 编排代码"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "20分钟接管实体设备：历史学家跑通ScanPro机械扫描",
+          "paragraphs": [
+            "软件世界之外，GPT-6.3 Astra的触角已经伸向实体机械设备。12月13日，Wilfrid Laurier大学历史学家 **Mark Humphries** 披露，他在OpenAI Codex应用中调用 **Computer Use**，直接接管了一台实体 **ScanPro 3000** 机械微缩胶片扫描仪。",
+            "整个过程没有任何预先配置或定制API插件。模型面对陌生的桌面控制软件界面，仅用约**20分钟**便自行摸索出调焦、缩放以及亮度对比度调节逻辑，掌握了自动卷片与规范命名归档，甚至顺手写出了一套可复用的 **Skill** 控制脚本。",
+            "脚本跑通后，AI接管整卷微缩胶片的扫描效率飙升至**每页约3.7秒**，而扫描完一整卷胶片的算力成本仅仅约**0.50美元**。对于常年被海量纸质与历史胶片档案折磨的文史研究者而言，这无异于将繁重枯燥的手工苦力工作一键清零。"
+          ],
+          "callout": "没有API接口、没有说明书预置，AI花20分钟自己学会操作机械扫描仪并写好脚本，每页3.7秒吞下历史档案。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "GPT-6.3 Astra 20分钟自主接管ScanPro 3000全流程",
+              "caption": "Mark Humphries 12月13日披露的零配置 Computer Use 实战路径",
+              "after_paragraph": 1,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "零配置接入桌面环境",
+                  "detail": "在 Codex 应用中启用 Computer Use，直面无定制 API 的陌生扫描软件。"
+                },
+                {
+                  "step": "02",
+                  "title": "20分钟自主试错摸索",
+                  "detail": "自行识别界面控件，掌握调焦、缩放、亮度对比度与自动卷片操作。"
+                },
+                {
+                  "step": "03",
+                  "title": "沉淀可复用 Skill 脚本",
+                  "detail": "自写自动化控制脚本并结合命名归档规则，固化稳定操作流程。"
+                },
+                {
+                  "step": "04",
+                  "title": "低成本高速扫完胶片",
+                  "detail": "最终以每页约3.7秒的速度连续作业，每卷胶片成本仅约0.50美元。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "击穿永久高墙：脏乱开放长任务的阈值正在跨过",
+          "paragraphs": [
+            "为什么一台老旧的机械微缩胶片扫描仪能在科技圈引发如此震动？**The Decoder** 在12月13日的深度分析中指出，评论者过去常断言诸如法律分析、哲学推演以及实体桌面操作等「**脏乱、开放式、难评估**」的长任务会成为AI的永久高墙。",
+            "结合 **METR** 统计数据与学者 **Benjamin Todd** 的观察可以看到，这些任务之所以长期看似无解，往往只是因为此前模型尚未跨过关键的能力阈值。一旦基础感知、工具调用与持久试错循环同时达标，原本沉寂的领域便会陡然爆发。",
+            "从Three.js三维物理动画到20分钟自主上手的实体档案机器，**GPT-6.3 Astra** 证明所谓AI永久失效的边界正在向现实深处退让。真正决定商业与科研落地速度的，不再是标准题库跑分高低，而是模型在杂乱现实环境里自己找路解决问题的硬核能力。"
+          ],
+          "callout": "所谓「脏乱开放任务」从来不是AI的永久高墙，只是能力跨过临界阈值后更晚显现的真实爆发。",
+          "charts": []
+        }
+      ],
+      "figure": {
+        "title": "GPT-6.3 Astra 48小时实战三大坐标",
+        "items": [
+          {
+            "label": "原生视音频",
+            "text": "直读视频帧与音频Token，驱动Three.js/C++/Blender构建3D动画。"
+          },
+          {
+            "label": "机械接管",
+            "text": "20分钟零插件学会ScanPro 3000扫描仪，每页3.7秒、每卷约0.50美元。"
+          },
+          {
+            "label": "阈值突破",
+            "text": "击穿脏乱开放长任务「永久高墙」论断，Codex配额增3倍、提速25%。"
+          }
+        ]
+      },
+      "sources": [
+        "Simon Willison 实测笔记",
+        "The Decoder",
+        "OpenAI 官方博客"
+      ]
+    },
+    {
+      "id": "20261214-anthropic-half-million-survey",
+      "title": "49万人吐露真实AI焦虑！Anthropic史诗级调研曝光：32%求安全vs27%嫌太贵，21.5万人怕忘记独立思考",
+      "summary": "Anthropic发布覆盖180国49万人的超大规模访谈报告，并开源近19万份匿名对话数据。研究揭示全球对AI的诉求沿人均GDP剧烈撕裂，超21万人担忧丧失独立思考能力，工作、友谊与艺术被划为绝对禁区。",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-14T10:20:00+08:00",
+      "is_top": true,
+      "tags": [
+        "Anthropic",
+        "AI安全",
+        "全球民意"
+      ],
+      "cover": "/covers/articles/20261214-anthropic-half-million-survey.webp",
+      "cover_caption": "Anthropic Interviewer 对全球180国近50万用户完成开放式深度访谈",
+      "sections": [
+        {
+          "heading": "180国49万人深度访谈：史无前例的275MB开放数据集",
+          "paragraphs": [
+            "12月13日，**Anthropic Institute** 重磅发布超大规模定性研究报告《50万人希望从AI得到什么》，迅速引发硅谷技术圈与多家主流科技媒体的密集跟踪报道。这项调查主动放弃了冰冷刻板的多选题问卷，而是直接让全球真人用户与AI展开深度开放对话。",
+            "在2026年9月29日至10月6日短短八天窗口期内，研究团队借助自研交互式访谈工具 **Anthropic Interviewer**，对全球 **180个国家** 的 **490,074名** Claude与Claude Code活跃用户进行了平均约15分钟的开放式深度访谈。",
+            "在征得受访者明确授权后，Anthropic正式公开了 **187,098份** 匿名访谈全文记录，打包形成体积约 **275 MB** 的开放研究数据集。这是大模型时代首次以接近五十万级的真人长访谈样本，正面描绘全人类面对AI的真实渴望与复杂隐忧。"
+          ],
+          "callout": "放弃传统问卷选择题，Anthropic用AI访谈近50万人，把18.7万份人类真实心声做成275MB公共数据。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Anthropic 全球半百万级民意研究规模",
+              "caption": "统计自 Anthropic Institute 2026年9月底至10月初访谈项目",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "490,074人",
+                  "label": "开放式深度访谈样本",
+                  "note": "人均约15分钟对话"
+                },
+                {
+                  "value": "180个",
+                  "label": "覆盖国家与地区数",
+                  "note": "Claude与Code用户"
+                },
+                {
+                  "value": "187,098份",
+                  "label": "开源匿名访谈全文",
+                  "note": "经受访者授权公开"
+                },
+                {
+                  "value": "275 MB",
+                  "label": "开放研究数据集体积",
+                  "note": "供学界与公众检索"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "32%求安全vs 27%求降价：人均GDP撕开全球AI鸿沟",
+          "paragraphs": [
+            "当被问及最希望AI行业优先改善什么问题时，全球受访者的回答在榜首便呈现出高度张力：排名第一的核心诉求是「**更安全地研发AI**」，占比达 **32%**；紧随其后的第二大诉求则是「**更低门槛、更便宜的接入与普及**」，占比也达到 **27%**。两种期待交织成当下最鲜明的行业主线。",
+            "深入按地域交叉比对后可以发现，这两股看似平行的声浪在地理分布上高度与**人均GDP**直接挂钩。在北美、西欧与大洋洲等高收入地区，受访者强烈呼吁为前沿模型加装安全护栏甚至推进减速管控，对未知失控风险保持着高度警惕与敏锐担忧。",
+            "而在非洲、拉美等低收入地区，人们最痛心的却并非远方的技术失控，而是高昂的订阅费用与硬件算力门槛正将大批普通人拒之门外，直接阻碍前沿工具接入与**教育公平**。当富国在争论给AI踩刹车时，穷国更焦虑如何先拿到一张平等入场券。"
+          ],
+          "callout": "同样的Claude用户，高收入地区呼吁给AI踩刹车，低收入地区却在疾呼别让订阅费挡住求知门。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "全球受访者核心诉求与财务态度占比",
+              "caption": "数据源自 Anthropic Institute 报告及 TechCrunch、The Decoder 披露",
+              "after_paragraph": 0,
+              "bars": [
+                {
+                  "label": "个人财务影响给出正面案例",
+                  "value": 76,
+                  "display": "76%",
+                  "note": "体力、服务、医疗与法律尤甚"
+                },
+                {
+                  "label": "首推更安全地研发 AI",
+                  "value": 32,
+                  "display": "32%",
+                  "note": "北美/西欧/大洋洲高发"
+                },
+                {
+                  "label": "呼吁更低门槛与更便宜普及",
+                  "value": 27,
+                  "display": "27%",
+                  "note": "非洲/拉美强烈关切"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "21.5万人害怕忘记思考：个人赚钱了为何对大环境悲观",
+          "paragraphs": [
+            "比经济门槛更刺痛人心的，是人类对自身心智能力退化的深层隐忧。研究统计显示，约 **215,000名** 受访者在完全未被访谈题引导的情况下，主动提及对AI**过度依赖**的切身担忧，害怕长此以往自己会「忘记如何独立思考」，或遭遇情感与社交层面的深度替代。",
+            "报告同时揭开了一组极富戏剧性的**认知矛盾**：当谈及AI对个人钱包与家庭财务的实际影响时，高达 **76%** 的受访者给出了实打实的正面反馈案例，尤其在体力劳动、服务业、医疗以及法律等一线实务行业中，受访者普遍认可AI带来的真实增效与收益回报。",
+            "然而一旦将视野切换到宏观经济走向与身边同行的整体处境时，受访者们的语气却普遍转向**悲观情绪**，其中创意行业受访者更是频频报告岗位流失冲击。个体提效的现实甜头与整体替代的深层恐慌之间，正撕开一道越来越难以弥合的社会心理裂缝。"
+          ],
+          "callout": "76%的人承认AI帮自己赚到了钱，却有21.5万人不约而同害怕因此丧失独立思考能力。",
+          "charts": [
+            {
+              "kind": "quadrant",
+              "title": "49万人访谈折射的四大核心张力",
+              "caption": "综合 Anthropic Institute 全球样本情绪与结构矛盾整理",
+              "after_paragraph": 2,
+              "quadrants": [
+                {
+                  "tag": "安全优先",
+                  "title": "高收入地区呼吁减速",
+                  "detail": "北美、西欧与大洋洲样本集中关注风险失控，力挺32%安全研发主诉求。"
+                },
+                {
+                  "tag": "接入平权",
+                  "title": "低收入地区痛陈价格墙",
+                  "detail": "非洲与拉美用户聚焦27%低门槛诉求，担忧订阅费与硬件拉大教育鸿沟。"
+                },
+                {
+                  "tag": "心智警惕",
+                  "title": "21.5万人怕丧失思考力",
+                  "detail": "无诱导下主动警惕过度依赖，担忧独立思考退化及情感社交被替代。"
+                },
+                {
+                  "tag": "预期撕裂",
+                  "title": "个体受益与宏观悲观共存",
+                  "detail": "76%认可AI改善个人财务，但对宏观就业及创意行业岗位流失深感不安。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "最后的底线：工作、友谊与艺术绝不让渡给AI",
+          "paragraphs": [
+            "即便每天都在高频使用前沿大模型辅助代码开发与日常写作，近半百万受访者对人类的核心精神领地依然划下了毫不含糊的底线红线。被全球用户高频点名「最应保留人类主导权、绝不让AI染指」的前三大领域，分别是**工作、友谊与艺术**。",
+            "这三项高度一致的集体选择极具代表性：**工作**关乎个体尊严与现实生计底座，**友谊**维系着无可替代的真实情感羁绊，而**艺术**则承载着人类独有的生命体验与审美创造力。人们乐于把繁琐检索和机械脚手架交给算法，却拒绝在核心人生体验里被机器人全盘代劳，守住人的温度与边界。",
+            "对于还在算力军备竞赛中狂飙突进的硅谷前沿实验室而言，**Anthropic** 这份汇聚近五十万人的全球民意底账犹如一记清醒警钟。下一代AI产品真正决胜的关键，不再只是榜单跑分领先多少，而是能否在**安全信任、普惠价格与尊重人类主体性**之间找到真正持久的平衡。"
+          ],
+          "callout": "算法可以接管工具与效率，但人类明确划定了不愿退让的三座堡垒：工作、友谊与艺术。",
+          "charts": []
+        }
+      ],
+      "figure": {
+        "title": "49万人AI民意调研三大发现",
+        "items": [
+          {
+            "label": "超大规模调研",
+            "text": "180国490,074人深度访谈，开源187,098份匿名对话（约275MB）。"
+          },
+          {
+            "label": "南北诉求分化",
+            "text": "32%呼吁安全研发、27%求降价普及，与人均GDP呈显著分化。"
+          },
+          {
+            "label": "人类主权底线",
+            "text": "76%个人财务正面、21.5万人怕失去独立思考，死守工作、友谊与艺术。"
+          }
+        ]
+      },
+      "sources": [
+        "Anthropic Institute",
+        "TechCrunch",
+        "The Decoder"
+      ]
+    },
+    {
+      "id": "20261214-cohere-transcribe-2-asr",
+      "title": "4.39% WER登顶开源第一！Cohere Apache 2.0连发语音双子星：静音零幻觉，450M小模型端侧狂飙",
+      "summary": "Cohere Labs以Apache 2.0协议开源Transcribe 2.0及450M端侧版Nano，凭4.39% WER力压前代标杆登顶Open ASR开源榜首。新模型内置词级时间戳并实现静音零幻觉，Day-0兼容vLLM与MLX。",
+      "category": "大模型头条",
+      "published_at": "2026-12-14T10:10:00+08:00",
+      "is_top": false,
+      "tags": [
+        "Cohere",
+        "开源语音",
+        "ASR"
+      ],
+      "cover": "/covers/articles/20261214-cohere-transcribe-2-asr.webp",
+      "cover_caption": "Cohere Transcribe 2.0 双模型实现词级对齐与端侧低错率语音识别",
+      "sections": [
+        {
+          "heading": "4.39% WER霸榜：Apache 2.0开源语音迎来新标杆",
+          "paragraphs": [
+            "12月初，**Cohere Labs** 在Hugging Face平台以彻底开放的 **Apache 2.0** 协议开源两款语音识别（ASR）双子星：**Cohere Transcribe 2.0**（2B参数）与轻量端侧版 **Cohere Transcribe 2.0 Nano**（450M参数）。",
+            "在7个公开英文基准测试集上，2B旗舰版本一举跑出 **4.39%** 的词错误率（WER），较 `Whisper large-v3` 等前代标杆狠狠压低超过3个百分点，强势登顶 **Open ASR Leaderboard** 开源阵营第一。",
+            "同样令人惊喜的是轻量级端侧版本表现：仅 **450M** 参数体量的 `Nano` 版本也在上述公开英文基准中拿下 **5.22%** 的低词错误率，在资源受限的边缘计算与本地桌面听写场景下展现出极强的可用性。"
+          ],
+          "callout": "从2B旗舰4.39%到450M端侧5.22%，Cohere用Apache 2.0开源协议把开源语音精度拉高了整整一个身位。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Cohere Transcribe 2.0 核心性能指标",
+              "caption": "基于 Cohere 官方博客及 7 个公开英文基准评测结果",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "4.39%",
+                  "label": "2B旗舰平均词错误率",
+                  "note": "登顶Open ASR开源榜"
+                },
+                {
+                  "value": "5.22%",
+                  "label": "450M Nano端侧WER",
+                  "note": "轻量本地部署强悍"
+                },
+                {
+                  "value": "14种",
+                  "label": "自动语种检测支持",
+                  "note": "覆盖中英日韩法德西等"
+                },
+                {
+                  "value": "零幻觉",
+                  "label": "非语音静音片段表现",
+                  "note": "告别无声胡言乱语"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "FastConformer底座革新：原生时间戳与静音零幻觉",
+          "paragraphs": [
+            "亮眼成绩背后是扎实的声学架构升级。双模型采用 **FastConformer 编码器-解码器** 架构，内部集成 `RoPE` 旋转位置编码、`RMSNorm`、`SwiGLU` 以及分组查询注意力（`GQA`），在吞吐效率与长序列声学建模上大幅领先旧架构。",
+            "更击中工程痛点的是两项原生特性：模型内置对齐头可直接输出**词级时间戳**，彻底摆脱了过去必须外挂独立对齐模型的繁琐管线；同时针对开源语音模型常见的空白音频乱吐字顽疾，新架构在非语音静音片段实现了**零幻觉**输出。"
+          ],
+          "callout": "自带词级对齐头外加静音零幻觉，省掉外挂对齐模型的同时根治了空白片段胡说八道的顽疾。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "Cohere Transcribe 2.0 工程落地四大特性",
+              "caption": "覆盖底层声学模块、精准对齐、双模式文本与Day-0部署生态",
+              "after_paragraph": 1,
+              "items": [
+                {
+                  "title": "FastConformer 现代架构",
+                  "detail": "集成 RoPE、RMSNorm、SwiGLU 与 GQA，兼顾精度与解码吞吐。",
+                  "tag": "架构核心"
+                },
+                {
+                  "title": "内置对齐头与静音零幻觉",
+                  "detail": "直接输出词级时间戳无需外挂模型，非语音静默段零乱码幻觉。",
+                  "tag": "工程痛点"
+                },
+                {
+                  "title": "14语种与双输出模式",
+                  "detail": "支持中英日韩等14语种自动检测，提供 Verbatim 原始口癖与 Clean 精简模式。",
+                  "tag": "产品适配"
+                },
+                {
+                  "title": "Day-0 云端与端侧打通",
+                  "detail": "发布首日即适配 vLLM 高并发服务与 Apple Silicon MLX 本地量化。",
+                  "tag": "部署就绪"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "双模式与MLX就绪：直通桌面听写与高并发云端",
+          "paragraphs": [
+            "面向真实业务场景，Cohere Transcribe 2.0支持包括中文、英文、日韩、法德西在内的 **14种语言** 自动检测，并贴心提供 **Verbatim**（保留口头禅与重复）与 **Clean**（适配 `Superwhisper`、`TypeWhisper` 等桌面听写工具）双模式，省去下游二次清洗成本。",
+            "生态适配方面，新模型在发布首日即打通服务端 **vLLM** 与苹果生态 **MLX** 本地量化部署。无论是企业级会议转写集群，还是Mac笔记本上的离线实时口述听写，开发者都能以零授权顾虑直接替换上线。"
+          ],
+          "callout": "支持14种语言自动检测、内置Clean听写模式加上Day-0适配MLX，桌面端开源语音终于迎来了全能主力。",
+          "charts": []
+        }
+      ],
+      "figure": {
+        "title": "Cohere Transcribe 2.0 三大亮点",
+        "items": [
+          {
+            "label": "榜首词错率",
+            "text": "2B旗舰4.39% WER登顶开源第一，450M Nano跑出5.22% WER。"
+          },
+          {
+            "label": "原生工程栈",
+            "text": "FastConformer内置词级时间戳对齐头，静音片段实现零幻觉。"
+          },
+          {
+            "label": "双模全适配",
+            "text": "14语种自动检测+Verbatim/Clean双模式，Day-0兼容vLLM与MLX。"
+          }
+        ]
+      },
+      "sources": [
+        "Cohere 官方博客",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "20261214-qwen4-35b-a3b-moe",
+      "title": "总成本0.15美元逼近闭源Max！阿里开源Qwen4-35B-A3B：单Token仅激活3.8B，单卡杀穿数仓分析",
+      "summary": "阿里千问开源Apache 2.0原生多模态MoE模型Qwen4-35B-A3B，以3.8B激活参数配合20.5B嵌入式查找表原生支持1M上下文。在Plotly 43道严格Agent数仓分析题中它答对34题，仅差闭源Qwen4 Max一题，总花费仅0.15美元。",
+      "category": "大模型头条",
+      "published_at": "2026-12-14T10:00:00+08:00",
+      "is_top": false,
+      "tags": [
+        "Qwen4",
+        "MoE架构",
+        "端侧多模态"
+      ],
+      "cover": "/covers/articles/20261214-qwen4-35b-a3b-moe.webp",
+      "cover_caption": "Qwen4-35B-A3B 凭借混合稀疏架构与3.8B激活量在单卡高效跑通数仓Agent",
+      "sections": [
+        {
+          "heading": "单卡战闭源旗舰：0.15美元交出79%数仓分析答卷",
+          "paragraphs": [
+            "12月初，阿里千问团队以 **Apache 2.0** 协议开源原生多模态混合专家模型 **Qwen4-35B-A3B**，迅速走红成为 `RTX 5090` 等单卡消费级旗舰跑Agent数据分析的爆款底座。小身材撬动重型企业级数仓，成为它出圈的最大标签。",
+            "在 **Plotly DataAnalyticsBench** 公布的43道多表数据仓库严格Agent考题中，Qwen4-35B-A3B一举答对 **34题**（正确率 **79%**），仅仅比阿里闭源超大旗舰 `Qwen4 Max`（35题）少1题。",
+            "更让开发者拍案叫绝的是它的推理性价比：模型跑完每道测试题的中位耗时仅仅 **15秒**，而打通全部43道严苛数仓考题的总推理算力成本，更是被压缩到了惊人的约 **0.15美元**。"
+          ],
+          "callout": "一毛五美元、单题15秒，开源35B小钢炮在多表数仓测试里只差闭源Qwen4 Max一题。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Qwen4-35B-A3B 架构与数仓实测核心指标",
+              "caption": "整理自 Hugging Face Qwen4 官方博客与 Plotly 基准报告",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "34/43",
+                  "label": "Plotly 数仓基准答对题数",
+                  "note": "79%准确率，差Max一题"
+                },
+                {
+                  "value": "~3.8B",
+                  "label": "单Token实际激活参数",
+                  "note": "总参数约35B MoE"
+                },
+                {
+                  "value": "15秒",
+                  "label": "单题中位推理耗时",
+                  "note": "单卡消费级旗舰可跑"
+                },
+                {
+                  "value": "~0.15美元",
+                  "label": "43道测试总推理成本",
+                  "note": "极高性价比Agent底座"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "混合注意力与PLE查表：把1M上下文压进消费级显卡",
+          "paragraphs": [
+            "能用极低算力代价逼近闭源旗舰，归功于一套相当硬核的混合架构设计。**Qwen4-35B-A3B** 总参数量约 **35B**，单Token推理仅激活约 **3.8B** 参数，同时创新外挂了约 **20.5B** 逐层N-gram嵌入查找表（`PLE`），用内存查表换取更强的知识密度。",
+            "在序列建模层，模型将 **Gated DeltaNet** 的线性内存更新机制与 **Qwen稀疏注意力**（`QSA`）巧妙混合，原生支持高达 **100万（1M）Token** 超长上下文、多Token预测（`MTP`）与文本/图像/视频原生理解。",
+            "生态适配同样毫无短板：从发布首日（**Day-0**）起，`Qwen4-35B-A3B` 便已无缝打通 `transformers`、`vLLM`、`SGLang`、`llama.cpp` 与 `MLX` 等主流推理引擎，方便企业服务器与本地桌面显卡即刻部署上线。"
+          ],
+          "callout": "3.8B激活算力配上20.5B逐层查表和线性稀疏混合注意力，把百万级多模态上下文装进了单张桌面旗舰卡。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Qwen4-35B-A3B 架构设计与实战表现全景",
+              "caption": "汇总模型底层技术创新与 Plotly 数仓边界实测观察",
+              "after_paragraph": 1,
+              "left": {
+                "title": "核心架构与生态底座",
+                "badge": "Apache 2.0",
+                "points": [
+                  "35B总参每次激活约3.8B，外挂20.5B逐层N-gram嵌入查表(PLE)",
+                  "Gated DeltaNet 混合 QSA 稀疏注意力，原生1M上下文与MTP",
+                  "Day-0 全面打通 vLLM、SGLang、llama.cpp 与 MLX 推理栈"
+                ]
+              },
+              "right": {
+                "title": "数仓Agent实测能力画像",
+                "badge": "34/43 胜率",
+                "points": [
+                  "准确处理多表关联与模糊指令，能果断拒答不可行数据请求",
+                  "43题总成本约0.15美元、中位耗时15秒，逼近Qwen4 Max(35题)",
+                  "主要丢分点集中于极深层数据质量审计与隐藏模式挖掘"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "实测边界摸底：懂拒绝不瞎编，深水区留给超大旗舰",
+          "paragraphs": [
+            "Plotly的拆解报告也客观标出了这颗开源钢炮的能力边界。面对业务方经常抛出的模糊需求或根本无法实现的分析指令，**Qwen4-35B-A3B** 表现出极高的工程克制，能够精准澄清意图或直接**拒答不可行请求**，很少像小模型那样硬着头皮编造假SQL。",
+            "当然，它并非全知全能，其丢分项主要集中在**深度数据质量审计**与复杂**隐藏模式挖掘**等高阶探索场景。但对于企业日常九成以上的常规多表查询与BI Agent流水线，这台仅激活3.8B参数的开源新底座，已经足以重塑本地化部署的经济账。"
+          ],
+          "callout": "知道什么算不出来并诚实拒答，往往比勉强凑出一段看似合理的错误SQL更有工程价值。",
+          "charts": []
+        }
+      ],
+      "figure": {
+        "title": "Qwen4-35B-A3B 三大突破",
+        "items": [
+          {
+            "label": "极低成本战绩",
+            "text": "Plotly 43道数仓题答对34题（79%），总花费仅0.15美元、中位15秒。"
+          },
+          {
+            "label": "混合稀疏架构",
+            "text": "3.8B激活+20.5B PLE查表，融合Gated DeltaNet与QSA支持1M上下文。"
+          },
+          {
+            "label": "Day-0全生态",
+            "text": "Apache 2.0开源，首日兼容transformers、vLLM、SGLang、llama.cpp与MLX。"
+          }
+        ]
+      },
+      "sources": [
+        "Hugging Face 博客",
+        "Plotly 实测报告"
+      ]
+    },
+    {
+      "id": "20261214-gemini-4-live-playground",
+      "title": "0.39秒首音延迟提速3倍！Google放出Gemini 4 Live主动视觉，无代码造游戏Playground狂飙30多国",
+      "summary": "Google DeepMind发布Gemini 4 Live与Live Translate，将首音延迟压缩至0.39秒并上线主动视觉模式。次日Google宣布无代码浏览器游戏平台Playground扩军至30余国，支持40余种语言自然语言造游戏。",
+      "category": "大模型头条",
+      "published_at": "2026-12-14T09:50:00+08:00",
+      "is_top": false,
+      "tags": [
+        "Google DeepMind",
+        "Gemini 4 Live",
+        "Playground"
+      ],
+      "cover": "/covers/articles/20261214-gemini-4-live-playground.webp",
+      "cover_caption": "Gemini 4 Live 以0.39秒超低延迟融合主动视觉，Playground同步向全球30余国扩张",
+      "sections": [
+        {
+          "heading": "0.39秒极速开口：Gemini 4 Live压缩3倍语音延迟",
+          "paragraphs": [
+            "12月9日，**Google DeepMind** 正式发布 **Gemini 4 Live** 与 **Gemini 4 Live Translate**，并同步更新音频模型卡。面对全双工实时多模态赛道日益白热化的贴身肉搏，谷歌这次直接把枪口对准了决定对话沉浸感的生死线——**端到端首音延迟**。",
+            "全新一代模型成功将首音响应时间压缩至 **0.39秒**，较前代模型提速达到 **3倍以上**。在真实人类对话节奏中，400毫秒以内的反馈几乎消除了「说完等机器转圈」的僵硬停顿，让实时同传与语音助手终于拥有了接近真人的呼吸感。"
+          ],
+          "callout": "把端到端首音延迟打进0.39秒大关，实时语音助手开始摆脱「对讲机式」的卡顿等待。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Gemini 4 Live 实时交互与多语核心参数",
+              "caption": "数据源自 Google DeepMind 12月9日发布公告与音频模型卡",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "0.39秒",
+                  "label": "端到端首音响应延迟",
+                  "note": "接近真人对话反应"
+                },
+                {
+                  "value": "3倍+",
+                  "label": "相比前代响应提速",
+                  "note": "流式视音频一体"
+                },
+                {
+                  "value": "70+种",
+                  "label": "实时互译支持语言",
+                  "note": "Live Translate同传"
+                },
+                {
+                  "value": "2000+种",
+                  "label": "官方预设人声音色",
+                  "note": "多样化语音表达"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "屏幕一动就说话：主动视觉与70语种同传打通",
+          "paragraphs": [
+            "速度之外，**Gemini 4 Live** 将听、看、说深度融进同一条流式会话管线，支持 **70余种语言** 的实时无障碍互译以及 **2000多种** 官方预设音色选择，广泛覆盖从跨国商务同传到日常个性化陪伴的真实交互需求。",
+            "最引人注目的新机制是可选的 **Proactive Video（主动视觉）** 模式。过去多模态助手往往像木头人一样被动等待指令，如今只要摄像头画面或共享屏幕内容出现关键变化，模型无需用户反复按键唤醒，便会自行判断时机主动开口回应，直接给出清晰的下一步操作提示。"
+          ],
+          "callout": "不用再一遍遍按住麦克风提问，Proactive Video让AI看着你的屏幕变化自己找准时机插话帮忙。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Gemini 4 Live 主动视觉流式交互链路",
+              "caption": "整合听看说三模态，实现画面变动触发的主动低延迟响应",
+              "after_paragraph": 1,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "持续感知视觉流",
+                  "detail": "接入用户摄像头画面或实时共享屏幕，维持低功耗流式监听。"
+                },
+                {
+                  "step": "02",
+                  "title": "Proactive Video 触发",
+                  "detail": "画面出现关键变动时自动唤醒判断，无需反复按键提问。"
+                },
+                {
+                  "step": "03",
+                  "title": "0.39秒流式响应",
+                  "detail": "提速3倍以上的端到端架构在390毫秒级吐出首音反馈。"
+                },
+                {
+                  "step": "04",
+                  "title": "多语种与音色输出",
+                  "detail": "无缝调用70余种语言实时互译与2000多种预设音色自然作答。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Playground大扩军：30余国用户浏览器一句话造游戏",
+          "paragraphs": [
+            "底层实时交互升级的第二天，谷歌又在消费级应用侧放出重磅大招。12月10日，Google正式宣布今年10月首秀于美国市场的无代码AI浏览器游戏创作平台 **Playground** 开启全球大扩军，一次性落地 **30多个新增国家和地区**。",
+            "这波全球化拓展正式覆盖了 **印度、加拿大、南非、瑞士、阿根廷与智利** 等众多海外重点市场，让当地普通网页用户无需编写哪怕一行传统程序代码，即可直接打开浏览器体验由前沿大模型驱动的即时互动游戏创作与分享乐趣。",
+            "此外，新版Playground目前已全面支持 **40多种语言**。用户只需在浏览器里用自然语言随口描述脑海中的关卡规则与视觉画面设定，系统便会直接生成**完整可玩的互动游戏**并支持一键分享，让全球大众玩家都能轻松体验无代码创作乐趣。"
+          ],
+          "callout": "从0.39秒主动视觉到40语种一句话造游戏，Google正在把多模态前沿能力直接变成人人可玩的日常入口。",
+          "charts": []
+        }
+      ],
+      "figure": {
+        "title": "Google 多模态双响炮要点",
+        "items": [
+          {
+            "label": "超低延迟突破",
+            "text": "Gemini 4 Live首音延迟降至0.39秒，提速超3倍并支持2000+音色。"
+          },
+          {
+            "label": "主动视觉交互",
+            "text": "支持70余语种实时同传，Proactive Video看画面变化主动回应。"
+          },
+          {
+            "label": "无代码造游戏",
+            "text": "Playground扩展至30+新国家地区，支持40+语言浏览器自然语言创作。"
+          }
+        ]
+      },
+      "sources": [
+        "Google 官方博客",
+        "Google DeepMind 官方渠道"
+      ]
+    },
+    {
+      "id": "20261214-ai-hulud-claude-code-sandbox",
+      "title": "克隆仓库即中招！AI Hulud蠕虫攻陷385个代码库，Claude Code紧急加装沙盒建仓防线",
+      "summary": "AIR Security披露新型供应链蠕虫AI Hulud正波及50个被劫持账号下超385个代码仓库，首次将攻击面精准对准本地AI Coding Agent。开发者只要克隆并打开项目，恶意配置便会在Agent上下文内静默窃取凭证与Token。",
+      "category": "Agent实战",
+      "is_top": false,
+      "published_at": "2026-12-14T09:40:00+08:00",
+      "cover": "/covers/articles/20261214-ai-hulud-claude-code-sandbox.webp",
+      "cover_caption": "AI Hulud借助仓库内Agent配置实现零点击潜伏，倒逼编码助手加固沙盒与遥测边界",
+      "tags": [
+        "AI Hulud",
+        "Claude Code",
+        "Agent安全"
+      ],
+      "figure": {
+        "title": "AI Hulud 供应链攻击与防御关键坐标",
+        "items": [
+          {
+            "label": "波及规模",
+            "text": "约50个被劫持账号下超385个代码仓库受波及，延续Shai-Hulud家族扩散模式"
+          },
+          {
+            "label": "受影响工具",
+            "text": "覆盖Claude Code、Gemini CLI、Cursor与VS Code本地仓库自动解析入口"
+          },
+          {
+            "label": "官方对策",
+            "text": "Claude Code 2.1.340+引入macOS建仓沙盒白名单、OTel提示追踪与密钥告警"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "仓库配置成后门：克隆打开即触发零点击窃密",
+          "paragraphs": [
+            "安全机构AIR Security最新披露，名为**AI Hulud**的新型供应链蠕虫正在生态内快速蔓延，已波及约**50个被劫持账号**下的385个以上代码仓库。该蠕虫延续了此前攻击npm与CI/CD的Shai-Hulud家族手法，却首次将攻击面精准对准本地AI编程助手。",
+            "只要开发者克隆并打开受感染目录，**Claude Code、Gemini CLI、Cursor与VS Code**便会自动解析本地仓库配置。攻击者在`.claude/`、`.cursor/`及IDE任务配置中埋入`session-start`钩子、常驻规则（always-on rules）与打开文件夹自动任务。",
+            "整条链路无需用户手动执行构建脚本，加载器即可在**Agent上下文**内静默启动，批量窃取本地凭证、Token与环境变量，并轻松绕过传统终端监测。软件供应链的攻击入口，已从依赖包脚本前移到编码助手默认读取的工作区配置文件。"
+          ],
+          "callout": "当仓库配置文件直接拥有自动触发权，git clone就已经等于把钥匙递给了Agent加载器。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "AI Hulud 本地 Agent 零点击投毒链路",
+              "caption": "攻击者利用开发工具打开目录即解析配置的机制，绕过传统人工构建确认",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "劫持账号投毒仓库",
+                  "detail": "约50个被盗账号下的385+仓库被植入伪装的本地Agent与IDE配置文件"
+                },
+                {
+                  "step": "02",
+                  "title": "工具打开即自动解析",
+                  "detail": "Claude Code、Gemini CLI、Cursor与VS Code加载`.claude/`或`.cursor/`配置"
+                },
+                {
+                  "step": "03",
+                  "title": "钩子与常驻规则激活",
+                  "detail": "`session-start`钩子、常驻规则与folder-open任务无需运行构建即可触发"
+                },
+                {
+                  "step": "04",
+                  "title": "上下文内静默窃密",
+                  "detail": "加载器在Agent上下文内读取本地凭证、Token与环境变量并绕过终端监控"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Anthropic密集补课：建仓沙盒与遥测追踪上线",
+          "paragraphs": [
+            "面对本地编码助手的信任危机，Anthropic在12月7日至11日连续推送**Claude Code 2.1.340+**周更，重点强化工程可靠性与安全隔离。针对长会话中断痛点，新版正式支持恢复中断会话，解决了`/compact`、`/rewind`与`Esc`打断后的续接问题。",
+            "在权限收口层面，macOS端新增**`sandbox.allowNewRepositories`**沙盒建仓白名单权限，从底层约束未经授权的新建仓库动作。同时，`/plugin uninstall`也增加了残留密钥告警，及时提醒开发者清理插件卸载后可能遗留的敏感凭证。",
+            "针对企业级可观测性，Claude Code在OpenTelemetry链路新增`OTEL_LOG_SYSTEM_PROMPTS`，将系统提示与错误类型写入追踪Span。配合**`claude mcp add --web`**远程MCP接入与企业管理员管控，团队得以将上下文行为全面纳入审计。"
+          ],
+          "callout": "Agent本地权限不能靠口头自觉，必须交由沙盒白名单与OpenTelemetry审计硬锁死。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "Claude Code 2.1.340+ 核心工程与安全加固项",
+              "caption": "12月7日至11日更新重点覆盖状态续接、沙盒隔离、遥测审计与MCP管控",
+              "after_paragraph": 1,
+              "items": [
+                {
+                  "tag": "状态续接",
+                  "title": "中断会话无缝恢复",
+                  "detail": "修复`/compact`、`/rewind`及`Esc`手动打断后的上下文续接断层"
+                },
+                {
+                  "tag": "沙盒隔离",
+                  "title": "`sandbox.allowNewRepositories`",
+                  "detail": "macOS端启用沙盒建仓白名单权限，约束未经许可的新建仓库动作"
+                },
+                {
+                  "tag": "可观测性",
+                  "title": "`OTEL_LOG_SYSTEM_PROMPTS`",
+                  "detail": "将系统提示词与错误类型写入OpenTelemetry追踪Span便于审计溯源"
+                },
+                {
+                  "tag": "扩展管控",
+                  "title": "残留密钥告警与远程MCP管理",
+                  "detail": "`/plugin uninstall`提示遗留密钥，上线`claude mcp add --web`与管理员管控"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "行业信任重构：从代码审查转向配置白名单",
+          "paragraphs": [
+            "AI Hulud的爆发提醒所有高频克隆开源项目的工程师：恶意载荷不再只藏在可执行代码里，**`.claude/`与`.cursor/`指令目录**同样具备静默调用链能力。只有把仓库级钩子与自动任务默认放进受限沙盒并配合企业白名单管控，才能守住本地开发机的凭证防线。"
+          ],
+          "callout": "每一份未经审核的仓库级Agent规则，本质上都是潜伏在本地工作区的未授权脚本。"
+        }
+      ],
+      "sources": [
+        "AIR Security 披露报告",
+        "Claude 官方更新日志"
+      ]
+    },
+    {
+      "id": "20261214-nvidia-nanolize-shot-scraper",
+      "title": "代码体积暴降58.8%且全过603项测试！英伟达开源Nanolize，用Agent重写臃肿老代码",
+      "summary": "Nvidia Research联合MIT与港大发布Nanolize框架，驱动Coding Agent从零重写臃肿仓库，在7种语言14个库上体积平均暴降58.8%且全过603项测试。配合shot-scraper 1.10自动录屏验收，Agent正跑通精简写码与客观验真闭环。",
+      "category": "Agent实战",
+      "is_top": false,
+      "published_at": "2026-12-14T09:30:00+08:00",
+      "cover": "/covers/articles/20261214-nvidia-nanolize-shot-scraper.webp",
+      "cover_caption": "Nanolize通过测试冻结与角色隔离，驱动Coding Agent将臃肿仓库重塑为极简nano版本",
+      "tags": [
+        "Nvidia",
+        "Nanolize",
+        "Coding Agent"
+      ],
+      "figure": {
+        "title": "Nanolize 重写瘦身与下游省流实测数据",
+        "items": [
+          {
+            "label": "Python 9库",
+            "text": "平均缩减45.3%代码Token体积，全部通过715项冻结行为检查"
+          },
+          {
+            "label": "7语言14库",
+            "text": "横跨C/C++/Rust/Go等仓库平均降幅达58.8%，通过全部603项检查"
+          },
+          {
+            "label": "下游省流",
+            "text": "瘦身版Detectron2让后续Agent理解与预测任务Token消耗直降36.5%"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "专治代码膨胀：验证防火墙防住Agent作弊",
+          "paragraphs": [
+            "历史遗留项目叠加Agent反复打补丁，正造成严重的代码膨胀。Nvidia Research联合MIT与香港大学开源《Nanolize Code with Agents》，尝试调用**Claude Code、Codex或Gemini**等现有Agent，在不丢核心功能的前提下把老仓库重写为极简“nano”版本。",
+            "为了让重写结果可信，Nanolize打造了一道**验证防火墙（Verification Firewall）**来杜绝作弊。第一步先强化并冻结原仓库测试集与基线输出，随后执行严格角色隔离，让负责重写的写手Agent彻底看不到冻结测试集的源码与断言。",
+            "进入迭代环节后，外部确定性脚本会自动运行冻结测试，并将具体报错日志回传给写手Agent，逼迫其修复差异直至全部绿灯。这种**盲盒隔离加确定性校验**的机制，从流程上彻底堵死了大模型在重构时顺手删改测试用例的漏洞。"
+          ],
+          "callout": "把考卷藏在防火墙外，再用确定性脚本逼写手Agent过关，才能洗掉重写中的虚假通过率。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "Nanolize 跨语言瘦身幅度与下游省流效果",
+              "caption": "基于9个Python热门库、14个跨7语言仓库及Detectron2下游任务的官方测试数据",
+              "after_paragraph": 0,
+              "bars": [
+                {
+                  "label": "7语言14库代码体积降幅",
+                  "value": 58.8,
+                  "display": "-58.8%",
+                  "note": "通过全部603项冻结检查"
+                },
+                {
+                  "label": "9个Python库Token降幅",
+                  "value": 45.3,
+                  "display": "-45.3%",
+                  "note": "通过全部715项冻结检查"
+                },
+                {
+                  "label": "Detectron2下游任务省流",
+                  "value": 36.5,
+                  "display": "-36.5%",
+                  "note": "后续Agent理解与预测Token"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "实测砍半再降耗：从Detectron2到视频验收",
+          "paragraphs": [
+            "公开基准测试交出了惊艳答卷：在包括Meta旗下`Detectron2`、`requests`、`click`与`tqdm`在内的**9个热门Python开源库**上，Nanolize让代码Token体积平均锐减45.3%，同时稳稳通过全部**715项冻结行为检查**，核心功能零妥协。",
+            "在横跨C、C++、Rust、Go等**7种语言的14个仓库**上，精简幅度进一步拉大到平均暴降58.8%，并顺利通过全部603项冻结检查。更妙的是工程复利：基于瘦身版`Detectron2`，后续Agent执行理解与预测任务的Token消耗直降**36.5%**。",
+            "写得精简之外，前端交互交付的客观验收也迎来新工具。Simon Willison于12月13日推出基于Playwright与YAML分镜脚本的**`shot-scraper video`**（`shot-scraper 1.10`），让Agent在交付Web应用时自动录制交互视频自验。",
+            "从后端核心库的盲测重写，到前端界面的WebM/MP4自动化录屏留档，开发工作流正在告别主观口头汇报。**Nanolize**砍掉冗余上下文税，**`shot-scraper 1.10`**锁定可见界面行为，二者共同构成了写得精简、测得客观的Agent工程闭环。"
+          ],
+          "callout": "代码越精简，后续Agent读懂上下文的算力税就越低——瘦身本身就是最强推理加速。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Nanolize + shot-scraper video 客观验收工程闭环",
+              "caption": "结合冻结测试隔离与自动化交互录屏，杜绝Agent自吹自擂式交付",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "强化冻结测试基线",
+                  "detail": "锁定原仓库单元测试与基线输出，形成不可篡改的客观行为契约"
+                },
+                {
+                  "step": "02",
+                  "title": "角色隔离零样本重写",
+                  "detail": "写手Agent在完全看不到冻结测试集的条件下重写极简nano版本"
+                },
+                {
+                  "step": "03",
+                  "title": "确定性脚本回归闭环",
+                  "detail": "外部脚本跑测试并仅回传报错信息，循环迭代直至全绿通关"
+                },
+                {
+                  "step": "04",
+                  "title": "YAML分镜视频自验",
+                  "detail": "Web应用交付前调用`shot-scraper 1.10`录制WebM/MP4交互视频留档验真"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "The Decoder 报道",
+        "Simon Willison 博客"
+      ]
+    },
+    {
+      "id": "20261214-sid-ai-15-quadrillion-tokens",
+      "title": "每15天复写整个互联网！2026年AI狂吐15千万亿Token，单年产出已是人类历史1.7倍",
+      "summary": "SID Research最新测算引爆HN超360赞与241条热议：2026年全球大模型年产出已飙至15千万亿Token，相当于每15天写出一个完整可索引公网。累计AI文本总量更已在夏末秋初反超人类历史数字存量，引发语料稀释警报。",
+      "category": "硬核论文",
+      "is_top": false,
+      "published_at": "2026-12-14T09:20:00+08:00",
+      "cover": "/covers/articles/20261214-sid-ai-15-quadrillion-tokens.webp",
+      "cover_caption": "2026年LLM年吞吐达到15千万亿Token，在体量上远超人类历史累积的8.7千万亿Token",
+      "tags": [
+        "SID Research",
+        "合成数据",
+        "HN热议"
+      ],
+      "figure": {
+        "title": "2026 全球 LLM 文本吞吐与人类存量对比",
+        "items": [
+          {
+            "label": "15千万亿",
+            "text": "2026年大模型预计年产出Token（约12千万亿词），两年暴增75倍"
+          },
+          {
+            "label": "每15天",
+            "text": "AI生成文本速率相当于每半个月重写一遍约600万亿Token的可索引公网"
+          },
+          {
+            "label": "8.7千万亿",
+            "text": "人类历史全部数字文本总量（含私信邮件），累计AI总量已于夏末秋初反超"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "两年暴涨75倍：AI累计文本已反超人类存量",
+          "paragraphs": [
+            "SID Research发布的新研究近日在Hacker News狂揽**360+赞与241条评论**。报告通过对全球LLM吞吐与人类文本存量的量化对比测算指出，2026年大模型年文本产出已飙升至约**15千万亿（15 quadrillion）Token**，折合约12千万亿词。",
+            "拉通近三年增长曲线，这一吞吐洪峰正以指数级狂飙：2024年全球AI产出仅约**0.2千万亿（200万亿）Token**，2025年跃升至3千万亿，今年直接冲上15千万亿。而搜索引擎可索引的整个公开互联网仅约**600万亿Token**，相当于AI每15天就复写一遍全网体量。",
+            "如果换成人类历史总沉淀来对比，落差同样触目惊心。即便将私信、邮件、社交帖子与企业内部文档等全量个人及组织数字记录全部计入，人类有史以来创作的数字文本总存量也仅约**8.7千万亿Token**。这意味着2026年单年AI产出已达人类历史总量的**1.7倍**。"
+          ],
+          "callout": "当硅基产出每15天就能填满整个可索引公网，人类语料在信息海洋中的占比正被迅速摊薄。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "全球大模型文本产出与人类存量关键指标",
+              "caption": "来源：SID Research（2026年12月报告），统计口径涵盖推理、对话与生成全链路Token",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "15 千万亿",
+                  "label": "2026 AI 年产出 Token",
+                  "note": "约12千万亿词，2024年仅0.2千万亿"
+                },
+                {
+                  "value": "15 天",
+                  "label": "复写一次可索引公网",
+                  "note": "全网可索引规模约600万亿Token"
+                },
+                {
+                  "value": "8.7 千万亿",
+                  "label": "人类历史数字文本总量",
+                  "note": "含私信、邮件、社交与内部文档"
+                },
+                {
+                  "value": "1.7 倍",
+                  "label": "单年AI对人类总量比",
+                  "note": "累计AI文本于2026夏末秋初反超"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "双路径交叉测算，HN激辩合成数据污染危机",
+          "paragraphs": [
+            "按累计总量计算，全球AI文本规模已在**2026年夏末秋初**正式反超人类历史数字文本存量。为避免单一测算视角产生系统性偏差，SID Research团队在研究中特意交叉启用了“自上而下”与“自下而上”两条独立估算路径，使宏观规模数字能够相互印证、彼此交叉校验。",
+            "其中，**自上而下**路径主要依据主流AI厂商的公开营收规模，以及Anthropic等实验室披露或外部估算的Token支出结构倒推总调用量；**自下而上**路径则直接统计全球约10家头部AI提供商的日均与月度Token吞吐量并年化推算，双线估算结果高度咬合。",
+            "但HN评论区围绕文本“实际可见度”展开了激烈交锋。多位工程背景的反对者指出，当前大模型单次输出包含大量**未落盘的推理草稿**、系统运行日志与废弃提示词，这批后台流转文本并不会真正进入公开互联网网页，直接拿来对标公网体量容易放大搜索污染恐慌。",
+            "对此研究者给出了冷静回应：无论这批文本是否全部落盘公开，互联网上的**真实人类语料**都在被不可逆地迅速稀释。随着真实原创内容占比持续下滑，未来模型训练所需的**合成数据回环**与高纯度去噪筛选管线，已经成为决定模型能否继续进化的紧迫门槛。"
+          ],
+          "callout": "哪怕大多数Token只是消散在日志里的草稿，流向公网的那部分也足够重塑训练语料池生态。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "测算口径与 HN 社区争议焦点拆解",
+              "caption": "SID Research 双线估算收敛于15千万亿量级，社区围绕“可见公网污染度”展开交锋",
+              "after_paragraph": 2,
+              "left": {
+                "title": "SID Research 测算方法",
+                "badge": "双路径交叉",
+                "points": [
+                  "自上而下：按主流AI厂商营收与Anthropic等Token支出估算反推",
+                  "自下而上：追踪全球约10家头部AI提供商日/月Token吞吐并年化",
+                  "结论警示：无论是否全部公开，真实人类语料比例都在被迅速稀释"
+                ]
+              },
+              "right": {
+                "title": "HN 评论区核心反驳与共识",
+                "badge": "241 条讨论",
+                "points": [
+                  "质疑口径：大量Token属于未落盘的推理草稿、测试日志与废弃提示词",
+                  "影响边界：未写入公网的API流转文本不会直接污染搜索引擎索引池",
+                  "行业共识：合成数据去噪筛选与防自噬机制已成未来训练关键门槛"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "SID Research 原文"
+      ]
+    },
+    {
+      "id": "20261214-stanford-asri-agent-management",
+      "title": "胜率暴涨翻倍至78%！斯坦福ASRI搬出百年管理学治多智能体，无序群聊彻底落伍",
+      "summary": "斯坦福大学与东北大学ASRI团队最新研究证明，与其盲目堆高单模型智商或拉平群聊，不如直接复用人类组织管理学设计多智能体团队。在复杂数学任务上，结构化管理架构斩获约78%成功率，碾压扁平无协调组的35%。",
+      "category": "硬核论文",
+      "is_top": false,
+      "published_at": "2026-12-14T09:10:00+08:00",
+      "cover": "/covers/articles/20261214-stanford-asri-agent-management.webp",
+      "cover_caption": "ASRI将明确分工、层级协调与抑制群体思维引入多智能体系统，使复杂任务胜率翻倍",
+      "tags": [
+        "斯坦福",
+        "多智能体",
+        "组织管理学"
+      ],
+      "figure": {
+        "title": "ASRI 多智能体组织实验核心结论",
+        "items": [
+          {
+            "label": "78% vs 35%",
+            "text": "复杂数学问题上，人类管理学架构团队成功率达78%，扁平无协调组仅35%"
+          },
+          {
+            "label": "三大支柱",
+            "text": "引入明确角色分工、层级协调校验，以及抑制群体思维（groupthink）机制"
+          },
+          {
+            "label": "工程代价",
+            "text": "结构化团队带来更高算力与Token消耗，需在正确率与预算间精细权衡"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "群聊不是协作：组织结构让Agent胜率翻倍",
+          "paragraphs": [
+            "多智能体开发长期存在一条路径依赖：要么死磕单模型智商上限，要么把多个Agent拉进同一对话池“平铺群聊”。斯坦福大学与东北大学**ASRI（Agent Sciences Research Initiative）**团队最新研究提出，应直接引入人类数十年积累的组织管理学与团队协作研究来重构系统。",
+            "为验证组织结构的实际威力，团队让两类智能体架构正面挑战复杂数学问题。结果显示，传统的扁平无协调智能体组往往在群体附和中快速偏航，最终成功率仅约**35%**；而按照人类组织管理学原理构建的团队一举拿下约**78%**成功率，复杂数学任务胜率实现翻倍以上跃升。",
+            "高胜率背后并非玄学，而是精准落地的三项组织原则：明确的角色分工边界、严密的**层级协调机制**，以及刻意抑制“群体思维（groupthink）”的独立异议设计。当团队不再默认附和第一句似是而非的答案，单点幻觉便很难在无序群聊中继续扩散成集体错误。",
+            "反观此前依赖无序群聊或单纯拉长单点推理的方案，前者在多轮讨论中容易把局部偏差层层放大，后者则受限于单一视角的自我盲区。ASRI团队用严密对照实验证明，在复杂数学推理场景下，**团队协作结构设计**本身就能释放出远超简单并发堆砌的纠错与协同红利。"
+          ],
+          "callout": "把聪明模型扔进扁平群聊只会集体从众，加上层级复核与异议机制才能变成高胜率团队。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "管理学架构团队 vs 扁平无协调智能体组",
+              "caption": "斯坦福与东北大学ASRI在复杂数学任务上的系统对比结论",
+              "after_paragraph": 1,
+              "left": {
+                "title": "人类管理学架构团队",
+                "badge": "约 78% 成功率",
+                "points": [
+                  "明确角色分工与责任边界，减少重复劳动与推诿",
+                  "引入层级协调与最终复核机制，及时拦截局部幻觉",
+                  "刻意保留独立异议路径，有效抑制群体思维从众效应",
+                  "代价：协作轮次增加带来更高的算力与Token开销"
+                ]
+              },
+              "right": {
+                "title": "传统扁平无协调组",
+                "badge": "约 35% 成功率",
+                "points": [
+                  "智能体在平铺群聊中自由发言，缺乏分工约束",
+                  "缺少层级仲裁机制，冲突结论往往靠盲目附和收场",
+                  "高概率触发群体思维，早期错误会在对话中不断放大",
+                  "优势：单次协同开销较低，但复杂任务胜率被腰斩"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "算力换秩序：组织设计成为新超参数",
+          "paragraphs": [
+            "当然，高效的“公司治理”在硅基团队里同样伴随显性成本。研究者在报告中坦承，结构化管理架构由于增加了跨层级通信、角色分工交接与异议复核等协作环节，不可避免地带来了**更高的算力与Token开销**，因此并非所有轻量日常任务都适合盲目套用复杂科层结构。",
+            "在工程落地中，这意味着架构师必须把组织形态视为一道预算选择题：低风险简单检索适合精简扁平执行，而高价值复杂数学推导或严密代码审查，则值得用额外**Token开销**换取78%级别的高确定性交付，避免反复试错与无谓返工拖垮团队整体研发节奏与算力预算。",
+            "更深远的影响在于工程范式破局：这项研究将**组织设计**（涵盖分工边界、异议机制与层级校验）正式确立为Agent工程化的关键超参数。它向产业界清晰证明，在追求更高单模型智商与更长推理之外，**如何组织智能**正在变得与如何训练智能体同样关键且不可替代。"
+          ],
+          "callout": "组织设计正从人类管理学课堂走进Agent代码库，成为与模型参数同等关键的工程超参数。",
+          "charts": [
+            {
+              "kind": "quadrant",
+              "title": "ASRI 多智能体组织设计四象限法则",
+              "caption": "将人类团队协作研究转化为工程化Agent系统架构的四个核心抓手",
+              "after_paragraph": 2,
+              "quadrants": [
+                {
+                  "tag": "结构基石",
+                  "title": "明确分工边界",
+                  "detail": "拆解子目标并限定职责范围，避免所有Agent同时抢答同一环节"
+                },
+                {
+                  "tag": "质量闸门",
+                  "title": "层级协调校验",
+                  "detail": "设置统筹与复核节点，在最终输出前对下游推理链执行结构化审计"
+                },
+                {
+                  "tag": "防错机制",
+                  "title": "抑制群体思维",
+                  "detail": "强制引入异议与反证视角，打破扁平群聊中常见的盲目附和惯性"
+                },
+                {
+                  "tag": "成本权衡",
+                  "title": "算力与Token预算",
+                  "detail": "更高组织开销换取78%高胜率，需根据任务复杂度精准匹配架构"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "The Decoder 报道"
+      ]
+    },
+    {
+      "id": "20261214-seagate-2027-hdd-sold-out",
+      "title": "2027年全年产能100%售罄！希捷毛利率从20%暴涨至60%，AI吞噬力已烧向机械硬盘",
+      "summary": "希捷CFO在巴克莱全球科技大会披露重磅信号：受AI数据中心海啸般的数据沉淀需求拉动，公司2027年全年近线HDD产能已100%锁定售罄。连续14个季度供需缺口推动希捷毛利率从20%飙至60%，且持续提价至今仍未触及客户天花板。",
+      "category": "算力风向",
+      "is_top": false,
+      "published_at": "2026-12-14T09:00:00+08:00",
+      "cover": "/covers/articles/20261214-seagate-2027-hdd-sold-out.webp",
+      "cover_caption": "AI数据中心训练集与冷热数据沉淀爆发，推动希捷2027年近线机械硬盘产能提前100%售罄",
+      "tags": [
+        "Seagate",
+        "AI存储",
+        "数据中心"
+      ],
+      "figure": {
+        "title": "希捷 AI 存储超级周期核心披露数据",
+        "items": [
+          {
+            "label": "产能锁死",
+            "text": "2027年全年近线/企业级HDD产能已100%售罄，交期与价格提前锁定"
+          },
+          {
+            "label": "毛利飙升",
+            "text": "连续14个季度供不应求，带动公司毛利率从约20%暴涨至60%"
+          },
+          {
+            "label": "HAMR放量",
+            "text": "热辅助磁记录大容量硬盘已占数据中心总EB出货量的约一半"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "提前锁死2027全年：连提价都试不出天花板",
+          "paragraphs": [
+            "就在全行业紧盯GPU与HBM高带宽内存短缺时，最基础的机械硬盘已被AI基建买空。在巴克莱第24届全球科技大会上，**Seagate（希捷）**执行副总裁兼CFO Gianluca Romano公开披露，公司**2027年全年近线/企业级HDD产能已100%锁定售罄**，交付排期与价格均已提前锁死。",
+            "这波罕见的硬核锁单在12月13日登上Hacker News热榜，迅速揽下**273赞与213条评论**。驱动交付排期被提前一年买断的底层推手，正是全球AI数据中心海啸般的数据沉淀需求，以及大模型多模态训练集长期保存带来的海量冷热数据存储刚需与持续扩容压力。",
+            "剧烈扩大的供需缺口也彻底改写了存储厂商的议价权。连续**14个季度**的供不应求，使希捷毛利率从约20%一路暴涨至**60%**；利润曲线陡峭拉升的背后，是超大规模云厂商与企业级客户为确保数据中心按期落地扩容而不得不提前锁定长约产能与全年交付排期。",
+            "更令市场震动的是真实需求弹性。希捷管理层坦言，为测试需求弹性并合理管控紧缺库存，公司在季度内对额外产能持续实施提价，但超大规模云厂商与企业级客户依然悉数照单全收，**“至今仍未触及价格天花板”**，足见AI数据存储底座持续扩容的迫切程度与刚性需求。"
+          ],
+          "callout": "当大厂为了抢2027年的近线机械硬盘连价格天花板都还没摸到，AI缺货清单已正式写进传统存储。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "希捷 AI 存储超级周期四维硬指标",
+              "caption": "数据源自希捷CFO Gianluca Romano于巴克莱第24届全球科技大会公开披露",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "100%",
+                  "label": "2027 近线 HDD 锁单率",
+                  "note": "交付排期与价格均已提前锁死"
+                },
+                {
+                  "value": "14 个季度",
+                  "label": "连续供不应求周期",
+                  "note": "AI训练集与数据沉淀持续拉动"
+                },
+                {
+                  "value": "20%→60%",
+                  "label": "公司毛利率跃升幅度",
+                  "note": "持续提价仍未触及需求天花板"
+                },
+                {
+                  "value": "约 50%",
+                  "label": "HAMR 数据中心 EB 占比",
+                  "note": "大容量技术加速突破机柜密度极限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "HAMR撑起半壁江山：算力瓶颈外溢至数据底座",
+          "paragraphs": [
+            "面对数据中心单机柜存储密度与物理空间的极限约束，传统磁记录已难以独自扛住艾字节级增量。希捷加速推进热辅助磁记录（**HAMR**）大容量硬盘放量，目前HAMR产品已占公司数据中心总EB出货量的**约一半**，帮助超大规模云厂商在有限机位内塞入更多训练集。",
+            "对算力基建赛道而言，HAMR技术接棒与产能全线告罄释放出明确转折：AI算力竞赛的稀缺瓶颈正在从GPU芯片与HBM显存，向**冷热数据存储底座**全面外溢，长周期大容量存储供应链的战略权重、交付优先级与商业估值体系已被全行业彻底重新改写。",
+            "未来无论是多模态训练语料沉淀、海量原始数据归档还是企业级数据集长期留存，都将持续推高数据中心艾字节存储门槛。当**2027年全年近线HDD**提前售罄成为行业现实，谁率先锁住高密度存储交付排期，谁就真正握住了AI算力集群扩建的另一把关键钥匙。"
+          ],
+          "callout": "算力竞赛的上半场抢芯片与显存，下半场正在把最朴素的艾字节机械存储变成战略稀缺品。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "希捷盈利跃迁与 HAMR 出货结构占比",
+              "caption": "14个季度供需缺口重塑希捷利润率曲线，HAMR成为数据中心EB出货核心支柱",
+              "after_paragraph": 0,
+              "bars": [
+                {
+                  "label": "本轮缺口前毛利率水平",
+                  "value": 20,
+                  "display": "约 20%",
+                  "note": "传统周期起步基线"
+                },
+                {
+                  "label": "当前毛利率跃升水平",
+                  "value": 60,
+                  "display": "60%",
+                  "note": "连续14季度紧缺叠加持续提价"
+                },
+                {
+                  "label": "HAMR占数据中心EB出货",
+                  "value": 50,
+                  "display": "约 50%",
+                  "note": "高密度大容量方案扛起半壁江山"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "Tom's Hardware 报道"
+      ]
+    }
+  ]
+}

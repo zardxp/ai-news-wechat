@@ -130,6 +130,7 @@ console.log('已生成 articles.json: 最新一期', feed.edition, '共', feed.a
 echo "=== [4/6] 全栈模板 lint 与构建验证 ==="
 cd "$MIAODA_DIR"
 npm run lint
+python3 "$HOME/Projects/agent-hub/usage/install.py" "$APP_ID"
 npm run build:prod
 node -e "
 const fs = require('node:fs');
