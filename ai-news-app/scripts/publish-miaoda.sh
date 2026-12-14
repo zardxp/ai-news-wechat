@@ -34,6 +34,35 @@ VERSION="$(node -e "console.log(JSON.parse(require('fs').readFileSync('package.j
 echo "当前版本: v$VERSION"
 
 echo "=== [2/6] 同步前端源码与静态资源到 $MIAODA_DIR ==="
+# 先对齐妙搭远端：有人直接在妙搭仓库发过版（如 2026-12-13 的 v2.1.6 界面改动）时，
+# 本地落后会导致 push 被拒；若远端改了 client/src 而源仓库没跟上，rsync 会把改动覆盖回退，必须停下。
+if [[ "$DRY_RUN" -eq 0 ]]; then
+  lark-cli apps +git-credential-init --app-id "$APP_ID" --as user --format json >/dev/null
+  git -C "$MIAODA_DIR" fetch -q origin sprint/default
+  LOCAL_HEAD="$(git -C "$MIAODA_DIR" rev-parse HEAD)"
+  REMOTE_HEAD="$(git -C "$MIAODA_DIR" rev-parse FETCH_HEAD)"
+  if [[ "$LOCAL_HEAD" != "$REMOTE_HEAD" ]]; then
+    if ! git -C "$MIAODA_DIR" merge-base --is-ancestor "$LOCAL_HEAD" "$REMOTE_HEAD"; then
+      echo "妙搭仓库本地有未上线提交且与远端分叉，请人工核对 $MIAODA_DIR" >&2
+      exit 1
+    fi
+    # 远端的人工发版提交（非“自动更新 Next AI”）若改了界面源码，源仓库必须已有同名提交，
+    # 否则下面的 rsync 会把线上界面改动覆盖回退。
+    MISSING=""
+    while IFS=$'\t' read -r sha subject; do
+      [[ -z "$sha" || "$subject" == 自动更新\ Next\ AI* ]] && continue
+      git -C "$MIAODA_DIR" diff --quiet "$sha^" "$sha" -- client/src ':!client/src/CHANGELOG.md' && continue
+      git -C "$ROOT_DIR" log --format=%s | grep -Fxq "$subject" || MISSING+="  $sha $subject"$'\n'
+    done < <(git -C "$MIAODA_DIR" log --format=$'%h\t%s' "$LOCAL_HEAD..$REMOTE_HEAD")
+    if [[ -n "$MISSING" ]]; then
+      echo "妙搭远端有源仓库没有的界面改动，继续发布会回退它们，已停止：" >&2
+      printf '%s' "$MISSING" >&2
+      exit 1
+    fi
+    git -C "$MIAODA_DIR" merge -q --ff-only FETCH_HEAD
+    echo "已对齐妙搭远端到 $(git -C "$MIAODA_DIR" rev-parse --short HEAD)"
+  fi
+fi
 rsync -av --delete "$APP_DIR/src/" "$MIAODA_DIR/client/src/" >/dev/null
 rsync -av --delete "$APP_DIR/public/" "$MIAODA_DIR/client/public/" >/dev/null
 cp "$APP_DIR/CHANGELOG.md" "$MIAODA_DIR/client/src/CHANGELOG.md"
