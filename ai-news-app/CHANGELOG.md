@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2.1.9 · 2026-12-15
+
+- 新增 2026 年 12 月 15 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 OpenAI **Skydive** 实时视频流桌面操控（**GPT-6.1 Terra** 驱动提速 10–26 倍、macOS 首发并撤并独立 Work 代理模式）以及 **DeepSeek-V4.1-Flash-1214**（MIT 开源 552B MoE、原生并行工具调用与电脑操控刷新 OSWorld V2.1 至 83.3 分、并首曝 NVIDIA 与华为昇腾 950DT 混合训练）。
+- 栏目覆盖 4 篇大模型头条（含 Google 消费级 **Gemini Agent** 登陆美加澳韩四国整合 Duplex 多路致电与通用商业协议、字节跳动 **Seed3D 3.0** 支持 6 视角生成 4K 几何与 8K PBR 材质及可动关节拆解）、2 篇 Agent 实战（Anthropic 上线企业 **Auto** 模型路由 Beta 与 **Plugins API** 正式 GA 并打通 **Claude Code** VS Code 终端排错、Cognition **Devin Bots** 推出 **Outcomes and Budgets** 目标预算双闸门单日挖出 800 万美元 Datadog 省钱空间）、1 篇硬核论文（IBM Research 在 Hugging Face 开源 **Programmatic Inference** 借助 **Mellea** 让 3B 模型靠自验证局部重试反超 8B 基座）、2 篇硅谷大咖（OpenAI 发布《在超级智能时代保留人类理解力》明确放弃完全递归自改进并将 RSI 团队更名 **Research Intelligence**、法庭文件曝光 Meta **Project Vellum** 秘密买书切书脊扫书并包圆全球两个月高速扫描仪库存）及 1 篇算力风向（Oracle FY27 Q2 财报云基础设施暴涨 146% 且德州 Abilene 吉瓦级园区提前竣工，宣告 2030 财年前 AI 扩建全额资金到位）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-15.md`。
+
+## 2.1.8 · 2026-12-14
+
+- 修复个人使用统计初始化请求缺少校验头的问题，登录状态暂不可用时自动重试。
+
 ## 2.1.7 · 2026-12-14
 
 - 新增 2026 年 12 月 14 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 OpenAI **GPT-6.3 Astra** 发售 48 小时破圈实战（Three.js/Blender 3D 代码编排与 20 分钟零配置操控实体 **ScanPro 3000** 微缩胶片扫描仪），以及 **Anthropic Institute** 史上最大 490,074 人跨 180 国定性调查（32% 首推安全 vs 27% 降门槛，21.5 万人担忧失去独立思考）。
