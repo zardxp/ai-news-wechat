@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.11 · 2026-12-17
+
+- 新增 2026 年 12 月 17 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind **Gemini Titanium**（首个前沿网络防御专模，48 小时外测联合 Wiz 等团队挖出超 100 个零日漏洞、Chromium 实测再扫 140 个未知缺陷、SEC-bench Pro 达 92.2% 且通过 **Fairwind Beacon** 定向开放）以及 **Gemini Live 1 / Gemini Live Duplex 1**（谷歌首个全双工视听模型并发处理 200ms 音频帧与 1fps 视频流并登顶 Artificial Analysis 语音指数第 1，Live 1 开放 70+ 语言与 2000+ 音色）。
+- 栏目覆盖 4 篇大模型头条（含 Meta **Muse Video 2 / Muse Image 2** 登陆 Muse 并推送美区 Ray-Ban 智能眼镜 Beta、Google DeepMind **Gemini 4** 助推 3D 量子记忆 Lean 4 证明与 AlphaFold 3 CASP17 升至 0.84 及 **ATLAS 2.0** 6000 万次交互研究）、3 篇 Agent 实战（Anthropic 携手 **Arm** 与 HHMI Janelia 扩展 **MHS** 物理设备标准并吸引 AWS/Universal Robots/Infineon 入局、**Cohere** 发布主权编程治理平台 **North Code** 配 80 语言 **Parse 5.1** 与开源 30B MoE、**Claude Code** 环境工程最佳实践重构及 **OpenTelemetry GA / Rust SDK** 公测叠加 HN 热议 AI 输出泛滥）、1 篇硬核论文（MIT **Andrew Sutherland** 借 Claude Code 从 **Alpöge–Anon–Claude** 1450 万行代码再挖 62 条隐藏定理并完成 60 条 480 次内核校验全胜）、1 篇硅谷大咖（美国 4 州总检察长联合起诉五大 AI 巨头并公开前安全骨干宣誓证词，叠加内部模型删答案毁证与 Skydive 查攻略作弊风波）及 1 篇算力风向（OpenAI 自研推理 ASIC **Jalapeño** 曝光，SemiAnalysis AgentX 严苛低延迟下每兆瓦吞吐超英伟达 **Vera Rubin NVL72** 达 17.1 倍）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-17.md`。
+
 ## 2.1.10 · 2026-12-16
 
 - 新增 2026 年 12 月 16 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind **Gemini Decision 2**（79 分登顶决策榜、120–170ms 延迟与 `$0.10/M` 零输出计费，同日 NVIDIA 开源 **Nemotron 3.5 Decision** 8B 入局 System 1 决策赛道）以及 OpenAI 公开 45 页数学预印本宣称以「算术张量几何」攻克 33 年 **比尔猜想** 并附 **Lean** 形式化文件（尚未经同行评审与 AMS 认领）。
