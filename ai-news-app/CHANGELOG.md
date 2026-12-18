@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.12 · 2026-12-18
+
+- 新增 2026 年 12 月 18 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 **Mistral 5 Flash / Nano**（「NemoChonks」1M 上下文混合架构开源 MoE，联合 NVIDIA 打造且 Flash 达 422.1B 总参、AA 智力指数 40.4，Nano 单卡可跑）以及前 OpenAI CTO Mira Murati 旗下 **Thinking Machines Lab** 首次公测的实时多模态模型 **Inkling Interaction**（410B MoE 微轮次边听边说并可派发后台 Agent 并行产出网页与 3D 模型，语音综合分 86.9 微压 Gemini 4 Live）。
+- 栏目覆盖 3 篇大模型头条（含 Google DeepMind 开源 `<200MB` 离线生物医学多模态向量专模 **EmbeddingGemma for Biomedicine** 横扫 33 项测试中的 32 项）、3 篇 Agent 实战（**Anthropic Quick Write** 全桌面语音改写直出与 **Claude Sheets / Whiteboards / Motion** 全量 GA + **Smart Reports MCP** 公测、**Windsurf** 实测 **Gemini 4 Neon** 与 **Claude Opus 5.5** 底座敏感度差异叠加 NVIDIA **Nemotron 3.5 Decision 8B** 路由省费 44.2%、双人 AI 创企 **Canarics** 遭 GCP 疑似条款误杀连坐停服引发的云原生隔离警钟）、2 篇硬核论文（Anthropic **Claude Conjectures** 斥资最高 1 亿美元悬赏验证数百条基因组假说并初证切 DNA 新酶 **FRIDGE**、**Anthropic Economic Index《Undercurrents》** 月报首曝 AI 拉高高暴露行业增速 6 个百分点且美国 CS 入学较峰值跌近 20%）、1 篇硅谷大咖（OpenAI **GPT-6.3 Astra** 视觉侧信道“监视器”爆火及 Jony Ive 操刀的 **Donut** AI 音箱延至 2027 年 3–4 月）及 1 篇算力风向（美商务部长 **Howard Lutnick** 拟立法为出口 GPU 植入防走私“变砖”熔断开关，同日 **Meta** 160 亿美元 **Project Evest** 七座燃气电厂获 4 比 1 批复）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-18.md`。
+
 ## 2.1.11 · 2026-12-17
 
 - 新增 2026 年 12 月 17 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind **Gemini Titanium**（首个前沿网络防御专模，48 小时外测联合 Wiz 等团队挖出超 100 个零日漏洞、Chromium 实测再扫 140 个未知缺陷、SEC-bench Pro 达 92.2% 且通过 **Fairwind Beacon** 定向开放）以及 **Gemini Live 1 / Gemini Live Duplex 1**（谷歌首个全双工视听模型并发处理 200ms 音频帧与 1fps 视频流并登顶 Artificial Analysis 语音指数第 1，Live 1 开放 70+ 语言与 2000+ 音色）。
