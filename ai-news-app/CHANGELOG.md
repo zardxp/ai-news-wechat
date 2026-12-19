@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.13 · 2026-12-19
+
+- 新增 2026 年 12 月 19 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind **Gemini Helium**（`xhigh` 档 AA 智力指数 55 分追平 Claude Opus 5.5 却仅需约三分之一单任务成本，输出 Token 较 Hydrogen 锐减超 40% 并新增 `minimal` 路由档位）以及 OpenAI **GPT-Live-1.2**（原生全双工视频取代高级语音模式，边看边听并可主动插话且 API 开放 `speech_eagerness` 控制，同日 **ChatGPT Skydive** 桌面语音操控登陆 Windows）。
+- 栏目覆盖 3 篇大模型头条（含 Anthropic 负责任扩展官 **Sam McCandlish** 宣布下一代 **Opus** 封锁 LLM 预训练研究并在权重写入研发“减速带”，与华尔街万亿加速押注正面碰撞）、3 篇 Agent 实战（OpenAI 揭秘 ChatGPT **Intelligent UI** 类 MDX 与服务端流式编译架构、**Qodo** 实测 **GPT-5.6** 审查提速 1.5 倍且 Token 砍半及 **Claude Code** 自托管 **Agent Proxy** 与 2FA 浏览器五连发、Anthropic 形式化验证语言 **Rattle** 惊现 3 个解析 Bug 叠加 Scale Labs **PSI Bench** 揭晓 **GPT-6.3 Astra** 单次通过率 51.8%）、2 篇硬核论文（OpenAI《保持在环》实证 **Codex** 自主研究决策暴增 16 倍而研究员盲区达 43%、Anthropic **FlashProve** zkML 验证叠加 **Qwen4** 单 LoRA 适配与 `chonk.cpp` 单卡 RTX 3090 跑出 107.9 tok/s）及 2 篇硅谷大咖（Google DeepMind 可解释性掌门 **Neel Nanda** 警告“AI 切尔诺贝利”辞职转投 **METR** 及《金融时报》曝光 **Sergey Brin** 夺回算力大权与 **Jeff Dean** 离职内幕、**xAI** 与马斯克遭过失致死诉讼叠加 **FTC/DOJ** 围堵反向人才收购及 **Meta** Azure 公测与员工 Token 限额）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-19.md`。
+
 ## 2.1.12 · 2026-12-18
 
 - 新增 2026 年 12 月 18 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 **Mistral 5 Flash / Nano**（「NemoChonks」1M 上下文混合架构开源 MoE，联合 NVIDIA 打造且 Flash 达 422.1B 总参、AA 智力指数 40.4，Nano 单卡可跑）以及前 OpenAI CTO Mira Murati 旗下 **Thinking Machines Lab** 首次公测的实时多模态模型 **Inkling Interaction**（410B MoE 微轮次边听边说并可派发后台 Agent 并行产出网页与 3D 模型，语音综合分 86.9 微压 Gemini 4 Live）。
