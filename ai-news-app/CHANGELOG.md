@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.14 · 2026-12-20
+
+- 新增 2026 年 12 月 20 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 OpenAI 开源数学库 `openai/math` 连发 4 篇逾 800 页预印本宣称攻克 **Birch–Swinnerton-Dyer（BSD）秩猜想**（明确暂留主 Taylor 系数未定且独立机器校验尚待完善）以及 Google Cloud 开源 **SpannerCG**（基于 Spanner Graph 与 MCP 直降编码 Agent 最高 **50%** Token 消耗与 **65%** 工具调用并原生支持 Claude Code / Codex / Antigravity）。
+- 栏目覆盖 4 篇大模型头条（含 Meta 开源 30B 稠密多模态 **Muse Glimmer 1.5** 以 1M 上下文与 AA 智力指数 31 分登顶 40B 以下开源第一、**GPT-6.3 Astra** 仅凭纯汽车异响音频抓出 85ms 敲击间隔答对 6 中 5 并手搓 3D 故障模型、**AllenAI Molmo 3** 注入 vLLM 与 **IBM Granite Switch 4.1.2** 及 **NVIDIA Nemotron 3.5 Transcribe** 提示词降错超 11 个百分点）、3 篇 Agent 实战（含**摩根士丹利** Claude 对账 Agent 首月处理 18,000 笔异常及管理近万亿美元基金叠加 **Anthropic** 防御者七大铁律、开发者 **Lukas Schwab**《Don't Pay Claude API Rates》揭露单任务账单暴涨 4.3 倍引爆 HN 482 赞热议）、1 篇硬核论文（菲尔兹奖得主**陶哲轩**耗时 1 小时啃下 **Claude** 5 页不变子空间反例证明并反手写出 35 页动机讲解）及 2 篇硅谷大咖（**Dario Amodei** 自曝封存 **Mythos** 少赚数十亿美元叠加 **Yann LeCun** 喊话 `#DeClaude` 与 `MITNC-1.0` 抵制潮、**Google 2026 年度研究回顾**对撞 **FAA 吹哨人**指控 **SMART AI** 导飞气象告警区与 **EFF** 上线搜索去 AI 插件）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-20.md`。
+
 ## 2.1.13 · 2026-12-19
 
 - 新增 2026 年 12 月 19 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind **Gemini Helium**（`xhigh` 档 AA 智力指数 55 分追平 Claude Opus 5.5 却仅需约三分之一单任务成本，输出 Token 较 Hydrogen 锐减超 40% 并新增 `minimal` 路由档位）以及 OpenAI **GPT-Live-1.2**（原生全双工视频取代高级语音模式，边看边听并可主动插话且 API 开放 `speech_eagerness` 控制，同日 **ChatGPT Skydive** 桌面语音操控登陆 Windows）。
