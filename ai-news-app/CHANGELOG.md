@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.17 · 2026-12-23
+
+- 新增 2026 年 12 月 23 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Google DeepMind 后训练副总裁 **Melvin Johnson** 复盘 Gemini 重返前沿幕后（抛弃饱和二元单测转向 Rubric 评分与反奖励作弊对齐、10 万内部工程师每日犬食闭环，叠加混合 Agent 安全监控器与 Antigravity 移动端上线）以及 Anthropic 静默开源 **`anthropics/crypto-notes`**（222 篇完全由 Claude 撰写的密码学与理论计算机研究笔记，拆解比特币 `P-521 + SHRINCS` 与 Zcash `Tachyon` 12 种抗量子方案并引爆加密市场异动）。
+- 栏目覆盖 4 篇大模型头条（含 OpenAI 正式落地 **Control Room** 强制安全论证闸门、首曝 9–11 月至少 **41 次**输出急停与未发布模型 **IM2** 删减版安全档案及 `GPT-5.6 Sol / Terra` 同日退役，以及月之暗面 **Kimi K3.2 Flash** 以 43 分追平旗舰 Pro、单价砍 88% 却在 Max 模式单任务狂吐 27.7 万 Token 仅实省约 59%）、3 篇 Agent 实战（**Mistral Discovery** 携手 CERN 打造大型物理模型叠加 `Vibe Max` 月费 `$74.99` 引发 5 倍额度热议、Anthropic **Claude Projects** 公测跨项目互发消息对撞 **Devin** 正式登陆 iPhone/iPad、Meta **Muse Network** 让个人代理互约日程却在印度遭 505 页反垄断投诉）、1 篇硬核论文（BitTorrent 之父 **Bram Cohen** 提出紧凑双曲嵌入 `arXiv:2612.32595` 叠加 Liquid AI 开源 **LFM3-DFlash2** 在 Apple Silicon 与骁龙 8 Elite 上无损提速最高 4.5 倍）及 2 篇硅谷大咖（Claude Code 之父 **Boris Cherny** 自曝约一年未手写一行代码并宣告软件奇点已至，以及 Google Cloud 秒删「AI 摘要导致点击原站人数锐减」博文、Anthropic 过滤反己训练语料与数学界喊话交出千禧年证明核验凭证）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-23.md`。
+
 ## 2.1.16 · 2026-12-22
 
 - 新增 2026 年 12 月 22 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 Anthropic 正式发布 **Claude Opus 5.6 与 Claude Sonnet 5.6**（1M 上下文与 128K 输出维持原价不涨，Opus 5.6 斩获 Artificial Analysis Intelligence Index **65.0** 分、Vals Index **70.03%** 与 FrontierCode **57.6%** 登顶榜首，却因高危域自动降级回退误伤数论与代数几何研究引爆 HN 热议）以及 OpenAI 推出受邀制 **Voyager** 计划与未公开前沿模型 **GPT-Ada**（推进 M 理论加速宇宙与标准模型粒子模拟两篇预印本、48 小时独立手搓顶级扑克 Bot 并两周连造两款虚幻引擎游戏，叠加九位数美元独家访问协议曝光）。
