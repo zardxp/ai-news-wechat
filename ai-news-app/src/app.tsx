@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { pairing, synchronize } from '@/lib/device-sync';
 import StatsPage from '@/pages/StatsPage';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
@@ -9,6 +11,22 @@ import AboutPage from '@/pages/AboutPage/AboutPage';
 import NotFoundPage from '@/pages/NotFoundPage/NotFoundPage';
 
 export default function App() {
+  useEffect(() => {
+    const sync = () => {
+      if (document.visibilityState === 'visible' && pairing()) {
+        void synchronize().catch(() => { /* Retry when online or on next interval. */ });
+      }
+    };
+    sync();
+    const timer = window.setInterval(sync, 60000);
+    window.addEventListener('online', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('online', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
   return (
     <Routes>
       <Route element={<Layout />}>

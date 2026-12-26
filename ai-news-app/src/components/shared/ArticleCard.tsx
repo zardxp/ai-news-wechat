@@ -1,3 +1,4 @@
+import { estimateMinutes } from '@/lib/estimate.mjs';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { type Article, articleUpdateTime, coverUrl, extractArticleLabs, getCategoryMeta } from '@/lib/data';
@@ -32,7 +33,7 @@ export function ArticleTime({ article }: { article: Article }) {
   const label = article.updated_at ? '更新' : '发布';
   return (
     <time dateTime={timestamp} className="break-keep tabular-nums" title={`北京时间 ${fullTime}`}>
-      {shortTime} {label}
+      {shortTime} {label} · 约 {estimateMinutes(article)} 分钟
     </time>
   );
 }

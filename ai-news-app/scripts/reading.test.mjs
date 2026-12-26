@@ -30,3 +30,24 @@ test('跨午夜拆分、去重、长时间挂起、连续天数与滚动汇总',
   assert.equal(summarize({},d).all,0);
   assert.equal(summarize(log,d+2).streak,0);
 });
+
+import { combinedLog, mergeDevices } from '../src/lib/devices.mjs';
+import { budget, estimateMinutes, issueMinutes } from '../src/lib/estimate.mjs';
+
+test('早报与夜报都限 30 分钟，按篇进位再相加', () => {
+  const article = { title: '字'.repeat(250), sections: [] };
+  assert.equal(estimateMinutes(article), 1);
+  assert.equal(issueMinutes([article, { ...article, figure: {} }]), 3);
+  assert.equal(budget['04'], 30);
+  assert.equal(budget['22'], 30);
+});
+
+test('跨设备合并可重放，离线旧数据不会覆盖新记录', () => {
+  const make = (id, ms) => ({version:1, devices:{[id.repeat(32)]:{20800:{'20261227-demo':ms}}}});
+  const a = make('a',7000);
+  const b = make('b',9000);
+  const result = mergeDevices(a,b,a,make('a',1000));
+  assert.deepEqual(combinedLog(result), {20800:{'20261227-demo':16000}});
+  assert.deepEqual(mergeDevices(result,result), result);
+  assert.throws(() => mergeDevices(make('a',-2)));
+});

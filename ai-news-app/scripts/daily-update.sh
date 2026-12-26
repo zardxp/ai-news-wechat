@@ -233,9 +233,11 @@ print(f"Wrote {len(lines)} recent title lines to {out_path}")
 import os
 from pathlib import Path
 scripts = Path(os.environ["REPO_ROOT"], "ai-news-app/scripts")
-night = os.environ["SLOT"] == "22"
-style = "night-style.md" if night else "day-style.md"
-name = "睡前轻阅读" if night else "「新智元」高冲击力科技媒体风格"
+styles = {
+    "04": ("morning-style.md", "晨间速读"),
+    "22": ("night-style.md", "睡前轻阅读"),
+}
+style, name = styles.get(os.environ["SLOT"], ("day-style.md", "「新智元」高冲击力科技媒体风格"))
 tpl = (scripts / "daily-prompt.md").read_text("utf-8")
 tpl = tpl.replace("{{STYLE_NAME}}", name).replace("{{STYLE_GUIDE}}", (scripts / style).read_text("utf-8").rstrip())
 for k in ["TODAY", "TODAY_COMPACT", "SLOT", "SLOT_LABEL", "SLOT_TIME", "PUB_HOUR", "REPO_ROOT", "WORK_DIR", "NEXT_VERSION", "PRE_IDS_FILE"]:
@@ -272,6 +274,7 @@ print(tpl)
           && (issue.articles || []).length === preIds.length + 4;
         process.exit(ok ? 0 : 1);
       ' "$EDITION_FILE" "$SLOT_BATCH_FILE" "$PRE_IDS_FILE" "$APP_DIR/package.json" "$TODAY" "$NEXT_VERSION" &&
+      node "$APP_DIR/scripts/check-reading-budget.mjs" "$SLOT" "$EDITION_FILE" "$SLOT_BATCH_FILE" &&
       (cd "$APP_DIR" && npm run check:edition)
   }
 
@@ -296,6 +299,11 @@ fi
 CURRENT_STAGE="Phase 2 校验：检查期刊文件（${SLOT_LABEL}）"
 if [[ ! -f "$EDITION_FILE" ]]; then
   echo "[$(date '+%F %T')] 错误：采编完成后未生成 $EDITION_FILE" >&2
+  exit 1
+fi
+
+if ! node "$APP_DIR/scripts/check-reading-budget.mjs" "$SLOT" "$EDITION_FILE" "$SLOT_BATCH_FILE"; then
+  rm -f "$EDITORIAL_DONE"
   exit 1
 fi
 

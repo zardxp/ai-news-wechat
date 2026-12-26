@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { readLog } from '@/hooks/use-reading';
+import { readCombined, updated } from '@/lib/device-sync';
+import { DevicePanel } from '@/components/DevicePanel';
 import { dayLabel, dayNumber, summarize } from '@/lib/reading.mjs';
 
 function duration(ms: number) {
@@ -17,10 +18,11 @@ export default function StatsPage() {
     const update = () => refresh(Date.now());
     const timer = setInterval(update, 30000);
     window.addEventListener('storage', update);
-    return () => { clearInterval(timer); window.removeEventListener('storage', update); };
+    window.addEventListener(updated, update);
+    return () => { clearInterval(timer); window.removeEventListener(updated, update); window.removeEventListener('storage', update); };
   }, []);
   const today = dayNumber(now);
-  const log = readLog();
+  const log = readCombined();
   const stats = summarize(log || {}, today);
   const values: number[] = stats.series.slice(-range);
   const peak = Math.max(1, ...values);
@@ -55,7 +57,8 @@ export default function StatsPage() {
       <p aria-live="polite" className="my-4 text-center">{dayLabel(today-offset)} · {duration(values[range-1-offset])}</p>
       <p className="border-t border-slate-300 py-4">累计阅读 {duration(stats.all)} · {stats.days} 天</p>
       <p className="text-sm leading-6 text-slate-600">{!log ? '浏览器存储不可用，无法读取记录。' : !stats.days ? '打开一篇文章就会开始计时。' : ''}
-        仅保存在当前浏览器，按北京时间统计。离开阅读页或静置 90 秒后暂停，继续操作即可恢复。</p>
+        默认保存在本机，按北京时间统计。离开阅读页或静置 90 秒后暂停，继续操作即可恢复。</p>
+      <DevicePanel />
     </main>
   );
 }

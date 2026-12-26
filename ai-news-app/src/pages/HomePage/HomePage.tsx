@@ -1,3 +1,4 @@
+import { issueMinutes, publicationHour } from '@/lib/estimate.mjs';
 import { nightEdition } from '@/lib/reading.mjs';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Flame } from 'lucide-react';
@@ -50,6 +51,10 @@ export default function HomePage() {
   const featuredIds = new Set(featured.map((article) => article.id));
   const visible = list.filter((article) => !featuredIds.has(article.id));
   const [lead, ...highlights] = featured;
+
+  const slot = lead ? publicationHour(lead.published_at) : '';
+  const brief = (slot === '04' || slot === '22') && featured.length === 4 &&
+    featured.every(a => publicationHour(a.published_at) === slot);
 
   const requested = Number(params.get('n'));
   const count = Number.isSafeInteger(requested) && requested >= PAGE ? requested : PAGE;
@@ -138,6 +143,11 @@ export default function HomePage() {
         </div>
       )}
 
+      {brief && (
+        <p className="mt-5 text-sm font-semibold text-slate-700">
+          {slot === '04' ? '04:00 · 晨间速读' : '22:00 · 睡前轻读'}　4 篇共约 {issueMinutes(featured)} 分钟
+        </p>
+      )}
       {lead && (
         <section aria-label={nightLead ? "睡前轻读" : "本期重磅"} className="mt-6 grid gap-5 border-b border-slate-200 pb-6 lg:grid-cols-[1.65fr_1fr]">
           <Link
@@ -154,7 +164,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
               {nightEdition(lead.published_at)
                 ? <span className="rounded bg-[#33445b] px-2 py-0.5 text-amber-100">22:00 · 睡前轻读</span>
-                : <span className="rounded bg-[#ea580c] px-2 py-0.5 text-white">重磅头条</span>}
+                : <span className="rounded bg-[#ea580c] px-2 py-0.5 text-white">{slot === '04' ? '早报头条' : '重磅头条'}</span>}
               <span className="rounded bg-white/15 px-2 py-0.5 text-blue-100 backdrop-blur-xs">
                 {lead.category}
               </span>
@@ -175,7 +185,7 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between px-0.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1d4ed8]">{nightLead ? '今夜短读' : '今日焦点速递'}</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1d4ed8]">{nightLead ? '今夜短读' : slot === '04' ? '晨间三则' : '今日焦点速递'}</span>
               <span className="font-mono text-[11px] text-slate-400">{highlights.length} 篇精选</span>
             </div>
             <div className="flex flex-1 flex-col justify-between gap-3">

@@ -1,3 +1,4 @@
+import { publicationHour } from '@/lib/estimate.mjs';
 import { useReading } from '@/hooks/use-reading';
 import { isNight, nightEdition } from '@/lib/reading.mjs';
 import './quiet.css';
@@ -28,6 +29,7 @@ export default function ArticlePage() {
   const { feed, error, loading } = useFeed();
   const article = feed?.articles.find((item) => item.id === id);
   useReading(article?.id);
+  const morning = !!article && publicationHour(article.published_at) === '04';
   const night = !!article && nightEdition(article.published_at);
   const [mode, setMode] = useState<{ id: string; enabled: boolean } | null>(null);
   const [openedAt] = useState(() => Date.now());
@@ -138,7 +140,7 @@ export default function ArticlePage() {
               <CategoryBadge name={article.category} />
               {article.is_top && (
                 <span className="rounded-sm bg-orange-50 px-1.5 py-0.5 text-[11px] font-bold text-[#ea580c]">
-                  {night ? '睡前轻读' : '本期重磅'}
+                  {night ? '睡前轻读' : morning ? '早报头条' : '本期重磅'}
                 </span>
               )}
               {article.updated_at && (
@@ -168,7 +170,7 @@ export default function ArticlePage() {
             <div className="mt-5 rounded-r-lg border-l-4 border-[#1d4ed8] bg-[#eef4ff] px-4 py-3.5">
               <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#1e40af]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {night ? '今晚读点什么' : '核心导读'}
+                {night ? '今晚读点什么' : morning ? '先看结论' : '核心导读'}
               </div>
               <p className="text-[15px] font-medium leading-7 text-slate-800 sm:text-base">
                 {renderInlineMarkdown(article.summary)}

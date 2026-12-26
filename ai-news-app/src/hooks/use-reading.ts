@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { credit } from '@/lib/reading.mjs';
 
-const key = 'next-ai:reading:v1';
+import { localKey as key } from '@/lib/device-sync';
 type Log = Record<number, Record<string, number>>;
 
 export function readLog(): Log | null {
