@@ -13,6 +13,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="flex shrink-0 items-center gap-3 text-sm font-medium text-slate-700 sm:gap-4" aria-label="站点导航">
+          <Link to="/stats" className="hover:text-[#1d4ed8]">统计</Link>
           <Link to="/about" className="hover:text-[#1d4ed8]">关于</Link>
           <Link to="/search" aria-label="搜索" className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-[#1d4ed8] sm:h-10 sm:w-10">
             <Search className="h-4 w-4" />

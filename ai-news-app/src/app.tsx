@@ -1,3 +1,4 @@
+import StatsPage from '@/pages/StatsPage';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
 import HomePage from '@/pages/HomePage/HomePage';
@@ -11,6 +12,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route path="/stats" element={<StatsPage />} />
         <Route index element={<HomePage />} />
         <Route path="/a/:id" element={<ArticlePage />} />
         <Route path="/search" element={<SearchPage />} />

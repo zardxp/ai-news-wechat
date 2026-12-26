@@ -1,3 +1,6 @@
+import { useReading } from '@/hooks/use-reading';
+import { isNight, nightEdition } from '@/lib/reading.mjs';
+import './quiet.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Share2, Sparkles, ZoomIn } from 'lucide-react';
@@ -24,6 +27,11 @@ export default function ArticlePage() {
   const readingContent = useRef<HTMLDivElement>(null);
   const { feed, error, loading } = useFeed();
   const article = feed?.articles.find((item) => item.id === id);
+  useReading(article?.id);
+  const night = !!article && nightEdition(article.published_at);
+  const [mode, setMode] = useState<{ id: string; enabled: boolean } | null>(null);
+  const [openedAt] = useState(() => Date.now());
+  const quiet = mode && mode.id === id ? mode.enabled : night && isNight(openedAt);
   const related = feed?.articles.filter((item) => item.id !== id && item.category === article?.category).slice(0, 3) ?? [];
   const [lightbox, setLightbox] = useState<{ articleId: string; index: number } | null>(null);
   const lightboxIndex = lightbox && lightbox.articleId === id ? lightbox.index : null;
@@ -93,13 +101,18 @@ export default function ArticlePage() {
   const labs = article ? extractArticleLabs(article) : [];
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 sm:px-6">
+    <main data-quiet={quiet || undefined} className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 sm:px-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#1d4ed8]">
           <ArrowLeft className="h-4 w-4" /> 资讯首页
         </Link>
         {article && (
           <div className="flex flex-wrap items-center gap-2">
+            <button type="button" aria-pressed={quiet}
+              onClick={() => setMode({ id: article.id, enabled: !quiet })}
+              className="rounded-full border border-slate-300 px-3 py-1.5 text-sm">
+              {quiet ? '日间模式' : '夜间模式'}
+            </button>
             <FeishuArticleSelection key={article.id} title={article.title} content={readingContent} />
             <button
               type="button"
@@ -125,7 +138,7 @@ export default function ArticlePage() {
               <CategoryBadge name={article.category} />
               {article.is_top && (
                 <span className="rounded-sm bg-orange-50 px-1.5 py-0.5 text-[11px] font-bold text-[#ea580c]">
-                  本期重磅
+                  {night ? '睡前轻读' : '本期重磅'}
                 </span>
               )}
               {article.updated_at && (
@@ -155,7 +168,7 @@ export default function ArticlePage() {
             <div className="mt-5 rounded-r-lg border-l-4 border-[#1d4ed8] bg-[#eef4ff] px-4 py-3.5">
               <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#1e40af]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                核心导读
+                {night ? '今晚读点什么' : '核心导读'}
               </div>
               <p className="text-[15px] font-medium leading-7 text-slate-800 sm:text-base">
                 {renderInlineMarkdown(article.summary)}
@@ -163,7 +176,7 @@ export default function ArticlePage() {
             </div>
           </header>
 
-          <figure className="mt-6">
+          <figure className="mt-6 reader-cover">
             <button
               type="button"
               onClick={() => openLightbox(0)}
@@ -235,7 +248,7 @@ export default function ArticlePage() {
                     });
                     return (
                       <div key={`${heading}-${pIndex}`}>
-                        <p className="mb-4 text-[17px] leading-[1.85] text-slate-800">
+                        <p className="reader-paragraph mb-4 text-[17px] leading-[1.85] text-slate-800">
                           {renderInlineMarkdown(paragraph)}
                         </p>
                         {matched.map((img) => {
@@ -265,18 +278,21 @@ export default function ArticlePage() {
                             </figure>
                           );
                         })}
-                        {matchedCharts.map((chart, cIdx) => (
-                          <EditorialInfographic
-                            key={`${heading}-chart-${pIndex}-${cIdx}`}
-                            chart={chart}
-                            category={article.category}
-                          />
-                        ))}
+                        {matchedCharts.map((chart, cIdx) => {
+                          const key = heading + '-' + pIndex + '-' + cIdx;
+                          const graphic = <EditorialInfographic key={key} chart={chart} category={article.category} />;
+                          return quiet ? (
+                            <details key={key} className="my-4">
+                              <summary className="cursor-pointer text-sm">图解 · {chart.title}</summary>
+                              {graphic}
+                            </details>
+                          ) : graphic;
+                        })}
                       </div>
                     );
                   })}
 
-                  {index === (article.sections.length >= 4 ? 1 : 0) && (
+                  {!quiet && index === (article.sections.length >= 4 ? 1 : 0) && (
                     <figure className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
                       <figcaption className="flex items-center justify-between bg-slate-950 px-4 py-2.5 text-sm font-bold text-white">
                         <span>{article.figure.title}</span>
@@ -311,7 +327,8 @@ export default function ArticlePage() {
             </ul>
           </div>
 
-          {related.length > 0 && (
+          {(night || quiet) && <p className="py-7 text-center text-slate-500">这篇读完了。{quiet ? '晚安。' : ''}</p>}
+          {!night && !quiet && related.length > 0 && (
             <section className="mt-8">
               <h2 className="mb-4 text-lg font-extrabold text-slate-950">同栏推荐</h2>
               <div className="grid gap-3">

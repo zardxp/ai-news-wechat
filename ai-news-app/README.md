@@ -35,3 +35,9 @@ MIAODA_CLIENT_BASE_PATH=/app/app_17keb7xzvar npm run preview
 ```
 
 经审核的稿件在原妙搭云主机上可以通过 `bash pipeline/run.sh --publish` 发布。此命令从仓库根目录运行。旧版 RSS 导出写入 `pipeline/.state/legacy-export/`。上线切换时需要停掉原聚合定时任务。
+
+## 睡前轻读和统计
+
+四档共用 daily-prompt.md 的核验、合并和发布要求。仅 22 档使用 night-style.md，其他三档使用 day-style.md。夜报保留四篇，置顶稿约两分钟，另三篇各约一至两分钟。按发布时间的北京时间小时识别夜报，22:00 至次日 06:00 打开夜报默认使用夜间模式。所有文章可手动切换。
+
+统计仅记录当前浏览器中获得焦点的文章页。每五秒保存，切换页面时结算，静置 90 秒后暂停。连续天数在今天还未阅读时从昨天回算。清理站点数据会清除记录。运行 node --test scripts/reading.test.mjs 验证时间边界与汇总。

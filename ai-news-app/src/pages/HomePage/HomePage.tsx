@@ -1,3 +1,4 @@
+import { nightEdition } from '@/lib/reading.mjs';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Flame } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
@@ -41,7 +42,11 @@ export default function HomePage() {
   const editionArticles = showHero ? list.filter((article) => article.id.startsWith(editionPrefix)) : [];
   const topInEdition = editionArticles.filter((article) => article.is_top);
   const extraFocus = editionArticles.filter((article) => !article.is_top).slice(0, Math.max(0, 4 - topInEdition.length));
-  const featured = showHero ? [...topInEdition, ...extraFocus].slice(0, 4) : [];
+  const nightLead = topInEdition.find(a => nightEdition(a.published_at));
+  const nightStories = editionArticles.filter(a => nightEdition(a.published_at) && !a.is_top);
+  const featured = nightLead && nightStories.length === 3
+    ? [nightLead, ...nightStories]
+    : showHero ? [...topInEdition, ...extraFocus].slice(0, 4) : [];
   const featuredIds = new Set(featured.map((article) => article.id));
   const visible = list.filter((article) => !featuredIds.has(article.id));
   const [lead, ...highlights] = featured;
@@ -134,7 +139,7 @@ export default function HomePage() {
       )}
 
       {lead && (
-        <section aria-label="本期重磅" className="mt-6 grid gap-5 border-b border-slate-200 pb-6 lg:grid-cols-[1.65fr_1fr]">
+        <section aria-label={nightLead ? "睡前轻读" : "本期重磅"} className="mt-6 grid gap-5 border-b border-slate-200 pb-6 lg:grid-cols-[1.65fr_1fr]">
           <Link
             to={`/a/${lead.id}`}
             className="group relative isolate flex min-h-[21rem] flex-col justify-end overflow-hidden rounded-xl bg-[#0f172a] p-5 text-white shadow-sm sm:p-7"
@@ -147,7 +152,9 @@ export default function HomePage() {
             />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/20" />
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="rounded bg-[#ea580c] px-2 py-0.5 text-white">重磅头条</span>
+              {nightEdition(lead.published_at)
+                ? <span className="rounded bg-[#33445b] px-2 py-0.5 text-amber-100">22:00 · 睡前轻读</span>
+                : <span className="rounded bg-[#ea580c] px-2 py-0.5 text-white">重磅头条</span>}
               <span className="rounded bg-white/15 px-2 py-0.5 text-blue-100 backdrop-blur-xs">
                 {lead.category}
               </span>
@@ -168,7 +175,7 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between px-0.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1d4ed8]">今日焦点速递</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#1d4ed8]">{nightLead ? '今夜短读' : '今日焦点速递'}</span>
               <span className="font-mono text-[11px] text-slate-400">{highlights.length} 篇精选</span>
             </div>
             <div className="flex flex-1 flex-col justify-between gap-3">

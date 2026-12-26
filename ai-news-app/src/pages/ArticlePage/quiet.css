@@ -1,0 +1,24 @@
+/* Restrict the palette to the reading surface. Keep diagrams in their original colors. */
+div:has(> header + div > main[data-quiet]),
+div:has(> main[data-quiet]),
+main[data-quiet],
+body:has(main[data-quiet]) :is(header.sticky, footer) {
+  background: #18212c;
+  color: #ded6c6;
+  border-color: #384555;
+}
+body:has(main[data-quiet]) :is(header.sticky, footer) :is(a, span, nav, p),
+main[data-quiet] :is(h1, h2, a, p, button, strong, time, blockquote, summary, ul, span, [class*="text-slate"]):not(details *, [role="dialog"] *) {
+  color: #ded6c6 !important;
+}
+body:has(main[data-quiet]) header.sticky :is(span, a),
+main[data-quiet] :is([class*="bg-white"], header [class*="bg-"], blockquote, button):not(details *, [role="dialog"] *) {
+  background-color: #243242 !important;
+  border-color: #495665 !important;
+}
+main[data-quiet] :is(header, section > div) { border-color: #435061; }
+main[data-quiet] h1 { font-weight: 650; line-height: 1.45; }
+main[data-quiet] .reader-paragraph { font-size: 18px; line-height: 2; margin-bottom: 1.25rem; }
+main[data-quiet] .reader-cover { max-width: 26rem; margin-inline: auto; }
+main[data-quiet] .reader-cover img { filter: brightness(.7); }
+main[data-quiet] summary { color: #e2bf8d; }

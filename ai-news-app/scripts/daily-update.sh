@@ -232,7 +232,12 @@ print(f"Wrote {len(lines)} recent title lines to {out_path}")
     "$ROOT_DIR/.venv/bin/python" -c '
 import os
 from pathlib import Path
-tpl = Path(os.environ["REPO_ROOT"], "ai-news-app/scripts/daily-prompt.md").read_text("utf-8")
+scripts = Path(os.environ["REPO_ROOT"], "ai-news-app/scripts")
+night = os.environ["SLOT"] == "22"
+style = "night-style.md" if night else "day-style.md"
+name = "睡前轻阅读" if night else "「新智元」高冲击力科技媒体风格"
+tpl = (scripts / "daily-prompt.md").read_text("utf-8")
+tpl = tpl.replace("{{STYLE_NAME}}", name).replace("{{STYLE_GUIDE}}", (scripts / style).read_text("utf-8").rstrip())
 for k in ["TODAY", "TODAY_COMPACT", "SLOT", "SLOT_LABEL", "SLOT_TIME", "PUB_HOUR", "REPO_ROOT", "WORK_DIR", "NEXT_VERSION", "PRE_IDS_FILE"]:
     tpl = tpl.replace("{{" + k + "}}", os.environ[k])
 print(tpl)
