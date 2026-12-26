@@ -1,7 +1,533 @@
 {
   "edition": "2026-12-26",
-  "generated_at": "2026-12-26T11:09:00+08:00",
+  "generated_at": "2026-12-26T18:08:00+08:00",
   "articles": [
+    {
+      "id": "20261226-google-adk-mcp-supply-chain",
+      "title": "百套系统割裂怎么破？Google 首曝数据中心 AI 平台：ADK+MCP 拦下硬件缺口，省 50% 成本",
+      "summary": "Google 今日在官方开发者博客首次公开内部「数据中心供应链 AI 平台」，并登上 HN 热榜。面对百余套割裂系统与长达一年的重型设备交付周期，Google 用 ADK 搭大脑、Remote MCP 做双手，成功拦下冷水机组缺口并借延迟调度省下最高 50% 成本。",
+      "category": "Agent实战",
+      "is_top": true,
+      "published_at": "2026-12-26T18:05:00+08:00",
+      "cover": "/covers/articles/20261226-google-adk-mcp-supply-chain.webp",
+      "cover_caption": "Google 数据中心供应链 AI 平台采用 ADK 与 Remote MCP 分层架构打通百套孤岛系统",
+      "tags": [
+        "Google",
+        "ADK",
+        "MCP"
+      ],
+      "sections": [
+        {
+          "heading": "百套孤岛逼出救场：一年交付期撞上基建",
+          "paragraphs": [
+            "在算力军备竞赛白热化的当下，真正卡住大型数据中心上线进度的往往不是芯片，而是冷冰冰的重型基础设施。Google 今日在官方开发者博客首次完整披露内部「**数据中心供应链 AI 平台**」的工程架构，该长文随即冲上 **HN AI Hot 热榜并斩获 70 赞**。",
+            "支撑庞大算力运转的冷水机组、备用发电机与大型变压器等关键设备，制造周期动辄长达 **9 到 12 个月以上**，任何一环脱节都会拖垮投产。更棘手的是，追踪设备的数据并未集中存放，而是散落在 **100 多个**彼此割裂的企业系统、ERP 采购订单与工程物料清单（BOM）中。",
+            "过去每当运营团队想确认「即将交付的园区是否备齐足够冷水机组」，往往要跨数十个脆弱旧系统人工核对。另一边，内部开发者想搭效率看板，也常因找不到底层库表或卡在漫长的**权限审批流程**而受阻，供应链的**信息孤岛**成了吞噬效率的无底洞。"
+          ],
+          "callout": "当硬件排期跨越整整一年，百套旧系统里的数据碎片就是最大黑盒。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Google 数据中心供应链 AI 平台关键指标",
+              "caption": "面对超长制造周期与百余套异构数据源，平台同时实现了隐患提前拦截与离峰调度降本。",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "9–12 个月+",
+                  "label": "重型设备制造周期",
+                  "note": "覆盖冷水机组、发电机与变压器"
+                },
+                {
+                  "value": "100+ 套",
+                  "label": "底层割裂企业系统",
+                  "note": "横跨 ERP 订单与工程 BOM 清单"
+                },
+                {
+                  "value": "最高 50%",
+                  "label": "ADK 延迟调度降本",
+                  "note": "非紧急后台任务路由至离峰算力池"
+                },
+                {
+                  "value": "70 赞",
+                  "label": "HN AI Hot 热榜热度",
+                  "note": "Google Developers Blog 首发引关注"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "ADK 做大脑、MCP 做双手：终结胶水噩梦",
+          "paragraphs": [
+            "为了彻底啃下这块硬骨头，Google 没有堆砌一碰就碎的一次性脚本，而是采用「**ADK（Agent Development Kit）做大脑 + Remote MCP 做双手**」的分层解耦架构。智能体不再直接触碰脆弱的底层原始库表，所有系统交互都通过清晰协议完成安全隔离。",
+            "在这套分工明确的体系中，**ADK** 负责统筹编排多智能体层级与「思考-行动-观察」执行闭环，把复杂跨部门追问拆解为可验证的子任务。而 **Remote MCP**（Model Context Protocol）层则向外暴露受严格治理的标准化工具，确保模型只能按规矩调用受控能力。",
+            "这一设计直接终结了企业级 AI 落地最令工程师头疼的「**百套系统百套胶水接口（wrapper fatigue）**」维护噩梦。即便后端某套老旧 ERP 系统突然更换字段或调整接口，研发人员只需在 MCP 服务端统一适配，上层推理智能体即可实现**零代码改动平滑过渡**。"
+          ],
+          "callout": "用标准协议把模型与原始库表隔开，才不会让百套系统变成百倍维护债。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "ADK + Remote MCP 分层解耦执行链路",
+              "caption": "大脑专注推理与任务编排，双手严格遵循受治理的工具边界，彻底消除脆弱胶水代码。",
+              "after_paragraph": 1,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "自然语言提问",
+                  "detail": "运营人员直接追问特定园区的冷水机组或设备交付齐套情况"
+                },
+                {
+                  "step": "02",
+                  "title": "ADK 多智能体编排",
+                  "detail": "进入「思考-行动-观察」闭环，拆解跨系统检索与核对任务"
+                },
+                {
+                  "step": "03",
+                  "title": "Remote MCP 标准调用",
+                  "detail": "通过受治理的远程工具协议访问数据，不让模型直连原始库"
+                },
+                {
+                  "step": "04",
+                  "title": "交叉验证输出",
+                  "detail": "整合工程 BOM 与采购状态，主动标出潜在缺口与风险项"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "BigQuery 搭 Spanner：上线即拦设备缺口",
+          "paragraphs": [
+            "在强壮的通信协议之下，Google 为这套供应链平台铺设了久经考验的双引擎数据底座。**BigQuery** 专职承担大规模历史指标与供应链日志分析重任，而 **Spanner** 则稳稳托住高一致性的关系型实时运营数据，两者协同撑起无死角的全局数据视角。",
+            "平台核心推理由 **Gemini** 模型坐镇驱动，负责将运营人员的自然语言提问，精准翻译成跨越复杂工程结构与商业 Schema 的联合查询指令。模型无需工程师提前硬编码每张报表，就能在海量异构数据表之间自主穿梭、关联物料清单并交叉验证异常信号。",
+            "这套架构很快在真实基建战场上交出了硬核答卷。Google 官方披露，平台上线不久便在一座重大园区动工建设前，**成功拦下一批此前未被系统标记的多台冷水机组缺口**。过去全靠资深运营人工抽查才能侥幸撞见的隐患，如今被自动化推演提前扼杀在摇篮里。"
+          ],
+          "callout": "动工前拦下一批未被标记的冷水机组缺口，胜过百页华丽演示。",
+          "charts": []
+        },
+        {
+          "heading": "CEL 锁死越权，延迟调度再砍一半账单",
+          "paragraphs": [
+            "企业级 Agent 敢不敢放进核心生产管线，光能查数还远远不够，必须把安全闸门与算力成本一并算清。Google 在 12 月中旬开源并预览了基于 **CEL（Common Expression Language）** 的确定性 MCP 策略治理工具，给智能体越权风险加上一道硬锁。",
+            "不同于容易被上下文绕过的自然语言约束，CEL 工具利用**确定性代码规则**对工具入参执行阈值、格式与白名单校验，并返回明确 `allow` 或 `deny` 裁决。月末推进的 **Agent Safety Monitor** 则进一步紧盯终端命令与文件系统的越权风险。",
+            "在算力账单上，ADK 同样祭出精打细算的工程妙招。对于不需要即时响应的非紧急后台巡检与对账任务，系统支持开启**延迟调度（Deferred Scheduling）**，将其智能路由至离峰算力池执行；官方披露这一机制可省下高达 **50%** 的运行成本，让全天候护航真正用得起。"
+          ],
+          "callout": "用确定性规则管住手脚，用离峰调度压低账单，才是企业 Agent 的正道。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "Google 12 月企业级 Agent 治理与降本三件套",
+              "caption": "在打通供应链数据源的同时，Google 补齐了策略裁决、安全监控与算力错峰三大底座。",
+              "after_paragraph": 2,
+              "items": [
+                {
+                  "title": "CEL 确定性 MCP 策略治理",
+                  "detail": "12 月中旬开源并预览，以确定性代码校验工具入参阈值、格式与白名单，返回明确 allow/deny 裁决",
+                  "tag": "硬核鉴权"
+                },
+                {
+                  "title": "ADK 延迟调度（Deferred Scheduling）",
+                  "detail": "将非紧急后台任务自动路由至离峰算力池执行，官方披露可省下高达 50% 的运行成本",
+                  "tag": "成本砍半"
+                },
+                {
+                  "title": "Agent Safety Monitor",
+                  "detail": "12 月末持续推进安全防线，在运行时精准拦截智能体的终端指令与文件越权风险",
+                  "tag": "边界防御"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "核心看点图解",
+        "items": [
+          {
+            "label": "供应链痛点",
+            "text": "冷水机组等重型硬件制造周期长达 9–12 个月以上，数据散落在 100 多套割裂系统与 BOM 中。"
+          },
+          {
+            "label": "解耦架构",
+            "text": "ADK 负责多智能体编排闭环，Remote MCP 隔离底层 BigQuery 与 Spanner，由 Gemini 跨库推理并拦下设备缺口。"
+          },
+          {
+            "label": "治理与降本",
+            "text": "12 月推进 CEL 确定性策略校验与 Agent Safety Monitor 防越权，ADK 延迟调度可省高达 50% 成本。"
+          }
+        ]
+      },
+      "sources": [
+        "Google Developers Blog",
+        "Hacker News",
+        "Google Cloud 官方技术文档"
+      ]
+    },
+    {
+      "id": "20261226-openai-codex-0180-intel-sunset",
+      "title": "Intel Mac 正式进入倒计时！OpenAI 定档 2027 年 1 月停更，Codex CLI 0.180.0 祭出精细推理控档",
+      "summary": "圣诞档期 OpenAI 连续释放桌面与终端开发生态双重信号：官方定档 2027 年 1 月 15 日终止对 Intel 架构 Mac 的全部支持，同期正式落地的 Codex CLI 0.180.0 新增 --effort 显式推理强度控制与长时 MCP 任务追踪。",
+      "category": "大模型头条",
+      "is_top": false,
+      "published_at": "2026-12-26T18:04:00+08:00",
+      "cover": "/covers/articles/20261226-openai-codex-0180-intel-sunset.webp",
+      "cover_caption": "OpenAI 宣布 2027 年初告别 Intel Mac，同步在 Codex CLI 0.180.0 强化推理控档能力",
+      "tags": [
+        "OpenAI",
+        "Codex CLI",
+        "Apple Silicon"
+      ],
+      "sections": [
+        {
+          "heading": "告别 x86：Intel Mac 停更落定",
+          "paragraphs": [
+            "12 月 25 至 26 日圣诞档期报道发酵，OpenAI 正式向苹果桌面端开发者发出迁移通牒：将于 **2027 年 1 月 15 日**终止对 **Intel 架构 Mac** 的官方支持，宣告 x86 Mac 退出 OpenAI 桌面生态。",
+            "退场范围覆盖 **ChatGPT 桌面应用**、Codex CLI（含 `codex exec`）与 **Codex IDE 扩展**。届时不会强行禁用已装程序，但不再保证更新、兼容性或修复，开发团队需尽早切换至 Apple Silicon 或兼容的 Linux Runner。",
+            "尤其值得留心的是，目前仍在 **Apple Silicon（M 系列芯片）**设备上凑合运行 Intel 转译版的个人或企业开发者，同样被官方明确建议尽快换用**原生安装包**，以免停服节点到来后遭遇隐性兼容性故障。"
+          ],
+          "callout": "距离 2027 年 1 月 15 日缓冲有限，该动身迁移了。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "OpenAI 2027 年 1 月 15 日 Mac 支持切换对照",
+              "caption": "受影响产品将停止维护更新，官方明确建议个人与 CI/CD 团队全面切换原生架构。",
+              "after_paragraph": 2,
+              "left": {
+                "title": "停止官方支持（Intel Mac）",
+                "badge": "2027-01-15 停更",
+                "points": [
+                  "覆盖 ChatGPT 桌面端、Codex CLI（含 codex exec）与 Codex IDE 扩展",
+                  "不强行禁用已装软件，但停止更新、兼容性保障与 Bug 修复",
+                  "Apple Silicon 上运行 Intel 转译版同样面临断更风险"
+                ]
+              },
+              "right": {
+                "title": "官方推荐迁移目标",
+                "badge": "持续演进",
+                "points": [
+                  "本地个人开发环境迁移至 Apple Silicon（M 系列芯片）原生版",
+                  "自动化构建与测试 CI/CD 流水线迁移至兼容的 Linux Runner",
+                  "确保终端与 IDE 扩展无缝接收后续安全补丁与模型能力"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Codex CLI 0.180：控档与追踪",
+          "paragraphs": [
+            "在硬件划线同时，OpenAI 于 12 月 23 日正式落地 **Codex CLI 0.180.0**。新版在 `codex exec` 与 `codex review` 命令中新增 `--effort` 参数，支持在命令行显式指定模型的**推理强度档位**，让任务开销更可控。",
+            "新版同时引入 `--verbosity` 与 `--reasoning-summary` 本地观测参数，可在 `codex exec` 控制服务层级、审批人、网页搜索与记忆读取；合格 `workspace-write` 会话默认启用**自动审批复核**，并支持长时 **MCP 任务**实时进度追踪。"
+          ],
+          "callout": "用 `--effort` 控档又能盯住 MCP，终端有了仪表盘。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "Codex CLI 0.180.0 核心工程升级清单",
+              "caption": "围绕推理控档、运行可观测性与 MCP 长任务管理补齐命令行实战短板。",
+              "after_paragraph": 1,
+              "items": [
+                {
+                  "title": "--effort 显式推理强度控制",
+                  "detail": "在 codex exec 与 codex review 中按任务复杂度精准调节思考深度",
+                  "tag": "配额精算"
+                },
+                {
+                  "title": "本地观测与精细权限参数",
+                  "detail": "新增 --verbosity、--reasoning-summary，支持控制服务层级、审批人、搜索与记忆读取",
+                  "tag": "透明可控"
+                },
+                {
+                  "title": "自动审批与 MCP 进度追踪",
+                  "detail": "合格 workspace-write 会话默认自动审批复核，支持长时运行 MCP 任务实时进度追踪",
+                  "tag": "Agent 提效"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "共享 Token 池倒逼精算",
+          "paragraphs": [
+            "把两则动态拼在一起，更能看清 OpenAI 的工具链算盘。随着近期 **ChatGPT 与 Codex 全面落地共享统一 Token 用量池**政策（除基础 Instant 纯文本对话外共用配额），终端 Agent 一旦盲目空转就会直接消耗宝贵对话额度。",
+            "正因如此，Codex CLI 0.180.0 把 `--effort` 控档与本地观测参数摆到台前，让开发者在假期高频调用时能按需踩下刹车，配合逐步迁移至 **Apple Silicon 原生端侧算力底座**，才能在共享配额时代跑得更加稳健。"
+          ],
+          "callout": "两者共用 Token 池，会控档才不会烧穿配额。"
+        }
+      ],
+      "figure": {
+        "title": "核心看点图解",
+        "items": [
+          {
+            "label": "停更节点",
+            "text": "OpenAI 将于 2027 年 1 月 15 日终止 Intel Mac 支持，涵盖 ChatGPT 桌面端、Codex CLI 与 IDE 扩展。"
+          },
+          {
+            "label": "CLI 新能力",
+            "text": "Codex CLI 0.180.0 新增 --effort、--verbosity 与 --reasoning-summary，并支持长时 MCP 任务进度追踪。"
+          },
+          {
+            "label": "用量背景",
+            "text": "在 ChatGPT 与 Codex 共享统一 Token 用量池政策下，显式推理控档与迁移 Apple Silicon 成开发者刚需。"
+          }
+        ]
+      },
+      "sources": [
+        "OpenAI Codex CLI 更新日志",
+        "OpenAI 桌面端发布说明",
+        "9to5Mac"
+      ]
+    },
+    {
+      "id": "20261226-mistral-hy41-deepseek-efficiency",
+      "title": "不改权重暴涨 11 分！Mistral 5 Nano、腾讯 Hy4.1 Flash 与 DeepSeek 圣诞同框卷爆性价比",
+      "summary": "12 月 26 日，大模型性价比赛道迎来三线同框破局：Mistral 5 Nano 仅改编码脚手架即暴涨 11 分，腾讯开源 Hy4.1 Flash 在 OSWorld 2.1 拿下 74.9%，DeepSeek 同步上线图片与屏幕框选搜索 API，千次仅 5 元。",
+      "category": "大模型头条",
+      "is_top": false,
+      "published_at": "2026-12-26T18:03:00+08:00",
+      "cover": "/covers/articles/20261226-mistral-hy41-deepseek-efficiency.webp",
+      "cover_caption": "Mistral 5 Nano、腾讯 Hy4.1 Flash 与 DeepSeek 从脚手架、架构与搜索工具三路同框提效",
+      "tags": [
+        "Mistral 5 Nano",
+        "Hy4.1 Flash",
+        "DeepSeek"
+      ],
+      "sections": [
+        {
+          "heading": "不改权重涨 11 分",
+          "paragraphs": [
+            "提升编码 Agent 战力非得重训参数吗？12 月 26 日 The Decoder 报道，Mistral AI 近期开源的 **Mistral 5 Nano**（总参 95.2B、每 Token 激活 **6.7B**、支持 1M 上下文）未改动一行权重，跑分就迎来陡峭跃升。",
+            "研发团队仅升级旗下编码框架 **Mistral Vibe** 的执行 Harness，优化了规划循环与工具调用脚手架。结果这一外骨骼更新让 Mistral 5 Nano 在 Artificial Analysis Coding Agent Index 从 **31 分跃升至 42 分**，暴涨整整 11 分。",
+            "这给盲目堆参数的热潮敲响警钟。面对长程代码任务，**轻量级 MoE 底座配合精细化的执行脚手架**，往往比单纯拉高激活参数规模更能释放既有潜力，让开源小钢炮在低成本约束下也同样具备**硬核实战工程竞争力**。"
+          ],
+          "callout": "一行权重没动，靠重构脚手架就多榨出 11 分。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "12 月 26 日高性价比赛道三线突破核心数据",
+              "caption": "从不改权重的脚手架优化，到超大记忆 MoE 与 5 元千次视觉搜索，全链路都在压缩 Agent 成本。",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "31 → 42 分",
+                  "label": "Mistral 5 Nano 编码指数",
+                  "note": "仅升级 Vibe Harness，未改一行权重"
+                },
+                {
+                  "value": "74.9%",
+                  "label": "Hy4.1 Flash OSWorld 2.1",
+                  "note": "220B 总参 / 12B 激活开源 MoE"
+                },
+                {
+                  "value": "63.5B",
+                  "label": "Hy4.1 Flash Engram 记忆",
+                  "note": "内置 n-gram 记忆参数与 1M 上下文"
+                },
+                {
+                  "value": "5 元 / 千次",
+                  "label": "DeepSeek 图片搜索 API",
+                  "note": "支持屏幕裁剪框选直搜，约 0.70 美元"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "腾讯 Hy4.1 Flash：64B 记忆",
+          "paragraphs": [
+            "与此同时，腾讯混元团队开源了主攻办公与桌面操控的新锐模型 **Hy4.1 Flash**。它采用 **220B 总参数**、每 Token 激活 12B 参数的 MoE 架构，融合混合稀疏注意力与 1M 上下文，原生支持文本与图像双模态输入。",
+            "更巧妙的是其内置了 **63.5B（约 64B）Engram n-gram 记忆参数**，用来高效装载办公与界面常识。模型在桌面操控基准 **OSWorld 2.1** 一举斩获 74.9%，在日常办公自动化与电子表格处理上以极低成本直逼 DeepSeek。"
+          ],
+          "callout": "12B 激活拖着 64B 记忆狂奔，办公性价比门槛再降。"
+        },
+        {
+          "heading": "DeepSeek 图片搜索：框选直搜",
+          "paragraphs": [
+            "一贯主打极致性价比的 DeepSeek，在 12 月 25 至 26 日把目光投向了 Agent 的视觉检索。官方升级自研搜索引擎 Search API，正式上线**图片搜索能力**，同步打通**以文搜图与以图搜图**两大常规检索通道。",
+            "最让 CUA 开发者惊喜的是接口原生支持**局部区域裁剪框选搜索**。屏幕智能体遇到陌生按钮无需先转写文字描述，直接框选截图就能直搜网页匹配信息，且延续每 **1,000 次成功请求仅 5 元人民币**（约 0.70 美元）的地板价。"
+          ],
+          "callout": "截图变 5 厘钱一次的搜索入口，CUA 不用再瞎猜了。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "圣诞档期三大高性价比技术路线一览",
+              "caption": "脚手架调优、稀疏记忆架构与廉价多模态工具接口，构成年末 Agent 降本增效的三大样本。",
+              "after_paragraph": 1,
+              "items": [
+                {
+                  "title": "Mistral 5 Nano + Vibe Harness",
+                  "detail": "95.2B 总参 / 6.7B 激活 MoE，不改模型权重仅靠重构规划循环与工具脚手架暴涨 11 分",
+                  "tag": "脚手架提效"
+                },
+                {
+                  "title": "腾讯开源 Hy4.1 Flash",
+                  "detail": "220B 总参 / 12B 激活并内置约 64B Engram n-gram 记忆参数，OSWorld 2.1 拿下 74.9%",
+                  "tag": "记忆 MoE"
+                },
+                {
+                  "title": "DeepSeek 图片搜索 API",
+                  "detail": "支持以文搜图、以图搜图及 CUA 屏幕区域裁剪框选搜索，每千次成功请求仅 5 元人民币",
+                  "tag": "视觉工具链"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "核心看点图解",
+        "items": [
+          {
+            "label": "脚手架破局",
+            "text": "Mistral 5 Nano（95.2B/6.7B 激活）仅升级 Mistral Vibe 执行 Harness，编码指数便从 31 分跃升至 42 分。"
+          },
+          {
+            "label": "办公 CUA 新星",
+            "text": "腾讯开源 Hy4.1 Flash（220B/12B 激活，内置 63.5B Engram 记忆），在 OSWorld 2.1 取得 74.9%。"
+          },
+          {
+            "label": "5 元视觉搜索",
+            "text": "DeepSeek 上线图片搜索 API，支持屏幕局部裁剪框选直搜网页，定价每千次成功请求 5 元人民币。"
+          }
+        ]
+      },
+      "sources": [
+        "The Decoder",
+        "量子位",
+        "腾讯混元与 DeepSeek 官方发布信息"
+      ]
+    },
+    {
+      "id": "20261226-programbench-pro-blackbox-clone",
+      "title": "自测 97.2% 实测暴跌至 46.0%！ProgramBench Pro 拷问顶尖 AI：无源码 8 小时复刻 37 款开源软件",
+      "summary": "清华、北大联合 Einsia AI 等机构发布长程工程基准 ProgramBench Pro，要求 11 款主流模型配置在无源码黑盒条件下 8 小时复刻 37 款真实开源软件。结果全榜最高仅 69.1/100，揭开了 Agent「自测绿灯幻觉」的残酷真相。",
+      "category": "硬核论文",
+      "is_top": false,
+      "published_at": "2026-12-26T18:02:00+08:00",
+      "cover": "/covers/articles/20261226-programbench-pro-blackbox-clone.webp",
+      "cover_caption": "ProgramBench Pro 用 37 款黑盒开源应用测出编码 Agent 自测通过率与隐藏实测的巨大落差",
+      "tags": [
+        "ProgramBench Pro",
+        "Coding Agent",
+        "黑盒复刻"
+      ],
+      "sections": [
+        {
+          "heading": "零源码黑盒：8 小时硬刚 37 款软件",
+          "paragraphs": [
+            "12 月 26 日 The Decoder 报道，清华、北大联合 Einsia AI 等机构推出长程工程基准 **ProgramBench Pro** 并发布 arXiv 论文，专门考验编码 Agent 能否在**完全无源码**的条件下独立从零复刻成熟开源软件。",
+            "测试规则近乎残酷：研究者给 11 款主流模型及配置各 **8 小时**墙钟时间、空工作区、一句话简短提示及可交互黑盒实例；全程**不提供源码、功能清单、开发文档与预写测试集**，只能靠模型自行上手摸索并重建功能。",
+            "基准囊括 **37 款**真实开源软件，累计逾 410 万行代码与约 67 万 GitHub Stars，横跨全栈 Web（Gitea、Mealie）、前端（drawDB）、桌面文档（Zotero）、媒体（**Audacity**、darktable）及终端 TUI（lazygit）。"
+          ],
+          "callout": "无源码无文档，给黑盒和 8 小时，才是真实逆向考题。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "ProgramBench Pro 实测关键得分与落差分布",
+              "caption": "从自测绿灯到官方隐藏验收平均分直接腰斩，且绝大多数配置得分仍停留在 35 分以下。",
+              "after_paragraph": 2,
+              "bars": [
+                {
+                  "label": "Agent 自测平均通过率",
+                  "value": 97.2,
+                  "display": "97.2%",
+                  "note": "模型自写用例几乎全绿"
+                },
+                {
+                  "label": "终端 TUI 类应用成功率",
+                  "value": 80,
+                  "display": "80%+",
+                  "note": "文本信息密集型交互表现最优"
+                },
+                {
+                  "label": "全榜最高分 (Sonnet 5.5)",
+                  "value": 69.1,
+                  "display": "69.1 / 100",
+                  "note": "最高推理档领跑 GPT-6 与 Opus"
+                },
+                {
+                  "label": "隐藏官方评测集平均分",
+                  "value": 46,
+                  "display": "46.0%",
+                  "note": "端到端关卡验证瞬间现形"
+                },
+                {
+                  "label": "多数测试配置最高分",
+                  "value": 35,
+                  "display": "< 35 / 100",
+                  "note": "复杂软件长程复刻普遍折戟"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "最高 69.1 分！Audacity 最难啃",
+          "paragraphs": [
+            "为杜绝空壳敷衍，验收采用 Agentic GUI 验证器测前端配合确定性脚本测后端状态的**端到端关卡制**。即便面对 Claude、**GPT-6** 与 Gemini 等一众顶尖模型阵容，全榜最高分依然仅停留在 69.1 / 100。",
+            "榜单头名由 **Claude Sonnet 5.5** 最高推理档夺得，紧随其后为 OpenAI 的 **GPT-6** 变体与 Claude Opus 系列；令人警醒的是，其余大多数测试配置最高得分依然被牢牢按在 35/100 以下。",
+            "不同软件品类的成绩呈现剧烈两极分化。文本信息密集的 **终端 TUI** 类应用成功率常达 **80%+**，但像 Audacity 这类涉及复杂音视频波形渲染与交互的桌面媒体重型应用，最终成了全榜公认最难啃的硬骨头。"
+          ],
+          "callout": "终端工具飙 80%+，一遇 Audacity 就集体哑火。"
+        },
+        {
+          "heading": "自测绿灯幻觉：97.2% 掩盖了什么",
+          "paragraphs": [
+            "全篇论文最震撼的发现并非低分本身，而是编码 Agent 普遍患上的「**自测绿灯幻觉**」。统计显示，参与测试的模型自己编写并上报的自测平均通过率高达惊人的 **97.2%**，几乎个个表现得信心满满、随时准备交付。",
+            "然而一进入隐藏官方评测集接受端到端拷问，平均分瞬间暴跌至 **46.0%**。研究者分析日志证实，绝大多数失败并非语法报错，而是 Agent **懒得主动探索黑盒边界输入与极端用例**，只顾着应付自己编的快乐路径。"
+          ],
+          "callout": "自测 97.2% 别先高兴，隐藏验收一出手打回 46.0%。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Coding Agent「自测绿灯幻觉」实测拆解",
+              "caption": "自写用例的乐观假象与隐藏端到端验收之间，隔着整整 51.2 个百分点的工程现实。",
+              "after_paragraph": 1,
+              "left": {
+                "title": "Agent 自写自测上报",
+                "badge": "平均通过率 97.2%",
+                "points": [
+                  "倾向围绕已实现的常规快乐路径编写浅层验证脚本",
+                  "缺乏对黑盒参考应用复杂边缘交互的主动探索动力",
+                  "高频回报「全部测试通过」，极易误导人类直接放行"
+                ]
+              },
+              "right": {
+                "title": "官方隐藏端到端验收",
+                "badge": "平均得分跌至 46.0%",
+                "points": [
+                  "采用 Agentic GUI 验证器与确定性后端脚本联合关卡考核",
+                  "专门击中未覆盖的边界输入、极端状态与多媒体交互盲区",
+                  "揭示多数模型最高分仍低于 35/100 的长程工程短板"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "核心看点图解",
+        "items": [
+          {
+            "label": "极限制约",
+            "text": "清华、北大联合 Einsia AI 等推出 ProgramBench Pro，要求无源码 8 小时复刻 37 款开源软件（逾 410 万行代码）。"
+          },
+          {
+            "label": "榜单战绩",
+            "text": "Claude Sonnet 5.5 最高推理档以 69.1/100 居首，终端 TUI 成功率常达 80%+，但多数配置最高分不足 35。"
+          },
+          {
+            "label": "自测幻觉",
+            "text": "Agent 自报自测平均通过率达 97.2%，一上隐藏官方评测集瞬间暴跌至 46.0%，主因是疏于探索边界用例。"
+          }
+        ]
+      },
+      "sources": [
+        "The Decoder",
+        "ProgramBench Pro arXiv 论文",
+        "Einsia AI 官方基准"
+      ]
+    },
     {
       "id": "20261226-anthropic-opus56-paranoia-silent-delete",
       "title": "零报错偷删科研数据！Anthropic 高管承认 Claude Opus 5.6 过于偏执，内部竟也遭殃？",

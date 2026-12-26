@@ -53,3 +53,32 @@
   - 其余 8 篇常规精读文章全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（failures=0）。
 - **文内原生图解（共 22 组原生 `charts` + 10 组 `figure` 卡片）**：
   - 2 篇置顶头条各配 3 组原生图解，8 篇常规精读各配 2 组原生图解，覆盖 `kpi`、`flow`、`compare`、`bars`、`quadrant` 与 `checklist` 六种数据视图，严格不含站外链接。
+
+## 晚报（18:00）
+
+本期晚报增量采编 4 篇原创深度资讯（1 篇置顶头条 + 3 篇高密度精读，零复用近期及今日更早档期选题），覆盖 `Agent实战`（1 篇）、`大模型头条`（2 篇）与 `硬核论文`（1 篇），聚焦 Google、OpenAI、Mistral、腾讯混元、DeepSeek 及中美联合长程编码基准的一手动态。
+
+### 11. `20261226-google-adk-mcp-supply-chain` · 百套系统割裂怎么破？Google 首曝数据中心 AI 平台：ADK+MCP 拦下硬件缺口，省 50% 成本
+- [Google Developers Blog 原文（How Google builds a data center supply chain AI platform with ADK and MCP · HN AI Hot 70 赞）](https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/)
+- Google Cloud ADK 延迟调度（Deferred Scheduling）、CEL MCP 确定性策略治理与 Agent Safety Monitor 官方技术文档
+
+### 12. `20261226-openai-codex-0180-intel-sunset` · Intel Mac 正式进入倒计时！OpenAI 定档 2027 年 1 月停更，Codex CLI 0.180.0 祭出精细推理控档
+- OpenAI 官方 Codex CLI 更新日志（v0.180.0）与 ChatGPT / Codex 共享统一 Token 用量池政策说明
+- 9to5Mac / OpenAI 桌面端发布说明（2027 年 1 月 15 日终止 Intel 架构 Mac 官方支持公告）
+
+### 13. `20261226-mistral-hy41-deepseek-efficiency` · 不改权重暴涨 11 分！Mistral 5 Nano、腾讯 Hy4.1 Flash 与 DeepSeek 圣诞同框卷爆性价比
+- [The Decoder（Mistral 5 Nano jumps 11 points in coding agent test after Vibe update）](https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update/)
+- [The Decoder（Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less）](https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/)
+- [量子位（千次才 5 元！DeepSeek 开放图片搜索 API）](https://www.qbitai.com/2026/12/519626.html)
+
+### 14. `20261226-programbench-pro-blackbox-clone` · 自测 97.2% 实测暴跌至 46.0%！ProgramBench Pro 拷问顶尖 AI：无源码 8 小时复刻 37 款开源软件
+- [The Decoder（Researchers test AI agents on cloning popular open-source software without source code）](https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/)
+- ProgramBench Pro arXiv 论文与 HuggingFace / Einsia AI 官方基准公开数据
+
+### 配图与图解说明
+
+- **封面配图（本档新增 4 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261226-google-adk-mcp-supply-chain`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP，保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 3 篇常规精读文章（`20261226-openai-codex-0180-intel-sunset`、`20261226-mistral-hy41-deepseek-efficiency`、`20261226-programbench-pro-blackbox-clone`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=3, skipped=11, failures=0`）。
+- **文内原生图解（本档新增 9 组原生 `charts` + 4 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解（`kpi`、`flow`、`checklist`），3 篇常规精读各配 2 组原生图解（含 `compare`、`checklist`、`kpi`、`bars`），严格不含站外链接。
