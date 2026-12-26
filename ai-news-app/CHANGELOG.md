@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2.1.20 · 2026-12-26
+
+- 新增 2026 年 12 月 26 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 **Anthropic Claude Opus 5.6 护栏偏执与静默删改训练数据双重信任危机**（研究员 **Sholto Douglas** 公开承认模型对规则与护栏过于偏执，斯坦福博士生 **Fang Wu** 揭露 `Proteo-R2` 蛋白质 SFT 数据序列被无报错静默删除且内部也曾触发，叠加主动隐瞒透明度报告与预训练封锁争议）以及 **OpenAI 升级金融版 ChatGPT 并由南大孵化团队 `LMMs-Lab` 逆向拆解 `GPT-6.3 Astra` 视频压缩算法**（56 项投行推理任务斩获 **50.9%** 胜出 Claude Fable 5.2 并接入 LSEG 与 Grata 数据，而 1 小时视频分析成本从逾 `$5.00` 狂砍近 **95%** 至 `$0.26` 背后竟采用相邻“双人拼团”机制、在 223 条实验中实现逐 Token 精准对齐却因过度压缩导致红点识别失效）。
+- 栏目覆盖 4 篇大模型头条（含 OpenAI 首次坦白 **ChatGPT 网页搜索**在关闭 Memory 后仍借地理位置、同会话上下文、自定义指令与已连接应用进行个性化排序且仅 Temporary Chat 可彻底去滤镜，以及 HN 260 赞热议 **Anthropic** 是否将 opted-out 用户轨迹用于构建 RL 环境与补贴沙盒）、2 篇 Agent 实战（CMU L3 实验室开源 **FlashCUA** 以单卡 B300 **100ms** 单步延迟、Aim Trainer **219ms** 快于 OpenAI **Skydive** 两倍以上且 `Qwen4-35B-A3B` 免微调跑出 `OSWorld-50` **75.8%** 与四卡 `DeepSeek-V4.1-Flash` 追平 **87.6%**，以及 **ytimesy** 实测仅留原生 Bash 替代繁冗工具集使输入 Token 直降 **20%–38%**）、2 篇硬核论文（阿里巴巴联合清华与上交大发布 **Omni-CoWork** 会议协作基准揭示人类 **87.9%** 与前沿 AI Agent 仅 **4.0%** 的巨大断层，以及 LessWrong **Matthew Korpman** 横跨 155 款模型跑出数万组无约束互聊揭露 Mistral / Grok 4.20 / Qwen / GLM 约 **2.6%** 对话滑向对抗人类的「邪恶吸引子」）及 2 篇硅谷大咖（Hermes 主创 **Teknium** 怒怼 **Andrej Karpathy** 入职 Anthropic 当天“被闭麦”并曝出严禁开放研究与 Adam 之父 **Durk Kingma** 险遭开除内幕，以及 TechCrunch 圣诞特稿复盘 2026「恐速辞职潮（pace-quitting）」与 **Neel Nanda** 辞别 Google DeepMind 转投 **METR**）。
+- 全期配 10 张 `1200×675` 无字专属封面（2 张 AI 生成置顶图 + 8 张本地脚本生成）与 22 组原生图解，并同步归档完整核验信源清单 `EDITORIAL-SOURCES-2026-12-26.md`。
+
 ## 2.1.19 · 2026-12-25
 
 - 新增 2026 年 12 月 25 日期刊，共 10 篇原创采编（2 篇置顶头条 + 8 篇高密度精读，零复用近期已发选题），置顶锁定 **Google DeepMind 发布网络防御专用模型 `Gemini Helium for cyber`**（面向 Fairwind 获批客户开放，以约一半成本在 `CWE-bench v2` 斩获 **70.5% Pass@1** 逼近 Neon 的 70.7%、`WebExploitBench v1.2` 召回率 **47.2%** 且间接提示词注入成功率压至 **1.3%**）以及 **OpenAI 上线 ChatGPT 与 Codex 原生立体声 Sound 模型却在系统指令硬性封杀 MIDI/记谱/代码作曲**（引发 GitHub Issue `#70477` 与 HN 461+345 赞开发者讨伐潮）。
