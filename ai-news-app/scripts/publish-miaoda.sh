@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 将 ai-news-app 同步至标准妙搭全栈仓（app_17keb7xzvar）、构建验证并发布上线，同时备份 GitHub。
-# 用法：bash ai-news-app/scripts/publish-miaoda.sh [YYYY-MM-DD] [--dry-run]
+# 用法：bash ai-news-app/scripts/publish-miaoda.sh [YYYY-MM-DD] [--slot 04|11|18|22] [--slot-label 早报|午报|晚报|夜报] [--dry-run]
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -10,16 +10,61 @@ APP_ID="app_17keb7xzvar"
 
 DATE="$(TZ=Asia/Shanghai date +%F)"
 DRY_RUN=0
-for arg in "$@"; do
-  if [[ "$arg" == "--dry-run" ]]; then
-    DRY_RUN=1
-  elif [[ "$arg" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-    DATE="$arg"
-  else
-    echo "未知参数: $arg" >&2
-    exit 1
-  fi
+SLOT=""
+SLOT_LABEL=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    --slot)
+      if [[ $# -lt 2 ]]; then
+        echo "缺少 --slot 参数值" >&2
+        exit 1
+      fi
+      SLOT="$2"
+      shift 2
+      ;;
+    --slot=*)
+      SLOT="${1#--slot=}"
+      shift
+      ;;
+    --slot-label)
+      if [[ $# -lt 2 ]]; then
+        echo "缺少 --slot-label 参数值" >&2
+        exit 1
+      fi
+      SLOT_LABEL="$2"
+      shift 2
+      ;;
+    --slot-label=*)
+      SLOT_LABEL="${1#--slot-label=}"
+      shift
+      ;;
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9])
+      DATE="$1"
+      shift
+      ;;
+    *)
+      echo "未知参数: $1" >&2
+      exit 1
+      ;;
+  esac
 done
+
+if [[ -n "$SLOT" ]]; then
+  case "$SLOT" in
+    04) SLOT_LABEL="${SLOT_LABEL:-早报}" ;;
+    11) SLOT_LABEL="${SLOT_LABEL:-午报}" ;;
+    18) SLOT_LABEL="${SLOT_LABEL:-晚报}" ;;
+    22) SLOT_LABEL="${SLOT_LABEL:-夜报}" ;;
+    *)
+      echo "未知档期: $SLOT（仅支持 04、11、18、22）" >&2
+      exit 1
+      ;;
+  esac
+fi
 
 if [[ ! -d "$MIAODA_DIR/.git" ]]; then
   echo "缺少妙搭常驻仓库: $MIAODA_DIR" >&2
@@ -172,19 +217,31 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
+if [[ -n "$SLOT" ]]; then
+  MIAODA_COMMIT_MSG="自动更新 Next AI（${DATE} ${SLOT_LABEL} · v${VERSION}）"
+  RELEASE_REASON="定时自动更新 Next AI（${DATE} ${SLOT_LABEL} · v${VERSION}）"
+  GH_COMMIT_MSG="Next AI v${VERSION}：定时更新 ${DATE} ${SLOT_LABEL}原创资讯"
+  MARKER_FILE="$ROOT_DIR/logs/.published-${DATE}-${SLOT}"
+else
+  MIAODA_COMMIT_MSG="自动更新 Next AI（${DATE} 期 · v${VERSION}）"
+  RELEASE_REASON="每日自动更新 Next AI（${DATE} 期 · v${VERSION}）"
+  GH_COMMIT_MSG="Next AI v${VERSION}：每日自动更新 ${DATE} 期原创资讯"
+  MARKER_FILE="$ROOT_DIR/logs/.published-${DATE}"
+fi
+
 echo "=== [5/6] 推送妙搭 Git 并触发发布 ($APP_ID) ==="
 lark-cli apps +git-credential-init --app-id "$APP_ID" --as user --format json >/dev/null
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="谢继聪" -c user.email="362488914@qq.com" \
-    commit -m "自动更新 Next AI（${DATE} 期 · v${VERSION}）"
+    commit -m "$MIAODA_COMMIT_MSG"
 fi
 git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin sprint/default
 
 RELEASE_JSON="$(lark-cli apps +release-create \
   --app-id "$APP_ID" \
   --branch sprint/default \
-  --apply-reason "每日自动更新 Next AI（${DATE} 期 · v${VERSION}）" \
+  --apply-reason "$RELEASE_REASON" \
   --as user --format json)"
 RELEASE_ID="$(node -e "const r = JSON.parse(process.argv[1]); if (!r.ok || !r.data?.release_id) process.exit(1); console.log(r.data.release_id);" "$RELEASE_JSON")"
 echo "已提交发布单: $RELEASE_ID"
@@ -215,10 +272,14 @@ cd "$ROOT_DIR"
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="谢继聪" -c user.email="362488914@qq.com" \
-    commit -m "Next AI v${VERSION}：每日自动更新 ${DATE} 期原创资讯"
+    commit -m "$GH_COMMIT_MSG"
 fi
 git push origin feature/editorial-2.0 || echo "警告：GitHub 推送失败，将在下次运行重试" >&2
 
 mkdir -p "$ROOT_DIR/logs"
-touch "$ROOT_DIR/logs/.published-${DATE}"
-echo "完成：Next AI ${DATE} 期（v${VERSION}）已发布上线！"
+touch "$MARKER_FILE"
+if [[ -n "$SLOT" ]]; then
+  echo "完成：Next AI ${DATE} ${SLOT_LABEL}（v${VERSION}）已发布上线！"
+else
+  echo "完成：Next AI ${DATE} 期（v${VERSION}）已发布上线！"
+fi

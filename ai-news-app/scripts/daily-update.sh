@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Next AI 每日定时更新入口（默认由 launchd 每天 11:00 触发，11:30 幂等补跑）。
-# 用法：bash ai-news-app/scripts/daily-update.sh [--force] [YYYY-MM-DD]
+# Next AI 每日定时更新入口（默认由 launchd 每天 04:00 / 11:00 / 18:00 / 22:00 触发，各 +30 分钟幂等补跑）。
+# 用法：bash ai-news-app/scripts/daily-update.sh [--force] [--slot 04|11|18|22] [YYYY-MM-DD]
 set -euo pipefail
 
 export PATH="/Users/xiejicong/.gemini/antigravity-cli/bin:/Users/xiejicong/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -14,17 +14,61 @@ LOG_DIR="$ROOT_DIR/logs"
 mkdir -p "$LOG_DIR"
 
 FORCE=0
+SLOT=""
 TODAY="$(date +%F)"
-for arg in "$@"; do
-  if [[ "$arg" == "--force" ]]; then
-    FORCE=1
-  elif [[ "$arg" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-    TODAY="$arg"
-  else
-    echo "未知参数: $arg" >&2
-    exit 1
-  fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --force)
+      FORCE=1
+      shift
+      ;;
+    --slot)
+      if [[ $# -lt 2 ]]; then
+        echo "缺少 --slot 参数值（仅支持 04、11、18、22）" >&2
+        exit 1
+      fi
+      SLOT="$2"
+      shift 2
+      ;;
+    --slot=*)
+      SLOT="${1#--slot=}"
+      shift
+      ;;
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9])
+      TODAY="$1"
+      shift
+      ;;
+    *)
+      echo "未知参数: $1" >&2
+      exit 1
+      ;;
+  esac
 done
+
+if [[ -z "$SLOT" ]]; then
+  HOUR=$((10#$(date +%H)))
+  if (( HOUR <= 7 )); then
+    SLOT="04"
+  elif (( HOUR <= 14 )); then
+    SLOT="11"
+  elif (( HOUR <= 20 )); then
+    SLOT="18"
+  else
+    SLOT="22"
+  fi
+fi
+
+case "$SLOT" in
+  04) SLOT_LABEL="早报"; SLOT_TIME="04:00"; PUB_HOUR="04" ;;
+  11) SLOT_LABEL="午报"; SLOT_TIME="11:00"; PUB_HOUR="11" ;;
+  18) SLOT_LABEL="晚报"; SLOT_TIME="18:00"; PUB_HOUR="18" ;;
+  22) SLOT_LABEL="夜报"; SLOT_TIME="22:00"; PUB_HOUR="22" ;;
+  *)
+    echo "未知档期: $SLOT（仅支持 04、11、18、22）" >&2
+    exit 1
+    ;;
+esac
+
 TODAY_COMPACT="${TODAY//-/}"
 
 LOG_FILE="$LOG_DIR/daily-${TODAY}.log"
@@ -51,31 +95,34 @@ except BlockingIOError:
 else
   status=$?
   if [[ "$status" -eq 75 ]]; then
-    echo "[$(date '+%F %T')] 已有更新任务运行中，跳过本次触发"
+    echo "[$(date '+%F %T')] 已有更新任务运行中，跳过本次触发（slot=${SLOT}/${SLOT_LABEL}）"
     exit 0
   fi
   exit "$status"
 fi
 
-echo "===== [$(date '+%F %T')] Next AI 每日更新开始 ($TODAY, force=$FORCE) ====="
+echo "===== [$(date '+%F %T')] Next AI 每日更新开始 ($TODAY, slot=${SLOT}/${SLOT_LABEL}, force=$FORCE) ====="
 
 EDITION_FILE="$APP_DIR/editions/${TODAY}.json"
-MARKER_FILE="$LOG_DIR/.published-${TODAY}"
+MARKER_FILE="$LOG_DIR/.published-${TODAY}-${SLOT}"
 
-WORK_DIR="$LOG_DIR/work-${TODAY}"
+WORK_DIR="$LOG_DIR/work-${TODAY}-${SLOT}"
 PENDING_VERSION="$WORK_DIR/editorial-pending-version"
+EDITORIAL_DONE="$WORK_DIR/editorial-done"
+PRE_IDS_FILE="$WORK_DIR/pre-article-ids.json"
+SLOT_BATCH_FILE="$WORK_DIR/slot-batch.json"
 
 if [[ "$FORCE" -eq 0 && -f "$MARKER_FILE" && -f "$EDITION_FILE" && ! -f "$PENDING_VERSION" ]]; then
-  echo "[$(date '+%F %T')] ${TODAY} 期已发布过（$MARKER_FILE 存在），零 Token 跳过。"
+  echo "[$(date '+%F %T')] ${TODAY} ${SLOT_LABEL}(${SLOT}:00) 已发布过（$MARKER_FILE 存在），零 Token 跳过。"
   exit 0
 fi
 
 START_TS="$(date +%s)"
-CURRENT_STAGE="初始化"
+CURRENT_STAGE="初始化（${SLOT_LABEL}）"
 NOTIFY_ON_EXIT=1
-NOTIFY_KEY="next-ai-ok-${TODAY}"
+NOTIFY_KEY="next-ai-ok-${TODAY}-${SLOT}"
 if [[ "$FORCE" -eq 1 ]]; then
-  NOTIFY_KEY="next-ai-ok-${TODAY}-$(date +%H%M)"
+  NOTIFY_KEY="next-ai-ok-${TODAY}-${SLOT}-$(date +%H%M)"
 fi
 
 on_exit() {
@@ -92,6 +139,9 @@ on_exit() {
     "$ROOT_DIR/.venv/bin/python" "$notify_script" \
       --status success \
       --date "$TODAY" \
+      --slot "$SLOT" \
+      --slot-label "$SLOT_LABEL" \
+      --batch-file "$SLOT_BATCH_FILE" \
       --start-ts "$START_TS" \
       --log-file "$LOG_FILE" \
       --idempotency-key "$NOTIFY_KEY" \
@@ -100,6 +150,8 @@ on_exit() {
     "$ROOT_DIR/.venv/bin/python" "$notify_script" \
       --status failed \
       --date "$TODAY" \
+      --slot "$SLOT" \
+      --slot-label "$SLOT_LABEL" \
       --stage "$CURRENT_STAGE" \
       --exit-code "$rc" \
       --start-ts "$START_TS" \
@@ -110,30 +162,54 @@ on_exit() {
 }
 trap on_exit EXIT
 
-if [[ "$FORCE" -eq 1 || ! -f "$EDITION_FILE" || -f "$PENDING_VERSION" ]]; then
+if [[ "$FORCE" -eq 1 ]]; then
+  rm -f "$EDITORIAL_DONE" "$PRE_IDS_FILE" "$PENDING_VERSION"
+fi
+
+if [[ "$FORCE" -eq 1 || ! -f "$EDITORIAL_DONE" || -f "$PENDING_VERSION" ]]; then
   mkdir -p "$WORK_DIR"
 
-  CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目"
-  echo "[$(date '+%F %T')] [Phase 1] 本地零 Token 拉取 RSS 候选池与近期篇目..."
+  if [[ ! -f "$PRE_IDS_FILE" ]]; then
+    "$ROOT_DIR/.venv/bin/python" -c '
+import json, os, sys
+ed_file, out_file = sys.argv[1:]
+ids = []
+if os.path.exists(ed_file):
+    d = json.load(open(ed_file, encoding="utf-8"))
+    ids = [a.get("id") for a in (d.get("articles") or []) if a.get("id")]
+open(out_file, "w", encoding="utf-8").write(json.dumps(ids, ensure_ascii=False, indent=2) + "\n")
+print(f"Snapshotted {len(ids)} pre-existing article IDs to {out_file}")
+' "$EDITION_FILE" "$PRE_IDS_FILE"
+  fi
+
+  CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目（${SLOT_LABEL}）"
+  echo "[$(date '+%F %T')] [Phase 1] 本地零 Token 拉取 RSS 候选池与近期篇目（slot=${SLOT}/${SLOT_LABEL}）..."
   "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/fetch-candidates.py" \
-    --hours 72 --limit 75 --out "$WORK_DIR/candidates.md"
+    --hours 36 --limit 60 --out "$WORK_DIR/candidates.md"
 
   "$ROOT_DIR/.venv/bin/python" -c '
 import glob, json, os, sys
-ed_dir, target, out_path = sys.argv[1:]
+ed_dir, target, pre_ids_file, out_path = sys.argv[1:]
+pre_ids = set(json.load(open(pre_ids_file, encoding="utf-8"))) if os.path.exists(pre_ids_file) else set()
 files = sorted((f for f in glob.glob(os.path.join(ed_dir, "*.json"))
-                if os.path.basename(f) < target + ".json"), reverse=True)[:3]
+                if os.path.basename(f) <= target + ".json"), reverse=True)[:4]
 lines = []
 for f in files:
+    base = os.path.basename(f)
     d = json.load(open(f, encoding="utf-8"))
     ed = d.get("edition")
+    articles = d.get("articles") or []
+    if base == target + ".json":
+        articles = [a for a in articles if a.get("id") in pre_ids]
+        if not articles:
+            continue
     lines.append(f"=== {ed} ===")
-    for a in d.get("articles", []):
+    for a in articles:
         aid, cat, title = a.get("id"), a.get("category"), a.get("title")
         lines.append(f"{aid} | {cat} | {title}")
 open(out_path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(f"Wrote {len(lines)} recent title lines to {out_path}")
-' "$APP_DIR/editions" "$TODAY" "$WORK_DIR/recent-titles.txt"
+' "$APP_DIR/editions" "$TODAY" "$PRE_IDS_FILE" "$WORK_DIR/recent-titles.txt"
 
   if [[ -f "$PENDING_VERSION" ]]; then
     NEXT_VERSION="$(cat "$PENDING_VERSION")"
@@ -150,56 +226,75 @@ print(f"Wrote {len(lines)} recent title lines to {out_path}")
     mv "$PENDING_VERSION.tmp" "$PENDING_VERSION"
   fi
 
-  PROMPT="$(ROOT_DIR="$ROOT_DIR" WORK_DIR="$WORK_DIR" TODAY="$TODAY" TODAY_COMPACT="$TODAY_COMPACT" NEXT_VERSION="$NEXT_VERSION" \
+  PROMPT="$(REPO_ROOT="$ROOT_DIR" WORK_DIR="$WORK_DIR" TODAY="$TODAY" TODAY_COMPACT="$TODAY_COMPACT" \
+    SLOT="$SLOT" SLOT_LABEL="$SLOT_LABEL" SLOT_TIME="$SLOT_TIME" PUB_HOUR="$PUB_HOUR" \
+    NEXT_VERSION="$NEXT_VERSION" PRE_IDS_FILE="$PRE_IDS_FILE" \
     "$ROOT_DIR/.venv/bin/python" -c '
 import os
 from pathlib import Path
-tpl = Path(os.environ["ROOT_DIR"], "ai-news-app/scripts/daily-prompt.md").read_text("utf-8")
-for k in ["TODAY", "TODAY_COMPACT", "ROOT_DIR", "WORK_DIR", "NEXT_VERSION"]:
-    tpl = tpl.replace("{{" + k.replace("ROOT_DIR", "REPO_ROOT") + "}}", os.environ[k])
+tpl = Path(os.environ["REPO_ROOT"], "ai-news-app/scripts/daily-prompt.md").read_text("utf-8")
+for k in ["TODAY", "TODAY_COMPACT", "SLOT", "SLOT_LABEL", "SLOT_TIME", "PUB_HOUR", "REPO_ROOT", "WORK_DIR", "NEXT_VERSION", "PRE_IDS_FILE"]:
+    tpl = tpl.replace("{{" + k + "}}", os.environ[k])
 print(tpl)
 ')"
 
-  CURRENT_STAGE="Phase 2：无头 agy 采编"
-  echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=${TODAY}, next_version=${NEXT_VERSION}）..."
+  CURRENT_STAGE="Phase 2：无头 agy 采编（${SLOT_LABEL}）"
+  echo "[$(date '+%F %T')] [Phase 2] 启动无头 agy 采编（target=${TODAY}, slot=${SLOT}/${SLOT_LABEL}, next_version=${NEXT_VERSION}）..."
   cd "$ROOT_DIR"
   edition_ready() {
-    [[ -s "$EDITION_FILE" && -s "$ROOT_DIR/EDITORIAL-SOURCES-${TODAY}.md" ]] &&
-      grep -Fqx "## $NEXT_VERSION · $TODAY" "$APP_DIR/CHANGELOG.md" &&
+    [[ -s "$EDITION_FILE" && -s "$SLOT_BATCH_FILE" && -s "$ROOT_DIR/EDITORIAL-SOURCES-${TODAY}.md" ]] &&
+      grep -Fqx "## $NEXT_VERSION · $TODAY $SLOT_LABEL" "$APP_DIR/CHANGELOG.md" &&
+      grep -Fq "## ${SLOT_LABEL}（${SLOT_TIME}）" "$ROOT_DIR/EDITORIAL-SOURCES-${TODAY}.md" &&
       node -e '
-        const [file, pkg, date, version] = process.argv.slice(1);
-        const issue = require(file);
-        const ok = issue.edition === date && require(pkg).version === version &&
-          issue.articles.length === 10 && issue.articles.filter(a => a.is_top === true).length === 2;
+        const fs = require("node:fs");
+        const [file, batchFile, preIdsFile, pkg, date, version] = process.argv.slice(1);
+        const issue = JSON.parse(fs.readFileSync(file, "utf8"));
+        const rawBatch = JSON.parse(fs.readFileSync(batchFile, "utf8"));
+        const batch = Array.isArray(rawBatch) ? rawBatch : rawBatch.articles;
+        const preIds = JSON.parse(fs.readFileSync(preIdsFile, "utf8"));
+        const preSet = new Set(preIds);
+        const batchIds = Array.isArray(batch) ? batch.map((a) => a.id) : [];
+        const batchSet = new Set(batchIds);
+        const issueIds = new Set((issue.articles || []).map((a) => a.id));
+        const ok = issue.edition === date
+          && JSON.parse(fs.readFileSync(pkg, "utf8")).version === version
+          && Array.isArray(batch) && batch.length === 4
+          && batch.filter((a) => a.is_top === true).length === 1
+          && batchSet.size === 4
+          && batchIds.every((id) => typeof id === "string" && !preSet.has(id))
+          && preIds.every((id) => issueIds.has(id))
+          && batchIds.every((id) => issueIds.has(id))
+          && (issue.articles || []).length === preIds.length + 4;
         process.exit(ok ? 0 : 1);
-      ' "$EDITION_FILE" "$APP_DIR/package.json" "$TODAY" "$NEXT_VERSION" &&
-      node "$APP_DIR/scripts/check-edition.mjs"
+      ' "$EDITION_FILE" "$SLOT_BATCH_FILE" "$PRE_IDS_FILE" "$APP_DIR/package.json" "$TODAY" "$NEXT_VERSION" &&
+      (cd "$APP_DIR" && npm run check:edition)
   }
 
   if agy --print "$PROMPT" --mode auto --dangerously-skip-permissions \
       --model gemini-4-hydrogen-high --print-timeout 25m && edition_ready; then
-    echo "agy 采编校验通过"
+    echo "agy 采编校验通过（${SLOT_LABEL}）"
   else
-    CURRENT_STAGE="Phase 2：Codex 备用采编"
-    echo "[$(date '+%F %T')] agy 退出异常或产物未通过校验，自动切换 Codex（${TODAY}）"
+    CURRENT_STAGE="Phase 2：Codex 备用采编（${SLOT_LABEL}）"
+    echo "[$(date '+%F %T')] agy 退出异常或产物未通过校验，自动切换 Codex（${TODAY} ${SLOT_LABEL}）"
     "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/codex-editor.py" <<< "$PROMPT"
     if ! edition_ready; then
-      echo "Codex 接手后期刊仍未通过校验" >&2
+      echo "Codex 接手后期刊仍未通过校验（${SLOT_LABEL}）" >&2
       exit 1
     fi
-    echo "Codex 备用采编校验通过"
+    echo "Codex 备用采编校验通过（${SLOT_LABEL}）"
   fi
-  # 强制重采编后沿用本轮发布结果；构建失败时允许下次从发布阶段重试。
+  # 采编通过后标记本档完成；若后续妙搭发布失败，补跑会跳过 Phase 1+2 直接重试发布。
+  touch "$EDITORIAL_DONE"
   rm -f "$MARKER_FILE" "$PENDING_VERSION"
 fi
 
-CURRENT_STAGE="Phase 2 校验：检查期刊文件"
+CURRENT_STAGE="Phase 2 校验：检查期刊文件（${SLOT_LABEL}）"
 if [[ ! -f "$EDITION_FILE" ]]; then
   echo "[$(date '+%F %T')] 错误：采编完成后未生成 $EDITION_FILE" >&2
   exit 1
 fi
 
-CURRENT_STAGE="Phase 3：妙搭构建与发布"
-echo "[$(date '+%F %T')] [Phase 3] 校验并发布到妙搭与 GitHub..."
-bash "$APP_DIR/scripts/publish-miaoda.sh" "$TODAY"
-echo "===== [$(date '+%F %T')] Next AI 每日更新全部完成 ====="
+CURRENT_STAGE="Phase 3：妙搭构建与发布（${SLOT_LABEL}）"
+echo "[$(date '+%F %T')] [Phase 3] 校验并发布到妙搭与 GitHub（slot=${SLOT}/${SLOT_LABEL}）..."
+bash "$APP_DIR/scripts/publish-miaoda.sh" "$TODAY" --slot "$SLOT" --slot-label "$SLOT_LABEL"
+echo "===== [$(date '+%F %T')] Next AI 每日更新全部完成 (${TODAY} ${SLOT_LABEL}) ====="

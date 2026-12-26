@@ -23,7 +23,7 @@ npm run dev
 - `node scripts/assemble-edition.mjs <YYYY-MM-DD> <batch1.json> ...`：汇总分批稿件生成期刊归档。
 - `../.venv/bin/python scripts/generate-covers.py editions/<YYYY-MM-DD>.json --skip-existing`：对未单独生图的文章按栏目色系与文章 ID 参数化生成 `1200×675` WebP 专属封面并校验尺寸。
 - `bash scripts/publish-miaoda.sh [YYYY-MM-DD] [--dry-run]`：将前端源码与期刊归档同步至常驻妙搭仓 `/Users/xiejicong/Projects/next-ai-miaoda`（`app_17keb7xzvar`）、校验构建并发布上线，同时备份 GitHub。
-- `bash scripts/daily-update.sh [--force] [YYYY-MM-DD]`：本机 macOS `launchd` 定时任务（`~/Library/LaunchAgents/com.ziyunxuan.next-ai-daily.plist`）每日 **11:00** 触发（11:30 幂等兜底），由 agy 完成采编。遇到账号错误、超时或当期校验失败时，同一轮自动改用已登录的 Codex CLI 接手，通过校验后继续构建与发布。
+- `bash scripts/daily-update.sh [--force] [--slot 04|11|18|22] [YYYY-MM-DD]`：本机 macOS `launchd` 定时任务（`~/Library/LaunchAgents/com.ziyunxuan.next-ai-daily.plist`）每日 **04:00（早报）、11:00（午报）、18:00（晚报）、22:00（夜报）** 触发（各 **+30 分钟**幂等补跑），每档增量采编 **4 篇**（1 篇置顶头条 + 3 篇精读，全天约 16 篇）并通过 `--merge` 合并进当日 `editions/YYYY-MM-DD.json`。遇到账号错误、超时或当期校验失败时，同一轮自动改用已登录的 Codex CLI 接手，通过校验后继续构建与发布。
 
 运行 `npm run check:edition` 检查所有期刊的结构、文章 ID、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。构建会从全部期刊生成 `data/articles.json`。
 

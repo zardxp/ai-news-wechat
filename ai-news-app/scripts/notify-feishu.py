@@ -78,22 +78,37 @@ def extract_last_run(log_path: Optional[Path]) -> Dict[str, str]:
     return info
 
 
+def load_articles_list(path: Optional[Path]) -> List[Dict[str, Any]]:
+    """从 JSON 文件中读取文章数组（支持顶层列表或含 articles 字段的对象）。"""
+    if not path or not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, dict) and isinstance(raw.get("articles"), list):
+        return raw["articles"]
+    return []
+
+
 def build_success_markdown(
     app_dir: Path,
     date_str: str,
     url: str,
     duration: Optional[str],
     log_info: Dict[str, str],
+    slot: str = "",
+    slot_label: str = "",
+    batch_file: Optional[Path] = None,
 ) -> str:
     """构建更新成功时的飞书 Markdown 汇报内容。"""
     pkg = json.loads((app_dir / "package.json").read_text(encoding="utf-8"))
     version = pkg.get("version", "unknown")
 
     edition_path = app_dir / "editions" / f"{date_str}.json"
-    articles: List[Dict[str, Any]] = []
-    if edition_path.exists():
-        edition_data = json.loads(edition_path.read_text(encoding="utf-8"))
-        articles = edition_data.get("articles") or []
+    all_today_articles = load_articles_list(edition_path)
+    batch_articles = load_articles_list(batch_file) if (slot and batch_file and batch_file.exists()) else []
+    use_batch = bool(slot and batch_articles)
+    articles = batch_articles if use_batch else all_today_articles
 
     top_articles = [a for a in articles if a.get("is_top")]
     other_articles = [a for a in articles if not a.get("is_top")]
@@ -108,11 +123,26 @@ def build_success_markdown(
     if release_id:
         version_line += f"（妙搭发布单：`{release_id}`）"
 
+    if slot and slot_label:
+        heading = f"## Next AI {slot_label}更新成功 · {date_str} {slot}:00"
+        if use_batch:
+            content_line = (
+                f"- **内容**：本档新增 {len(batch_articles)} 篇（头条 {len(top_articles)} 篇），"
+                f"今日累计 {len(all_today_articles)} 篇"
+            )
+        else:
+            content_line = f"- **内容**：今日累计 {len(all_today_articles)} 篇（头条 {len(top_articles)} 篇）"
+        other_heading = "### 本档其余篇目" if use_batch else "### 本期其余篇目"
+    else:
+        heading = f"## Next AI 每日更新成功 · {date_str}"
+        content_line = f"- **内容**：共 {len(articles)} 篇（头条 {len(top_articles)} 篇）"
+        other_heading = "### 本期其余篇目"
+
     lines: List[str] = [
-        f"## Next AI 每日更新成功 · {date_str}",
+        heading,
         "",
         version_line,
-        f"- **内容**：共 {len(articles)} 篇（头条 {len(top_articles)} 篇）",
+        content_line,
     ]
     if cat_summary:
         lines.append(f"- **板块分布**：{cat_summary}")
@@ -134,7 +164,7 @@ def build_success_markdown(
                 lines.append(f"   {summary}")
 
     if other_articles:
-        lines.extend(["", "### 本期其余篇目"])
+        lines.extend(["", other_heading])
         for art in other_articles:
             cat = art.get("category") or "资讯"
             title = art.get("title") or ""
@@ -150,10 +180,17 @@ def build_failure_markdown(
     duration: Optional[str],
     log_path: Optional[Path],
     log_info: Dict[str, str],
+    slot: str = "",
+    slot_label: str = "",
 ) -> str:
     """构建更新失败时的飞书 Markdown 告警内容。"""
+    heading = (
+        f"## Next AI {slot_label}更新失败 · {date_str} {slot}:00"
+        if (slot and slot_label)
+        else f"## Next AI 每日更新失败 · {date_str}"
+    )
     lines: List[str] = [
-        f"## Next AI 每日更新失败 · {date_str}",
+        heading,
         "",
         f"- **失败阶段**：{stage}",
         f"- **退出码**：`{exit_code}`",
@@ -256,6 +293,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="发送 Next AI 每日更新结果到飞书机器人私信")
     parser.add_argument("--status", choices=["success", "failed"], required=True, help="更新状态")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="期刊日期 YYYY-MM-DD")
+    parser.add_argument("--slot", default="", help="档期标识（04 / 11 / 18 / 22）")
+    parser.add_argument("--slot-label", default="", help="档期名称（早报 / 午报 / 晚报 / 夜报）")
+    parser.add_argument("--batch-file", default="", help="本档新增稿件 JSON 路径（用于增量通知展示）")
     parser.add_argument("--stage", default="未知阶段", help="失败所在阶段")
     parser.add_argument("--exit-code", type=int, default=1, help="失败退出码")
     parser.add_argument("--start-ts", type=int, default=None, help="任务开始时间戳（秒）")
@@ -264,18 +304,45 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="仅预览不实际发送")
     args = parser.parse_args()
 
+    slot_labels = {"04": "早报", "11": "午报", "18": "晚报", "22": "夜报"}
+    slot = args.slot.strip()
+    slot_label = args.slot_label.strip() or slot_labels.get(slot, "")
+
     app_dir = Path(__file__).resolve().parent.parent
     url = os.environ.get("NEXT_AI_URL", "https://pf7cgg38t0.feishuapp.com/app/app_17keb7xzvar/")
     log_path = Path(args.log_file) if args.log_file else None
+    batch_path = Path(args.batch_file) if args.batch_file else None
     log_info = extract_last_run(log_path)
     duration = format_duration(args.start_ts)
 
     if args.status == "success":
-        markdown = build_success_markdown(app_dir, args.date, url, duration, log_info)
-        default_key = f"next-ai-ok-{args.date}"
+        markdown = build_success_markdown(
+            app_dir,
+            args.date,
+            url,
+            duration,
+            log_info,
+            slot=slot,
+            slot_label=slot_label,
+            batch_file=batch_path,
+        )
+        default_key = f"next-ai-ok-{args.date}-{slot}" if slot else f"next-ai-ok-{args.date}"
     else:
-        markdown = build_failure_markdown(args.date, args.stage, args.exit_code, duration, log_path, log_info)
-        default_key = f"next-ai-fail-{args.date}-{dt.datetime.now():%H%M}"
+        markdown = build_failure_markdown(
+            args.date,
+            args.stage,
+            args.exit_code,
+            duration,
+            log_path,
+            log_info,
+            slot=slot,
+            slot_label=slot_label,
+        )
+        default_key = (
+            f"next-ai-fail-{args.date}-{slot}-{dt.datetime.now():%H%M}"
+            if slot
+            else f"next-ai-fail-{args.date}-{dt.datetime.now():%H%M}"
+        )
 
     idem_key = (args.idempotency_key or default_key)[:50]
     return send_feishu(markdown, idem_key, args.dry_run)
