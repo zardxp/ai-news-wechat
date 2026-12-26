@@ -145,7 +145,7 @@ export default function HomePage() {
 
       {brief && (
         <p className="mt-5 text-sm font-semibold text-slate-700">
-          {slot === '04' ? '04:00 · 晨间速读' : '22:00 · 睡前轻读'}　4 篇共约 {issueMinutes(featured)} 分钟
+          {slot === '04' ? '04:00 · 晨间速读' : '22:00 · 睡前轻读'} · 4 篇共约 {issueMinutes(featured)} 分钟
         </p>
       )}
       {lead && (
