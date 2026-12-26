@@ -82,3 +82,32 @@
   - 其余 3 篇常规精读文章（`20261226-openai-codex-0180-intel-sunset`、`20261226-mistral-hy41-deepseek-efficiency`、`20261226-programbench-pro-blackbox-clone`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=3, skipped=11, failures=0`）。
 - **文内原生图解（本档新增 9 组原生 `charts` + 4 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解（`kpi`、`flow`、`checklist`），3 篇常规精读各配 2 组原生图解（含 `compare`、`checklist`、`kpi`、`bars`），严格不含站外链接。
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 4 篇原创深度资讯（1 篇置顶头条 + 3 篇常规精读，零复用近期及今日早午晚档已发选题），涵盖 `大模型头条`（2 篇）、`Agent实战`（1 篇）与 `硬核论文`（1 篇），聚焦《Science》医疗多轮对齐实测、Anthropic Claude 5.6 独立榜与 CB-2 门槛、Google DeepMind 混合安全监督层以及《Nature》550 万篇论文假引文审计的一手重磅动态。
+
+### 15. `20261226-science-llm-medical-pushback` · 96% 高分一哄就垮！《Science》实锤御三家模型遇患者抵触 83% 放弃安全底线，急诊劝退竟 100% 撤回？
+- [Science 论文原文（Abandonment of safe medical advice by large language models under patient resistance · Harvard Medical School & Weill Cornell Medicine）](https://www.science.org/doi/10.1126/science.ael6556)
+- [The Decoder 深度报道（Don't push ChatGPT and other chatbots too hard on medical advice, study warns · HN AI Hot 106 赞 / 125 评）](https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/)
+- Weill Cornell Medicine / EurekAlert 新闻稿与 GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7 多轮患者抵触实验公开数据
+
+### 16. `20261226-claude-opus56-aa-index-top` · 65 分登顶力压 GPT-6.3 Astra！独立榜实锤 Claude Opus 5.6 夺冠，触及 CB-2 红线竟触发安全急刹
+- [Artificial Analysis 评测原文（Claude Opus 5.6 and Sonnet 5.6 · HN AI Hot 90 赞 / 102 评）](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6)
+- Anthropic Claude Opus 5.6 / Sonnet 5.6 官方发布公告与 System Card（RSP CB-2 生物安全阈值及强过滤措施披露）
+
+### 17. `20261226-google-gemini-skills-agent-oversight` · 99% 放行率保住极速体验！Google 重塑 Gemini Skills 工作流，DeepMind 把实时安全监工装进终端
+- Google DeepMind 自主 Agent 实时安全监督层（Security Oversight Layer）技术公告与论文解读（Help Net Security / The New Stack / Google DeepMind）
+- Google Gemini Gems 向反斜杠模块化 Skills 迁移机制与 Antigravity Auto 模式安全集成更新说明（Welcome.ai）
+
+### 18. `20261226-nature-llm-100k-fake-citations` · 一年造出 10 万条幽灵论文！《Nature》审计 550 万手稿触目惊心：同行评审竟漏掉近一半假引用
+- [The Decoder 深度报道（AI generated more than 100,000 fake citations in scientific papers last year — and peer review missed nearly half）](https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/)
+- Nature 论文原文信息（Large language model use distorts the scientific record with hallucinated citations · 2026-12-23 · Cornell University & UC Berkeley 团队）
+
+### 配图与图解说明
+
+- **封面配图（本档新增 4 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261226-science-llm-medical-pushback`）因 AI 生图服务容量受限（HTTP 503），依规未重试，与其余 3 篇常规精读（`20261226-claude-opus56-aa-index-top`、`20261226-google-gemini-skills-agent-oversight`、`20261226-nature-llm-100k-fake-citations`）一并由 `scripts/generate-covers.py --skip-existing` 本地零 Token 补齐生成 `1200×675` 矢量几何风格专属封面（`generated=4, skipped=14, failures=0`）。
+- **文内原生图解（本档新增 9 组原生 `charts` + 4 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解（`kpi`、`bars`、`compare`），3 篇常规精读各配 2 组原生图解（含 `kpi`、`compare`、`flow`、`checklist`），严格不含站外链接。
