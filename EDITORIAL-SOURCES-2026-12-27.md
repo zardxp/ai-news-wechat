@@ -86,3 +86,62 @@
   - 其余 5 篇常规精读文章（`20261227-openai-unified-pool-tibo-reset`、`20261227-north-korea-crypto-us-llm-hacks`、`20261227-qwen-project-cale-reasoning-core`、`20261227-qwen3-32b-buffer-overflow-neurons`、`20261227-us-trace-act-open-weights-kyc`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=5, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午档选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）与 `硅谷大咖`（2 篇），简讯补齐 `算力风向`、`大模型头条`、`硅谷大咖` 与 `硬核论文` 高频动态，合并后当日共 16 篇深度与 16 条简讯。
+
+### 1. `20261227-openai-weng-237-code-beats-alexnet` · 237行Python暴打AlexNet！OpenAI翁家翌用GPT-6.3 Astra证道：AGI终点是写代码？
+- [量子位（237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」）](https://www.qbitai.com/2026/12/519778.html)
+- OpenAI 研究工程师翁家翌（Jiayi Weng）博文《Beating Neural Nets with Code》
+
+### 2. `20261227-claude-code-boris-lex-harness-deletion` · 怒删80%提示词、抛弃RAG！Claude Code之父自曝：代码100%AI写，算法面试已废除！
+- [量子位（暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness）](https://www.qbitai.com/2026/12/519770.html)
+- [Apple Podcasts（Lex Fridman Podcast #507: Boris Cherny & Katelyn Lesse）](https://podcasts.apple.com/us/podcast/507-anthropic-claude-claude-code-ai-agents-the-future/id1434243584?i=1000808571920)
+
+### 3. `20261227-openai-math-tensor-geometry-erh-abc` · 直指黎曼与abc猜想！OpenAI连发19篇神秘数学手稿，Anthropic竟然同一周撞车？
+- [量子位（原来OpenAI找到了数学猜想的万能钥匙！）](https://www.qbitai.com/2026/12/519757.html)
+- [GitHub（openai/math · Euclidean & Arithmetic Tensor Geometry History）](https://github.com/openai/math/blob/main/history.md)
+
+### 4. `20261227-ant-ling-33-flash-open-weights` · 41分杀入全球开源第二！蚂蚁560B开源Ling-3.3-flash：仅激活25B参数，幻觉率暴降40%
+- [量子位（蚂蚁百灵发布 Ling-3.3-flash：参数规模不变，智能水平登顶开源 Flash 模型榜）](https://www.qbitai.com/2026/12/519715.html)
+- [Hugging Face（inclusionAI/Ling-3.3-flash）](https://huggingface.co/inclusionAI/Ling-3.3-flash)
+- [Ant Group News（Ling-3.3-flash Press Release）](https://www.antgroup.com/en/news-media/press-releases/1798263000000)
+
+### 5. `20261227-pangram-ai-detector-false-positive-crisis` · 把2026改成2019，AI率从74%暴跌至13%！三个月实测揭穿顶级检测器Pangram神坛
+- [The Decoder（Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows）](https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/)
+- XDA Developers 首席技术编辑 Adam Conway 三个月实测报告
+
+### 6. `20261227-openai-ai-academy-enterprise-push` · 年薪270万不背KPI！OpenAI急招「转型学院院长」：不卖API了，要给全球企业重塑组织
+- [量子位（OpenAI要办学校了，年薪270万招六边形校长）](https://www.qbitai.com/2026/12/519708.html)
+- [Business Insider（OpenAI Transformation Academy Job Posting Reveals 2026-12）](https://www.businessinsider.com/openai-transformation-academy-job-posting-reveals-2026-12)
+- [OpenAI（Enterprise AI in 2027）](https://openai.com/zh-Hans-CN/index/enterprise-ai-in-2027)
+
+### 精选 AI 简讯（8 条）
+
+1. `20261227-b-intel-gpu-d270-vllm-sglang` · Intel GPU D270推理卡软件栈就绪，单卡最高480GB
+   - [Intel Newsroom（Intel GPU D270: Software Ready for Evolving AI Models）](https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html)
+2. `20261227-b-nvidia-sp-downgrade-aa-minus` · 标普下调英伟达信用评级至AA-，因合规与内控风险附负面展望
+   - [S&P Global Ratings（NVIDIA Corp. Long-Term Rating Lowered To 'AA-' On Governance Risks; Outlook Negative）](https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3679945)
+3. `20261227-b-mistral-voxtral-31-discovery` · Mistral公测Voxtral 3.1语音模型并成立开放科学团队
+   - [Mistral AI Docs（Voxtral 3.1 Audio Family Release Notes）](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family)
+   - [Mistral AI（Mistral Discovery Initiative）](https://mistral.ai/)
+4. `20261227-b-osai-defense-open-weights-tracker` · OSAI Defense上线全美50州AI法案追踪器捍卫开源权重
+   - [OSAI Defense（Policy Tracker & Open Models Advocacy）](https://osaidefense.org/)
+5. `20261227-b-nvidia-jensen-model-maker-clarify` · 黄仁勋澄清英伟达不抢消费聊天机器人市场，专注行业基础模型
+   - No Priors 播客专访及英伟达官方开源模型矩阵说明
+6. `20261227-b-pelican-2026-model-cadence-6-9-days` · 大模型平均每6.9天一发，2026「鹈鹕骑车」见证生成跃迁
+   - [量子位（模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了）](https://www.qbitai.com/2026/12/519794.html)
+7. `20261227-b-meta-news-licensing-100m` · Meta年砸逾1亿美元买新闻授权，AI替代60%编制计划被迫收缩
+   - [Khaama Press / Reuters（Meta AI Workforce Restructuring Plan Project OT）](https://www.khaama.com/meta-ai-workforce-restructuring-plan/)
+8. `20261227-b-ask-hn-ai-honest-i-dont-know` · HN百余工程师热议：AI何时才能诚实说出「我不知道」？
+   - [Hacker News（Ask HN: When was last time AI answered you honestly "I Don't know"）](https://news.ycombinator.com/item?id=51060903)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261227-openai-weng-237-code-beats-alexnet`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（113 KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261227-claude-code-boris-lex-harness-deletion`、`20261227-openai-math-tensor-geometry-erh-abc`、`20261227-ant-ling-33-flash-open-weights`、`20261227-pangram-ai-detector-false-positive-crisis`、`20261227-openai-ai-academy-enterprise-push`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=11, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
