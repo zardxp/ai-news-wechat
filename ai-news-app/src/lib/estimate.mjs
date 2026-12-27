@@ -15,7 +15,6 @@ export function issueMinutes(articles) {
   return articles.reduce((total, article) => total + estimateMinutes(article), 0);
 }
 
-export const budget = { '04': 30, '22': 30 };
 export function publicationHour(stamp) {
   return String(new Date(Date.parse(stamp) + 28800000).getUTCHours()).padStart(2, '0');
 }

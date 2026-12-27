@@ -5,7 +5,7 @@ export default function AboutPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">关于 Next AI</h1>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-        Next AI 是一本聚焦全球前沿大模型的中文科技日刊。自 2.1 版起，我们参考头部科技媒体的高密度前线采编架构，重点追踪美国御三家（OpenAI / Anthropic / Google DeepMind）与全球主流大模型（Grok / Meta / DeepSeek / Qwen / Cohere）的最新发布、Agent 实战、硬核论文与硅谷风向。
+        Next AI 是一本聚焦全球前沿大模型的中文科技日刊。自 2.2 版起，每日四档（04:00 / 11:00 / 18:00 / 22:00）同步提供深度原创文章与高频 AI 简讯，不设阅读时长上限，重点追踪美国御三家（OpenAI / Anthropic / Google DeepMind）与全球主流大模型（Grok / Meta / DeepSeek / Qwen / Cohere / Mistral）的最新发布、Agent 实战、硬核论文与硅谷风向。
       </p>
       <section className="mt-8 border-t border-slate-200 pt-5">
         <h2 className="font-extrabold text-slate-950">五大板块</h2>

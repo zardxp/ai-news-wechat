@@ -58,10 +58,22 @@ export type Article = {
   sources: string[];
 };
 
+export type Brief = {
+  id: string;
+  title: string;
+  summary: string;
+  category: string;
+  published_at: string;
+  tags?: string[];
+  highlight?: string;
+  sources: string[];
+};
+
 export type Feed = {
   edition: string;
   generated_at: string;
   articles: Article[];
+  briefs: Brief[];
 };
 
 export const CATEGORIES = [
@@ -236,18 +248,26 @@ export function articleUpdateDate(article: Article) {
   return archiveDate.format(new Date(articleUpdateTime(article)));
 }
 
+export function briefUpdateDate(brief: Brief) {
+  return archiveDate.format(new Date(brief.published_at));
+}
+
 let cache: Promise<Feed> | null = null;
 
 export function loadFeed(): Promise<Feed> {
   if (!cache) {
     cache = fetch(dataUrl('/data/articles.json'), { cache: 'no-cache' }).then(async (response) => {
       if (!response.ok) throw new Error(`加载失败 (${response.status})`);
-      const data = await response.json() as Feed;
+      const data = await response.json() as Partial<Feed>;
       if (!data.edition || !Array.isArray(data.articles)) throw new Error('资讯期刊格式无效');
+      const rawBriefs = Array.isArray(data.briefs) ? data.briefs : [];
       return {
-        ...data,
+        edition: data.edition,
+        generated_at: data.generated_at ?? '',
         articles: [...data.articles].sort((a, b) =>
           Date.parse(articleUpdateTime(b)) - Date.parse(articleUpdateTime(a))),
+        briefs: [...rawBriefs].sort((a, b) =>
+          Date.parse(b.published_at) - Date.parse(a.published_at)),
       };
     }).catch((error) => {
       cache = null;

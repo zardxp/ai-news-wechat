@@ -2,12 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
-import { highlight } from '@/lib/data';
+import { highlight, type Article, type Brief } from '@/lib/data';
 import { CategoryBadge } from '@/components/shared/ArticleCard';
 import { CardSkeleton, ErrorBox } from '@/pages/HomePage/HomePage';
 
 const HOT = ['OpenAI', 'Claude', 'Gemini', 'Grok', 'Agent', 'DeepSeek'];
 const RESULT_LIMIT = 60;
+
+type SearchItem =
+  | { kind: 'article'; item: Article; score: number }
+  | { kind: 'brief'; item: Brief; score: number };
 
 export default function SearchPage() {
   const { feed, error, loading } = useFeed();
@@ -26,10 +30,10 @@ export default function SearchPage() {
     inputRef.current?.focus();
   }, [q]);
 
-  const results = useMemo(() => {
+  const results = useMemo<SearchItem[]>(() => {
     if (!q || !feed) return [];
     const keyword = q.toLowerCase();
-    return feed.articles
+    const articleHits: SearchItem[] = feed.articles
       .map((article) => {
         const titleMatch = article.title.toLowerCase().includes(keyword);
         const tagMatch = Array.isArray(article.tags) && article.tags.some((t) => t.toLowerCase().includes(keyword));
@@ -37,12 +41,31 @@ export default function SearchPage() {
         const bodyMatch = article.sections.some(({ heading, paragraphs }) =>
           [heading, ...paragraphs].some((text) => text.toLowerCase().includes(keyword)));
         return {
-          article,
+          kind: 'article' as const,
+          item: article,
           score: Number(titleMatch) * 4 + Number(tagMatch) * 3 + Number(summaryMatch) * 2 + Number(bodyMatch),
         };
       })
-      .filter((result) => result.score > 0)
-      .sort((a, b) => b.score - a.score);
+      .filter((result) => result.score > 0);
+
+    const briefHits: SearchItem[] = (feed.briefs ?? [])
+      .map((brief) => {
+        const titleMatch = brief.title.toLowerCase().includes(keyword);
+        const tagMatch = Array.isArray(brief.tags) && brief.tags.some((t) => t.toLowerCase().includes(keyword));
+        const summaryMatch = brief.summary.toLowerCase().includes(keyword);
+        const highlightMatch = Boolean(brief.highlight && brief.highlight.toLowerCase().includes(keyword));
+        return {
+          kind: 'brief' as const,
+          item: brief,
+          score: Number(titleMatch) * 4 + Number(tagMatch) * 3 + Number(summaryMatch) * 2 + Number(highlightMatch),
+        };
+      })
+      .filter((result) => result.score > 0);
+
+    return [...articleHits, ...briefHits].sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return Date.parse(b.item.published_at) - Date.parse(a.item.published_at);
+    });
   }, [feed, q]);
 
   const submit = (e: React.FormEvent) => {
@@ -117,19 +140,43 @@ export default function SearchPage() {
                 没有找到相关内容，换个模型或关键词试试。
               </div>
             )}
-            {results.slice(0, RESULT_LIMIT).map(({ article: a }) => (
-              <Link key={a.id} to={`/a/${a.id}`} className="block rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md">
-                <div className="mb-1.5 flex items-center gap-2">
-                  <CategoryBadge name={a.category} />
-                </div>
-                <Hit text={a.title} q={q} className="font-bold leading-snug text-slate-950" />
-                <Hit
-                  text={[a.summary, ...a.sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs])].find((text) => text.toLowerCase().includes(q.toLowerCase())) ?? a.summary}
-                  q={q}
-                  className="mt-1 text-sm leading-relaxed text-slate-600"
-                />
-              </Link>
-            ))}
+            {results.slice(0, RESULT_LIMIT).map((result) => {
+              if (result.kind === 'brief') {
+                const b = result.item;
+                return (
+                  <article key={b.id} className="block rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                    <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                      <span className="rounded-sm bg-[#1d4ed8] px-1.5 py-0.5 text-[11px] font-bold text-white">
+                        简讯
+                      </span>
+                      <CategoryBadge name={b.category} />
+                      {b.highlight && (
+                        <span className="rounded-sm bg-orange-50 px-1.5 py-0.5 text-[11px] font-bold text-[#c2410c]">
+                          {b.highlight}
+                        </span>
+                      )}
+                    </div>
+                    <Hit text={b.title} q={q} className="font-bold leading-snug text-slate-950" />
+                    <Hit text={b.summary} q={q} className="mt-1 text-sm leading-relaxed text-slate-600" />
+                    <p className="mt-2 text-xs text-slate-500">来源：{b.sources.join(' / ')}</p>
+                  </article>
+                );
+              }
+              const a = result.item;
+              return (
+                <Link key={a.id} to={`/a/${a.id}`} className="block rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <CategoryBadge name={a.category} />
+                  </div>
+                  <Hit text={a.title} q={q} className="font-bold leading-snug text-slate-950" />
+                  <Hit
+                    text={[a.summary, ...a.sections.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs])].find((text) => text.toLowerCase().includes(q.toLowerCase())) ?? a.summary}
+                    q={q}
+                    className="mt-1 text-sm leading-relaxed text-slate-600"
+                  />
+                </Link>
+              );
+            })}
           </section>
         </>
       )}

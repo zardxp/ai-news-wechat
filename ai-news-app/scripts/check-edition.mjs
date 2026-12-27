@@ -142,9 +142,30 @@ for (const article of edition.articles) {
   usedCovers.add(cover);
 }
 
+const briefIds = new Set();
+for (const brief of edition.briefs ?? []) {
+  const { id, title, summary, category, published_at, tags, highlight, sources } = brief ?? {};
+  if (!/^\d{8}-[a-z0-9-]+$/.test(id) || ids.has(id) || briefIds.has(id)
+    || !text(title) || !text(summary) || !categories.has(category)
+    || !Number.isFinite(Date.parse(published_at))) {
+    invalid(`简讯标识、栏目或基本信息无效：${id}`);
+  }
+  if (tags !== undefined && (!Array.isArray(tags) || !tags.every(text))) {
+    invalid(`简讯标签格式无效：${id}`);
+  }
+  if (highlight !== undefined && !text(highlight)) {
+    invalid(`简讯高亮看点不能为空：${id}`);
+  }
+  if (!Array.isArray(sources) || !sources.length || !sources.every(text) || !localOnly(brief)
+    || 'url' in brief) {
+    invalid(`检查简讯核验来源与站外链接：${id}`);
+  }
+  briefIds.add(id);
+}
+
 for (const slug of categories.values()) {
   const cover = fileURLToPath(new URL(`covers/${slug}.webp`, publicRoot));
   if (!existsSync(cover)) invalid(`缺少本地栏目插图：${slug}`);
 }
 
-console.log(`期刊归档校验通过，最新一期 ${edition.edition}，共 ${ids.size} 篇`);
+console.log(`期刊归档校验通过，最新一期 ${edition.edition}，共 ${ids.size} 篇深度、${briefIds.size} 条简讯`);

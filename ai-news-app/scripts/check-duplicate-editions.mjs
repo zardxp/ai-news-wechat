@@ -13,6 +13,7 @@ const bodyKey = (article) => {
 };
 
 const seen = new Map(); // bodyHash -> {edition, title}
+const seenBriefs = new Map(); // briefKey -> {edition, title}
 const problems = [];
 
 for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
@@ -28,6 +29,16 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
       seen.set(key, { edition, title: article.title });
     }
   }
+  for (const brief of data.briefs || []) {
+    const key = String(brief.summary ?? '').replace(/\s+/g, '');
+    if (key.length < 50) continue;
+    const prev = seenBriefs.get(key);
+    if (prev) {
+      problems.push(`简讯《${brief.title}》(${edition}) 与《${prev.title}》(${prev.edition}) 摘要完全相同`);
+    } else {
+      seenBriefs.set(key, { edition, title: brief.title });
+    }
+  }
 }
 
 if (problems.length) {
@@ -35,4 +46,4 @@ if (problems.length) {
   for (const line of problems) console.error('  - ' + line);
   process.exit(1);
 }
-console.log(`跨期重复正文检查通过：${seen.size} 篇正文无重复`);
+console.log(`跨期重复正文检查通过：${seen.size} 篇深度、${seenBriefs.size} 条简讯无重复`);

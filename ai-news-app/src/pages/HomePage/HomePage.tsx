@@ -1,4 +1,4 @@
-import { issueMinutes, publicationHour } from '@/lib/estimate.mjs';
+import { publicationHour } from '@/lib/estimate.mjs';
 import { nightEdition } from '@/lib/reading.mjs';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Flame } from 'lucide-react';
@@ -8,6 +8,7 @@ import {
   SLUG_TO_CATEGORY,
   SLUG_TO_LAB,
   articleUpdateDate,
+  briefUpdateDate,
   coverUrl,
   extractArticleLabs,
   formatDate,
@@ -16,6 +17,7 @@ import {
   type Article,
 } from '@/lib/data';
 import { ArticleCard, ArticleTime, CategoryBadge } from '@/components/shared/ArticleCard';
+import { BriefsSection } from '@/components/shared/BriefsSection';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { cn } from '@/lib/utils';
 
@@ -30,13 +32,29 @@ export default function HomePage() {
   const lab = Object.prototype.hasOwnProperty.call(SLUG_TO_LAB, labParam) ? labParam : '';
   const date = params.get('date') ?? '';
   const articles = feed?.articles ?? [];
+  const allBriefs = feed?.briefs ?? [];
 
   const categoryArticles = category ? articles.filter((article) => article.category === category) : articles;
   const labFilteredArticles = lab
     ? categoryArticles.filter((article) => matchLabFilter(article, lab))
     : categoryArticles;
-  const dates = [...new Set(labFilteredArticles.map(articleUpdateDate))];
+
+  const categoryBriefs = category ? allBriefs.filter((brief) => brief.category === category) : allBriefs;
+  const labFilteredBriefs = lab
+    ? categoryBriefs.filter((brief) => matchLabFilter(brief, lab))
+    : categoryBriefs;
+
+  const dates = [
+    ...new Set([
+      ...labFilteredArticles.map(articleUpdateDate),
+      ...labFilteredBriefs.map(briefUpdateDate),
+    ]),
+  ].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+
   const list = date ? labFilteredArticles.filter((article) => articleUpdateDate(article) === date) : labFilteredArticles;
+  const filteredBriefs = date
+    ? labFilteredBriefs.filter((brief) => briefUpdateDate(brief) === date)
+    : labFilteredBriefs;
 
   const editionPrefix = `${feed?.edition.replaceAll('-', '') ?? ''}-`;
   const showHero = !category && !date && !lab;
@@ -45,16 +63,14 @@ export default function HomePage() {
   const extraFocus = editionArticles.filter((article) => !article.is_top).slice(0, Math.max(0, 4 - topInEdition.length));
   const nightLead = topInEdition.find(a => nightEdition(a.published_at));
   const nightStories = editionArticles.filter(a => nightEdition(a.published_at) && !a.is_top);
-  const featured = nightLead && nightStories.length === 3
-    ? [nightLead, ...nightStories]
+  const featured = nightLead && nightStories.length >= 3
+    ? [nightLead, ...nightStories.slice(0, 3)]
     : showHero ? [...topInEdition, ...extraFocus].slice(0, 4) : [];
   const featuredIds = new Set(featured.map((article) => article.id));
   const visible = list.filter((article) => !featuredIds.has(article.id));
   const [lead, ...highlights] = featured;
 
   const slot = lead ? publicationHour(lead.published_at) : '';
-  const brief = (slot === '04' || slot === '22') && featured.length === 4 &&
-    featured.every(a => publicationHour(a.published_at) === slot);
 
   const requested = Number(params.get('n'));
   const count = Number.isSafeInteger(requested) && requested >= PAGE ? requested : PAGE;
@@ -143,11 +159,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {brief && (
-        <p className="mt-5 text-sm font-semibold text-slate-700">
-          {slot === '04' ? '04:00 · 晨间速读' : '22:00 · 睡前轻读'} · 4 篇共约 {issueMinutes(featured)} 分钟
-        </p>
-      )}
       {lead && (
         <section aria-label={nightLead ? "睡前轻读" : "本期重磅"} className="mt-6 grid gap-5 border-b border-slate-200 pb-6 lg:grid-cols-[1.65fr_1fr]">
           <Link
@@ -215,6 +226,14 @@ export default function HomePage() {
         </section>
       )}
 
+      {!loading && !error && filteredBriefs.length > 0 && (
+        <BriefsSection
+          briefs={filteredBriefs}
+          category={category}
+          labLabel={lab ? SLUG_TO_LAB[lab]?.shortLabel : undefined}
+        />
+      )}
+
       {!loading && !error && (
         <section className="mt-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -222,7 +241,7 @@ export default function HomePage() {
               <h2 className="text-xl font-extrabold text-slate-950">
                 {category ? `${category}动态` : lab ? `${SLUG_TO_LAB[lab]?.shortLabel ?? ''} 专题流` : '最新资讯流'}
               </h2>
-              <span className="font-mono text-xs text-slate-500">共 {list.length} 篇</span>
+              <span className="font-mono text-xs text-slate-500">共 {list.length} 篇深度</span>
             </div>
             <label className="flex items-center gap-2 text-sm text-slate-600">
               更新日期
@@ -238,12 +257,12 @@ export default function HomePage() {
                 className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-slate-900"
               >
                 <option value="">全部日期</option>
-                {date && !dates.includes(date) && <option value={date}>该日期暂无文章</option>}
+                {date && !dates.includes(date) && <option value={date}>该日期暂无内容</option>}
                 {dates.map((day) => <option key={day} value={day}>{formatDate(day)}</option>)}
               </select>
             </label>
           </div>
-          {list.length === 0 && <p className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">当前筛选条件下暂无文章。</p>}
+          {list.length === 0 && filteredBriefs.length === 0 && <p className="rounded-lg border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">当前筛选条件下暂无内容。</p>}
           {[...groups].map(([day, entries]) => (
             <section key={day} className="mb-7">
               <h3 className="mb-3 flex items-center gap-2 border-b border-slate-200 pb-2 text-sm font-bold text-slate-700">

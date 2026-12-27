@@ -9,6 +9,7 @@ import re
 import socket
 import ssl
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -24,37 +25,41 @@ AI_WHITELIST_RE = re.compile(
 
 # (name, url, max_per_feed, require_ai_filter)
 TIER1_FEEDS = [
-    ("OpenAI News", "https://openai.com/news/rss.xml", 5, False),
-    ("OpenAI Engineering", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_engineering.xml", 5, False),
-    ("OpenAI Research", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_research.xml", 5, False),
-    ("OpenAI Developer", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_developer.xml", 5, False),
-    ("Anthropic News", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", 5, False),
-    ("Anthropic Research", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", 5, False),
-    ("Anthropic Engineering", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", 5, False),
-    ("Claude Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml", 5, False),
-    ("Claude Changelog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude_changelog.xml", 5, False),
-    ("Google DeepMind", "https://deepmind.google/blog/rss.xml", 5, False),
-    ("Google AI Blog", "https://blog.google/technology/ai/rss/", 5, False),
+    ("OpenAI News", "https://openai.com/news/rss.xml", 8, False),
+    ("OpenAI Engineering", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_engineering.xml", 6, False),
+    ("OpenAI Research", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_research.xml", 6, False),
+    ("OpenAI Developer", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_developer.xml", 6, False),
+    ("Anthropic News", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", 8, False),
+    ("Anthropic Research", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", 6, False),
+    ("Anthropic Engineering", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", 6, False),
+    ("Claude Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml", 6, False),
+    ("Claude Changelog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude_changelog.xml", 6, False),
+    ("Google DeepMind", "https://deepmind.google/blog/rss.xml", 8, False),
+    ("Google AI Blog", "https://blog.google/technology/ai/rss/", 8, False),
 ]
 
 TIER2_FEEDS = [
-    ("xAI News", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml", 4, False),
-    ("Meta AI", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml", 4, False),
-    ("Mistral AI", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml", 4, False),
-    ("Cohere", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml", 4, False),
-    ("Cursor Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml", 4, False),
-    ("Windsurf Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_windsurf_blog.xml", 4, False),
-    ("Ollama Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml", 4, False),
-    ("HuggingFace Blog", "https://huggingface.co/blog/feed.xml", 4, False),
+    ("xAI News", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml", 6, False),
+    ("Meta AI", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml", 5, False),
+    ("Mistral AI", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml", 5, False),
+    ("Cohere", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml", 5, False),
+    ("Cursor Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml", 5, False),
+    ("Windsurf Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_windsurf_blog.xml", 5, False),
+    ("Ollama Blog", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml", 5, False),
+    ("HuggingFace Blog", "https://huggingface.co/blog/feed.xml", 6, False),
 ]
 
 TIER3_FEEDS = [
-    ("Simon Willison", "https://simonwillison.net/atom/everything/", 6, False),
-    ("The Decoder", "https://the-decoder.com/feed/", 6, False),
-    ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", 6, False),
-    ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/", 6, False),
-    ("NVIDIA Blog", "https://blogs.nvidia.com/feed/", 4, True),
-    ("量子位", "https://www.qbitai.com/feed", 6, True),
+    ("Simon Willison", "https://simonwillison.net/atom/everything/", 10, False),
+    ("The Decoder", "https://the-decoder.com/feed/", 10, False),
+    ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", 10, False),
+    ("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/", 10, False),
+    ("VentureBeat AI", "https://venturebeat.com/category/ai/feed/", 8, True),
+    ("MIT Tech Review AI", "https://www.technologyreview.com/topic/artificial-intelligence/feed", 6, False),
+    ("arXiv cs.AI", "https://rss.arxiv.org/rss/cs.AI", 8, False),
+    ("NVIDIA Blog", "https://blogs.nvidia.com/feed/", 6, True),
+    ("量子位", "https://www.qbitai.com/feed", 10, True),
+    ("机器之心", "https://www.jiqizhixin.com/rss", 8, True),
 ]
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -82,13 +87,37 @@ def clean_text(raw: str, limit: int = 120) -> str:
 
 def fetch_rss_feed(tier: int, name: str, url: str, max_items: int, require_ai: bool, cutoff_ts: float):
     ctx = ssl.create_default_context()
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 NextAI-EditorialScanner/2.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 NextAI-EditorialScanner/2.2"})
+    backoffs = (1.5, 3.0)
+    raw = None
+    last_exc = None
+    for attempt in range(len(backoffs) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+                raw = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 503) and attempt < len(backoffs):
+                time.sleep(backoffs[attempt])
+                continue
+            return tier, name, [], str(exc)[:80]
+        except Exception as exc:
+            last_exc = exc
+            err_str = str(exc).lower()
+            is_timeout = isinstance(exc, (TimeoutError, socket.timeout)) or "timed out" in err_str
+            if is_timeout and attempt < len(backoffs):
+                time.sleep(backoffs[attempt])
+                continue
+            return tier, name, [], str(exc)[:80]
+
+    if raw is None:
+        return tier, name, [], str(last_exc)[:80]
+
     try:
-        with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
-            raw = resp.read()
         parsed = feedparser.parse(raw)
         items = []
-        for entry in parsed.entries[:30]:
+        for entry in parsed.entries[:40]:
             t_struct = entry.get("published_parsed") or entry.get("updated_parsed")
             ts = time.mktime(t_struct) if t_struct else time.time()
             if ts < cutoff_ts:
@@ -109,14 +138,14 @@ def fetch_rss_feed(tier: int, name: str, url: str, max_items: int, require_ai: b
         return tier, name, [], str(exc)[:80]
 
 
-def fetch_hn_ai(cutoff_ts: float, max_items: int = 8):
+def fetch_hn_ai(cutoff_ts: float, max_items: int = 15):
     ctx = ssl.create_default_context()
     cutoff_i = int(cutoff_ts)
     url = (
         "https://hn.algolia.com/api/v1/search_by_date"
-        f"?tags=story&numericFilters=created_at_i>{cutoff_i},points>=60&hitsPerPage=40"
+        f"?tags=story&numericFilters=created_at_i>{cutoff_i},points>=40&hitsPerPage=60"
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 NextAI-EditorialScanner/2.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 NextAI-EditorialScanner/2.2"})
     try:
         with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
             payload = json.loads(resp.read().decode("utf-8", errors="replace"))
@@ -153,7 +182,7 @@ def dedupe_items(raw_items):
 def main():
     parser = argparse.ArgumentParser(description="Fetch tiered frontier AI candidates from official RSS and HN")
     parser.add_argument("--hours", type=int, default=72, help="Lookback window in hours for Tier 2/3 (default 72)")
-    parser.add_argument("--limit", type=int, default=75, help="Max total items across all tiers (default 75)")
+    parser.add_argument("--limit", type=int, default=100, help="Max total items across all tiers (default 100)")
     parser.add_argument("--out", type=Path, default=None, help="Output markdown path (defaults to stdout)")
     args = parser.parse_args()
 
@@ -174,9 +203,9 @@ def main():
     by_tier = {1: [], 2: [], 3: []}
     errors = []
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         futs = [pool.submit(fetch_rss_feed, *job) for job in jobs]
-        futs.append(pool.submit(fetch_hn_ai, std_cutoff, 8))
+        futs.append(pool.submit(fetch_hn_ai, std_cutoff, 15))
         for fut in as_completed(futs):
             tier, name, items, err = fut.result()
             if err:

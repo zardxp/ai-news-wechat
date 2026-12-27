@@ -198,7 +198,7 @@ if (miaodaIndexAfter !== miaodaIndexBefore) {
 const feed = loadEditions();
 fs.mkdirSync(path.join(miaoda, 'client/public/data'), { recursive: true });
 fs.writeFileSync(path.join(miaoda, 'client/public/data/articles.json'), JSON.stringify(feed));
-console.log('已生成 articles.json: 最新一期', feed.edition, '共', feed.articles.length, '篇');
+console.log('已生成 articles.json: 最新一期', feed.edition, '共', feed.articles.length, '篇深度,', (feed.briefs || []).length, '条简讯');
 "
 
 echo "=== [4/6] 全栈模板 lint 与构建验证 ==="
@@ -209,7 +209,7 @@ npm run build:prod
 node -e "
 const fs = require('node:fs');
 const d = JSON.parse(fs.readFileSync('dist/client/data/articles.json', 'utf8'));
-console.log('构建产物核验: edition=' + d.edition + ', articles=' + d.articles.length);
+console.log('构建产物核验: edition=' + d.edition + ', articles=' + d.articles.length + ', briefs=' + (d.briefs || []).length);
 "
 
 if [[ "$DRY_RUN" -eq 1 ]]; then

@@ -90,6 +90,16 @@ def load_articles_list(path: Optional[Path]) -> List[Dict[str, Any]]:
     return []
 
 
+def load_briefs_list(path: Optional[Path]) -> List[Dict[str, Any]]:
+    """从 JSON 文件中读取 briefs 数组。"""
+    if not path or not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and isinstance(raw.get("briefs"), list):
+        return raw["briefs"]
+    return []
+
+
 def build_success_markdown(
     app_dir: Path,
     date_str: str,
@@ -106,9 +116,12 @@ def build_success_markdown(
 
     edition_path = app_dir / "editions" / f"{date_str}.json"
     all_today_articles = load_articles_list(edition_path)
+    all_today_briefs = load_briefs_list(edition_path)
     batch_articles = load_articles_list(batch_file) if (slot and batch_file and batch_file.exists()) else []
-    use_batch = bool(slot and batch_articles)
+    batch_briefs = load_briefs_list(batch_file) if (slot and batch_file and batch_file.exists()) else []
+    use_batch = bool(slot and (batch_articles or batch_briefs))
     articles = batch_articles if use_batch else all_today_articles
+    briefs = batch_briefs if use_batch else all_today_briefs
 
     top_articles = [a for a in articles if a.get("is_top")]
     other_articles = [a for a in articles if not a.get("is_top")]
@@ -127,16 +140,24 @@ def build_success_markdown(
         heading = f"## Next AI {slot_label}更新成功 · {date_str} {slot}:00"
         if use_batch:
             content_line = (
-                f"- **内容**：本档新增 {len(batch_articles)} 篇（头条 {len(top_articles)} 篇），"
-                f"今日累计 {len(all_today_articles)} 篇"
+                f"- **内容**：本档新增 {len(batch_articles)} 篇深度（头条 {len(top_articles)} 篇）"
+                f"+ {len(batch_briefs)} 条简讯，今日累计 {len(all_today_articles)} 篇深度 + {len(all_today_briefs)} 条简讯"
             )
         else:
-            content_line = f"- **内容**：今日累计 {len(all_today_articles)} 篇（头条 {len(top_articles)} 篇）"
+            content_line = (
+                f"- **内容**：今日累计 {len(all_today_articles)} 篇深度（头条 {len(top_articles)} 篇）"
+                f"+ {len(all_today_briefs)} 条简讯"
+            )
         other_heading = "### 本档其余篇目" if use_batch else "### 本期其余篇目"
+        briefs_heading = "### 本档 AI 简讯" if use_batch else "### 本期 AI 简讯"
     else:
         heading = f"## Next AI 每日更新成功 · {date_str}"
-        content_line = f"- **内容**：共 {len(articles)} 篇（头条 {len(top_articles)} 篇）"
+        content_line = (
+            f"- **内容**：共 {len(articles)} 篇深度（头条 {len(top_articles)} 篇）"
+            f"+ {len(briefs)} 条简讯"
+        )
         other_heading = "### 本期其余篇目"
+        briefs_heading = "### 本期 AI 简讯"
 
     lines: List[str] = [
         heading,
@@ -168,6 +189,13 @@ def build_success_markdown(
         for art in other_articles:
             cat = art.get("category") or "资讯"
             title = art.get("title") or ""
+            lines.append(f"- [{cat}] {title}")
+
+    if briefs:
+        lines.extend(["", briefs_heading])
+        for brief in briefs:
+            cat = brief.get("category") or "资讯"
+            title = brief.get("title") or ""
             lines.append(f"- [{cat}] {title}")
 
     return "\n".join(lines)

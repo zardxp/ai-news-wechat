@@ -15,15 +15,15 @@ npm run dev
 
 ## 内容与构建
 
-每期新增一份 `editions/YYYY-MM-DD.json`，保留历期稿件和图片。栏目插图存于 `public/covers/`。作者按栏目提交标题、导语、正文、图解（支持原生结构化 `section.charts` 或本地文内图 `section.images`）和核验来源名称。修订文章时可填写 `updated_at`，保留原有文章 ID 和 `published_at`。每期附一份 GitHub 核验记录。
+每期新增一份 `editions/YYYY-MM-DD.json`，保留历期稿件、简讯（`briefs`）和图片。栏目插图存于 `public/covers/`。作者按栏目提交深度文章（标题、导语、正文、图解、核验来源名称）与高频 AI 简讯（`id`、`title`、`summary`、`category`、`published_at`、`tags`、可选 `highlight`、`sources`）。修订文章时可填写 `updated_at`，保留原有文章 ID 和 `published_at`。每期附一份 GitHub 核验记录。
 
 ### 省流采编与每日定时发布
 
-- `../.venv/bin/python scripts/fetch-candidates.py --hours 72`：本地三级分层拉取并去重全球御三家与主流大模型官方 RSS/HN 候选池。
-- `node scripts/assemble-edition.mjs <YYYY-MM-DD> <batch1.json> ...`：汇总分批稿件生成期刊归档。
+- `../.venv/bin/python scripts/fetch-candidates.py --hours 48 --limit 100`：本地三级分层拉取并去重全球御三家与主流大模型官方 RSS/HN 候选池（含并发限流与 503/429 退避重试）。
+- `node scripts/assemble-edition.mjs [--merge] [--base-ids <pre-ids.json>] [--save-batch <slot-batch.json>] <YYYY-MM-DD> <batch1.json> ...`：汇总分批深度稿件与 `briefs` 简讯生成期刊归档。
 - `../.venv/bin/python scripts/generate-covers.py editions/<YYYY-MM-DD>.json --skip-existing`：对未单独生图的文章按栏目色系与文章 ID 参数化生成 `1200×675` WebP 专属封面并校验尺寸。
 - `bash scripts/publish-miaoda.sh [YYYY-MM-DD] [--dry-run]`：将前端源码与期刊归档同步至常驻妙搭仓 `/Users/xiejicong/Projects/next-ai-miaoda`（`app_17keb7xzvar`）、校验构建并发布上线，同时备份 GitHub。
-- `bash scripts/daily-update.sh [--force] [--slot 04|11|18|22] [YYYY-MM-DD]`：本机 macOS `launchd` 定时任务（`~/Library/LaunchAgents/com.ziyunxuan.next-ai-daily.plist`）每日 **04:00（早报）、11:00（午报）、18:00（晚报）、22:00（夜报）** 触发（各 **+30 分钟**幂等补跑），每档增量采编 **4 篇**（1 篇置顶头条 + 3 篇精读，全天约 16 篇）并通过 `--merge` 合并进当日 `editions/YYYY-MM-DD.json`。遇到账号错误、超时或当期校验失败时，同一轮自动改用已登录的 Codex CLI 接手，通过校验后继续构建与发布。
+- `bash scripts/daily-update.sh [--force] [--slot 04|11|18|22] [YYYY-MM-DD]`：本机 macOS `launchd` 定时任务（`~/Library/LaunchAgents/com.ziyunxuan.next-ai-daily.plist`）每日 **04:00（早报）、11:00（午报）、18:00（晚报）、22:00（夜报）** 触发（各 **+30 分钟**幂等补跑），**不设阅读时长限制**，每档增量采编 **6 篇深度原创（1 篇置顶头条 + 5 篇精读）+ 8 条精选 AI 简讯（允许 6–10 条）**（全天合计约 **24 篇深度 + 32 条简讯**），并通过 `--merge` 合并进当日 `editions/YYYY-MM-DD.json`。遇到账号错误、超时或当期校验失败时，同一轮自动改用已登录的 Codex CLI 接手，通过校验后继续构建与发布。
 
 运行 `npm run check:edition` 检查所有期刊的结构、文章 ID、站外链接和本地插图，再运行 `npm run lint` 和 `npm run build`。构建会从全部期刊生成 `data/articles.json`。
 
@@ -38,7 +38,7 @@ MIAODA_CLIENT_BASE_PATH=/app/app_17keb7xzvar npm run preview
 
 ## 早晚阅读与设备同步
 
-04 档使用 morning-style.md，四篇目标 18–24 分钟。22 档使用 night-style.md，目标 20–25 分钟。两档按每分钟 250 字、图解每组 15 秒、单篇向上取整估算，合计超过 30 分钟须精简再合并。11 与 18 档沿用 day-style.md。时间为估计，不限制实际阅读。夜间打开夜报默认暗色，可手动切换。
+04 档使用 `morning-style.md`（先结论后依据），22 档使用 `night-style.md`（平实克制），11 与 18 档沿用 `day-style.md`。**全部档期均已取消 30 分钟阅读时长上限**，前端仅保留预计阅读分钟数作为参考展示，不限制实际阅读与篇幅。夜间打开夜报默认暗色，可手动切换。
 
 统计仅记录有焦点的文章页，每五秒存储，静置 90 秒暂停，按北京时间分日。统计页可导出 JSON，在其他设备导入。每设备、每天、每篇分别保留最大累计时长，再跨设备相加。不同设备同时阅读会分别计时。断开后保留已合并数据。切勿与其他人共用浏览器配置或配对码。
 

@@ -173,24 +173,33 @@ if [[ "$FORCE" -eq 1 || ! -f "$EDITORIAL_DONE" || -f "$PENDING_VERSION" ]]; then
     "$ROOT_DIR/.venv/bin/python" -c '
 import json, os, sys
 ed_file, out_file = sys.argv[1:]
-ids = []
+article_ids, brief_ids = [], []
 if os.path.exists(ed_file):
     d = json.load(open(ed_file, encoding="utf-8"))
-    ids = [a.get("id") for a in (d.get("articles") or []) if a.get("id")]
-open(out_file, "w", encoding="utf-8").write(json.dumps(ids, ensure_ascii=False, indent=2) + "\n")
-print(f"Snapshotted {len(ids)} pre-existing article IDs to {out_file}")
+    article_ids = [a.get("id") for a in (d.get("articles") or []) if a.get("id")]
+    brief_ids = [b.get("id") for b in (d.get("briefs") or []) if b.get("id")]
+snap = {"articleIds": article_ids, "briefIds": brief_ids}
+open(out_file, "w", encoding="utf-8").write(json.dumps(snap, ensure_ascii=False, indent=2) + "\n")
+print(f"Snapshotted {len(article_ids)} article IDs and {len(brief_ids)} brief IDs to {out_file}")
 ' "$EDITION_FILE" "$PRE_IDS_FILE"
   fi
 
   CURRENT_STAGE="Phase 1：拉取 RSS 候选池与近期篇目（${SLOT_LABEL}）"
   echo "[$(date '+%F %T')] [Phase 1] 本地零 Token 拉取 RSS 候选池与近期篇目（slot=${SLOT}/${SLOT_LABEL}）..."
   "$ROOT_DIR/.venv/bin/python" "$APP_DIR/scripts/fetch-candidates.py" \
-    --hours 36 --limit 60 --out "$WORK_DIR/candidates.md"
+    --hours 48 --limit 100 --out "$WORK_DIR/candidates.md"
 
   "$ROOT_DIR/.venv/bin/python" -c '
 import glob, json, os, sys
 ed_dir, target, pre_ids_file, out_path = sys.argv[1:]
-pre_ids = set(json.load(open(pre_ids_file, encoding="utf-8"))) if os.path.exists(pre_ids_file) else set()
+pre_articles, pre_briefs = set(), set()
+if os.path.exists(pre_ids_file):
+    raw_pre = json.load(open(pre_ids_file, encoding="utf-8"))
+    if isinstance(raw_pre, list):
+        pre_articles = set(raw_pre)
+    elif isinstance(raw_pre, dict):
+        pre_articles = set(raw_pre.get("articleIds") or [])
+        pre_briefs = set(raw_pre.get("briefIds") or [])
 files = sorted((f for f in glob.glob(os.path.join(ed_dir, "*.json"))
                 if os.path.basename(f) <= target + ".json"), reverse=True)[:4]
 lines = []
@@ -199,14 +208,19 @@ for f in files:
     d = json.load(open(f, encoding="utf-8"))
     ed = d.get("edition")
     articles = d.get("articles") or []
+    briefs = d.get("briefs") or []
     if base == target + ".json":
-        articles = [a for a in articles if a.get("id") in pre_ids]
-        if not articles:
+        articles = [a for a in articles if a.get("id") in pre_articles]
+        briefs = [b for b in briefs if b.get("id") in pre_briefs]
+        if not articles and not briefs:
             continue
     lines.append(f"=== {ed} ===")
     for a in articles:
         aid, cat, title = a.get("id"), a.get("category"), a.get("title")
-        lines.append(f"{aid} | {cat} | {title}")
+        lines.append(f"[深度] {aid} | {cat} | {title}")
+    for b in briefs:
+        bid, cat, title = b.get("id"), b.get("category"), b.get("title")
+        lines.append(f"[简讯] {bid} | {cat} | {title}")
 open(out_path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(f"Wrote {len(lines)} recent title lines to {out_path}")
 ' "$APP_DIR/editions" "$TODAY" "$PRE_IDS_FILE" "$WORK_DIR/recent-titles.txt"
@@ -257,29 +271,43 @@ print(tpl)
         const [file, batchFile, preIdsFile, pkg, date, version] = process.argv.slice(1);
         const issue = JSON.parse(fs.readFileSync(file, "utf8"));
         const rawBatch = JSON.parse(fs.readFileSync(batchFile, "utf8"));
-        const batch = Array.isArray(rawBatch) ? rawBatch : rawBatch.articles;
-        const preIds = JSON.parse(fs.readFileSync(preIdsFile, "utf8"));
-        const preSet = new Set(preIds);
-        const batchIds = Array.isArray(batch) ? batch.map((a) => a.id) : [];
-        const batchSet = new Set(batchIds);
-        const issueIds = new Set((issue.articles || []).map((a) => a.id));
+        const batchArticles = Array.isArray(rawBatch) ? rawBatch : rawBatch.articles;
+        const batchBriefs = Array.isArray(rawBatch) ? [] : rawBatch.briefs;
+        const rawPre = JSON.parse(fs.readFileSync(preIdsFile, "utf8"));
+        const preArticleIds = Array.isArray(rawPre) ? rawPre : (rawPre.articleIds || []);
+        const preBriefIds = Array.isArray(rawPre) ? [] : (rawPre.briefIds || []);
+        const preArticleSet = new Set(preArticleIds);
+        const preBriefSet = new Set(preBriefIds);
+        const batchArticleIds = Array.isArray(batchArticles) ? batchArticles.map((a) => a.id) : [];
+        const batchBriefIds = Array.isArray(batchBriefs) ? batchBriefs.map((b) => b.id) : [];
+        const batchArticleSet = new Set(batchArticleIds);
+        const batchBriefSet = new Set(batchBriefIds);
+        const issueArticleIds = new Set((issue.articles || []).map((a) => a.id));
+        const issueBriefIds = new Set((issue.briefs || []).map((b) => b.id));
+        const articlesOk = Array.isArray(batchArticles) && batchArticles.length === 6
+          && batchArticles.filter((a) => a.is_top === true).length === 1
+          && batchArticleSet.size === 6
+          && batchArticleIds.every((id) => typeof id === "string" && !preArticleSet.has(id))
+          && preArticleIds.every((id) => issueArticleIds.has(id))
+          && batchArticleIds.every((id) => issueArticleIds.has(id))
+          && (issue.articles || []).length === preArticleIds.length + 6;
+        const briefsOk = Array.isArray(batchBriefs) && batchBriefs.length >= 6 && batchBriefs.length <= 10
+          && batchBriefSet.size === batchBriefs.length
+          && batchBriefIds.every((id) => typeof id === "string" && !preBriefSet.has(id) && !batchArticleSet.has(id))
+          && preBriefIds.every((id) => issueBriefIds.has(id))
+          && batchBriefIds.every((id) => issueBriefIds.has(id))
+          && (issue.briefs || []).length === preBriefIds.length + batchBriefs.length;
         const ok = issue.edition === date
           && JSON.parse(fs.readFileSync(pkg, "utf8")).version === version
-          && Array.isArray(batch) && batch.length === 4
-          && batch.filter((a) => a.is_top === true).length === 1
-          && batchSet.size === 4
-          && batchIds.every((id) => typeof id === "string" && !preSet.has(id))
-          && preIds.every((id) => issueIds.has(id))
-          && batchIds.every((id) => issueIds.has(id))
-          && (issue.articles || []).length === preIds.length + 4;
+          && articlesOk
+          && briefsOk;
         process.exit(ok ? 0 : 1);
       ' "$EDITION_FILE" "$SLOT_BATCH_FILE" "$PRE_IDS_FILE" "$APP_DIR/package.json" "$TODAY" "$NEXT_VERSION" &&
-      node "$APP_DIR/scripts/check-reading-budget.mjs" "$SLOT" "$EDITION_FILE" "$SLOT_BATCH_FILE" &&
       (cd "$APP_DIR" && npm run check:edition)
   }
 
   if agy --print "$PROMPT" --mode auto --dangerously-skip-permissions \
-      --model gemini-4-hydrogen-high --print-timeout 25m && edition_ready; then
+      --model gemini-4-hydrogen-high --print-timeout 35m && edition_ready; then
     echo "agy 采编校验通过（${SLOT_LABEL}）"
   else
     CURRENT_STAGE="Phase 2：Codex 备用采编（${SLOT_LABEL}）"
@@ -299,11 +327,6 @@ fi
 CURRENT_STAGE="Phase 2 校验：检查期刊文件（${SLOT_LABEL}）"
 if [[ ! -f "$EDITION_FILE" ]]; then
   echo "[$(date '+%F %T')] 错误：采编完成后未生成 $EDITION_FILE" >&2
-  exit 1
-fi
-
-if ! node "$APP_DIR/scripts/check-reading-budget.mjs" "$SLOT" "$EDITION_FILE" "$SLOT_BATCH_FILE"; then
-  rm -f "$EDITORIAL_DONE"
   exit 1
 fi
 

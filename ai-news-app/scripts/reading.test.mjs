@@ -32,14 +32,14 @@ test('跨午夜拆分、去重、长时间挂起、连续天数与滚动汇总',
 });
 
 import { combinedLog, mergeDevices } from '../src/lib/devices.mjs';
-import { budget, estimateMinutes, issueMinutes } from '../src/lib/estimate.mjs';
+import { estimateMinutes, issueMinutes, publicationHour } from '../src/lib/estimate.mjs';
 
-test('早报与夜报都限 30 分钟，按篇进位再相加', () => {
+test('阅读时长仅作展示估算，不设上限限制', () => {
   const article = { title: '字'.repeat(250), sections: [] };
   assert.equal(estimateMinutes(article), 1);
   assert.equal(issueMinutes([article, { ...article, figure: {} }]), 3);
-  assert.equal(budget['04'], 30);
-  assert.equal(budget['22'], 30);
+  assert.equal(publicationHour('2026-12-27T04:05:00+08:00'), '04');
+  assert.equal(publicationHour('2026-12-27T22:05:00+08:00'), '22');
 });
 
 test('跨设备合并可重放，离线旧数据不会覆盖新记录', () => {
