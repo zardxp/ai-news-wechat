@@ -145,3 +145,60 @@
   - 其余 5 篇常规精读文章（`20261227-claude-code-boris-lex-harness-deletion`、`20261227-openai-math-tensor-geometry-erh-abc`、`20261227-ant-ling-33-flash-open-weights`、`20261227-pangram-ai-detector-false-positive-crisis`、`20261227-openai-ai-academy-enterprise-push`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=11, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档选题）与 8 条精选 AI 简讯，深度覆盖 `硅谷大咖`（1 篇）、`大模型头条`（2 篇）、`Agent实战`（2 篇）与 `硬核论文`（1 篇），简讯补齐 `硅谷大咖`、`Agent实战`、`算力风向` 与 `大模型头条` 夜间一手动态，合并后当日共 22 篇深度与 24 条简讯。
+
+### 1. `20261227-armin-ronacher-agentic-endings-beginnings` · 写代码不再稀缺后，Flask 作者看到的新瓶颈与开源隐忧
+- [Simon Willison（Endings and Beginnings 摘录评述）](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/)
+- [Armin Ronacher 博客（Endings and Beginnings 原文）](https://lucumr.pocoo.org/)
+
+### 2. `20261227-openai-bsd-stronger-proof-rsi-debate` · 六天两度推进 BSD 猜想：OpenAI 数学证明与检验边界
+- [The Decoder（OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem）](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/)
+- [GitHub（openai/math 公开仓库与 Lean 形式化记录）](https://github.com/openai/math)
+
+### 3. `20261227-google-aqua-harbor-agent-eval` · 接口绿灯却静默跑偏：Harbor 与 AQuA 的双闭环评测
+- Google Cloud 官方博客（Harbor v0.23.0 环境式 Agent 沙盒评估预览与 Batch Compute Engine 架构说明）
+- Google Developers / ADK 示例库文档（Ambient Quality Agent / AQuA 异步侧车五步流水线）
+
+### 4. `20261227-tencent-hy-world-3-editable-3d` · 腾讯混元提出 Hy World 3：让生成式三维场景可拆解编辑
+- [The Decoder（Tencent's Hy World 3 turns text or images into editable 3D worlds）](https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/)
+- arXiv 技术报告 `arXiv:2612.34622`（Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation）
+
+### 5. `20261227-claude-code-advisor-sunset-auto-mode` · Claude Code 架构收敛：关停建议工具并统一服务端校验
+- Anthropic 官方文档与发布说明（`/advisor` 实验功能 2027 年 1 月 5 日默认退场及 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` 过渡配置）
+- Claude 更新日志（Auto-Mode 2027 年 2 月 16 日服务端校验迁移与 `v2.1.345+` / `v2.1.35x` 升级要求）
+
+### 6. `20261227-colin-percival-ai-vulnerability-tech-debt` · 当攻击者用 AI 批量翻旧账，技术债为何重新变得昂贵
+- [Simon Willison（You Can't Force People to Fix Things: An Interview with Colin Percival 评述）](https://simonwillison.net/2026/Dec/27/hn-51072289/)
+- SaaS Mag / Hacker News 社区讨论（Colin Percival 专访与 AI 时代漏洞披露及技术债讨论）
+
+### 精选 AI 简讯（8 条）
+
+1. `20261227-b-japan-word-gyurareru-ai` · 日本年度新词 gyurareru 折射 AI 取代焦虑
+   - [Nippon.com（Japan's word of the year is 'gyurareru', a term for losing your job to AI）](https://www.nippon.com/en/articles/-/58275)
+   - 三省堂 2026 年度新词发布与 Hacker News 讨论
+2. `20261227-b-gemini-mac-free-computer-use` · Gemini for Mac 桌面操控向免费个人用户开放
+   - MacRumors / Google Gemini 官方更新说明（macOS Sequoia Apple Silicon 虚拟窗口桌面操控免费开放）
+3. `20261227-b-bytedance-seed-wu-yonghui-exit` · 字节 Seed 负责人吴永辉离职将返硅谷
+   - 财新国际（Caixin Global）与南华早报（SCMP）关于字节跳动 Seed 团队人事变动报道
+4. `20261227-b-minimax-m4-mflashkv-ssd` · MiniMax 落地 2.74T 模型并推 SSD 卸载方案
+   - MiniMax 官方博客与 Tom's Hardware（MiniMax-M4 2.74T/66B MoE 及 MFlashKV SSD KV Cache 卸载）
+5. `20261227-b-zai-glm54-loop-transformer` · 智谱开源 754B 参数 GLM-5.4，首采循环架构
+   - Hugging Face 开源权重页与 Amazon Bedrock 上线公告（GLM-5.4 Loop Transformer 78/106 层架构）
+6. `20261227-b-gemini-interactions-api-background` · Google 推 Gemini 异步 Interactions API
+   - Google AI 开发者文档（Interactions API `background=true` 异步长任务执行规范）
+7. `20261227-b-quantum-neutral-atom-crypto-vc` · 量子算力升级倒逼密码迁移，中性原子路线受热捧
+   - [量子位（旧时代密码告危，量子计算创业投资已经抢起来了）](https://www.qbitai.com/2026/12/519737.html)
+8. `20261227-b-ai-chip-design-vibe-coding-2027` · 创业公司北坡预判 AI 芯片设计将于 2027 年迎拐点
+   - [量子位（“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡）](https://www.qbitai.com/2026/12/519644.html)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261227-armin-ronacher-agentic-endings-beginnings`）使用 `image-generator` 定制生成 `16:9` 低饱和建筑感桌面与并行验证节点插画并经 Pillow 转为 `1200×675` WebP（38 KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261227-openai-bsd-stronger-proof-rsi-debate`、`20261227-google-aqua-harbor-agent-eval`、`20261227-tencent-hy-world-3-editable-3d`、`20261227-claude-code-advisor-sunset-auto-mode`、`20261227-colin-percival-ai-vulnerability-tech-debt`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=17, failures=0`）。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条与 5 篇常规精读各配 2 组原生图解（覆盖 `compare`、`flow`、`kpi`、`checklist`），严格不含站外链接。
