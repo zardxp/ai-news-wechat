@@ -59,3 +59,60 @@
   - 其余 5 篇常规精读文章（`20261228-poisonless-poisoning-clean-backdoors`、`20261228-meta-muse-glimmer-1-5-local-agent`、`20261228-apac-payment-ai-cyber-alert`、`20261228-mercor-gpt62-astra-humor-gap`、`20261228-nvidia-70b-ai-central-bank`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=1, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+## 午报（11:00）
+
+本期午报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早报选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（3 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）与 `算力风向`（1 篇），简讯同步补齐 `大模型头条`、`Agent实战`、`硬核论文` 与 `算力风向` 四大板块高频前沿动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261228-openai-gpt62-cyber-control-room` · OpenAI筑起高危攻防防线：GPT-6.2 Cyber拿下82.7%，Control Room 35秒强熔断（置顶头条 · 大模型头条）
+   - [OpenAI Deployment Safety（Introducing GPT-6.2 Cyber）](https://deploymentsafety.openai.com/gpt-6-2-cyber)
+   - [OpenAI Blog（An Update on OpenAI’s Approach to Safety Cases）](https://openai.com/index/openai-safety-cases-update/)
+   - [The Next Web（OpenAI Safety Cases, 41 Pauses & IM2）](https://thenextweb.com/news/openai-safety-cases-every-research-job-41-pauses-im2)
+
+2. `20261228-anthropic-constitution-v2-model8-pause` · Anthropic更新《Claude宪法》v2，内部AI已扛半数研发，Model 8自愿停训14天（大模型头条）
+   - [Anthropic News（Claude’s New Constitution）](https://www.anthropic.com/news/claude-new-constitution)
+   - [Anthropic Research（Recursive Self-Improvement and the Pace of AI Progress）](https://www.anthropic.com/research/working-papers/2026-04)
+
+3. `20261228-xai-grok48-looped-aa-568` · 弃用1.7T非循环方案：xAI 1.8T循环架构Grok 4.8指数狂飙22.4分跃居第6（大模型头条）
+   - [Basenor（Grok 1.8T Places Sixth on Artificial Analysis Intelligence Index With 56.8 Score）](https://www.basenor.com/blogs/news/grok-1-8t-places-sixth-on-artificial-analysis-intelligence-index-with-56-8-score)
+   - [BigGo Finance（Grok 4.8 Benchmark & 1.8T Looped Architecture）](https://finance.biggo.com/news/629d6311-1683-4277-a3ac-d7524ddad15d)
+
+4. `20261228-deepseek-40c3-heretic-safety-bypass` · 31%飙至98%！DeepSeek-V4.1-Flash在40C3遭层级消融解锁，黑客为何只发代码不发权重？（Agent实战）
+   - [CCC 40C3（Gabriela Bogk: We don't need Mythos, we have Mythos at home）](https://events.ccc.de/congress/2026/hub/profile/HHDGUGT/)
+   - [Maccus Security（DeepSeek V4.1 Flash & Heretic Ablation at 40C3）](https://maccus.fr/en/deepseek-v4-1-flash-mythos-at-home/)
+
+5. `20261228-arxiv-agent-memory-poisoning-refusal-leak` · 评测接近0%恶意，上线飙到96%！两篇硬核论文扒出Agent「持久状态层」致命后门（硬核论文）
+   - [arXiv:2612.06851（Asynchronous Agentic Poisoning）](https://arxiv.org/html/2612.06851v1)
+   - [arXiv:2612.15113（Authorization Is Not Enforcement: Provenance-Guided Value Control for Information Leakage in Multi-User LLM Agents）](https://arxiv.org/html/2612.15113v1)
+
+6. `20261228-us-export-controls-act-trump-taiwan` · 331比0全票闯关！美芯片管制新法未获特朗普签字照样生效，白宫私信竟扯出惊人警告（算力风向）
+   - [TechCrunch AI（Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’）](https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/)
+   - [The Guardian（Trump chip export sales China legislation）](https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261228-b-claude-3d-builds-opus56` · Claude 3D Builds测试版上线，支持物理仿真与CAD导出
+   - [Claude Resources（Claude 3D Builds）](https://claude.com/resources/articles/claude-3d-builds)
+2. `20261228-b-meta-muse-network-agents` · Meta上线Muse Network，支持个人AI智能体加密协同
+   - [TechCrunch AI（Have your Muse talk to my Muse, and we’ll get something on the calendar）](https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/)
+3. `20261228-b-nvidia-skillspector-skill-md` · NVIDIA推出SkillSpector：扫描SKILL.md防投毒
+   - [arXiv:2612.38115（SkillSpector）](https://arxiv.org/html/2612.38115v1)
+4. `20261228-b-huggingface-decision-models-hub` · Hugging Face上线决策模型中心，直接输出选项概率分布
+   - [Hugging Face Docs（Decision Models Guide）](https://huggingface.co/docs/inference-providers/en/guides/decision-models)
+5. `20261228-b-arxiv-mathlib-compression-debt` · 新论文提出「压缩债」，量化AI与人类Lean证明差异
+   - [arXiv:2612.04372（Knowledge compression and reuse in AI and human contributions to mathematics）](https://arxiv.org/abs/2612.04372)
+6. `20261228-b-arxiv-reasoning-on-demand-agents` · 新研究对比ReAct与按需推理，破解多Agent延迟成本瓶颈
+   - [arXiv:2612.06883（Reasoning on Demand for Production Multi-Agent Assistants）](https://arxiv.org/html/2612.06883v1)
+7. `20261228-b-simon-datasette-llama-server` · Datasette新插件上线：全离线跑Qwen4剖析SQLite
+   - [Simon Willison（Running local LLMs like Qwen inside Datasette）](https://simonwillison.net/2026/Dec/9/running-local-llms/)
+8. `20261228-b-meity-india-ai-consultation` · 印度MeitY发布AI监管意见稿，首次探讨自主Agent越权问责
+   - [MyGov Innovate India（Regulatory Framework for Artificial Intelligence in India）](https://innovateindia.mygov.in/ai-consultation/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 置顶头条（`20261228-openai-gpt62-cyber-control-room`）尝试调用 `image-generator` 时遇 `503 UNAVAILABLE` 容量受限，按规范不作重试，直接由 `scripts/generate-covers.py --skip-existing` 与本档其余 5 篇常规精读（`20261228-anthropic-constitution-v2-model8-pause`、`20261228-xai-grok48-looped-aa-568`、`20261228-deepseek-40c3-heretic-safety-bypass`、`20261228-arxiv-agent-memory-poisoning-refusal-leak`、`20261228-us-export-controls-act-trump-taiwan`）一并本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=6, failures=0`），保存于 `ai-news-app/public/covers/articles/`。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
