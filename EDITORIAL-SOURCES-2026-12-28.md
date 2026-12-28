@@ -175,3 +175,61 @@
   - 置顶头条（`20261228-anthropic-umber-finch-claude-desktop`）尝试调用 `image-generator` 时遇 `503 UNAVAILABLE` 容量受限，按规范不作重试，直接由 `scripts/generate-covers.py --skip-existing` 与本档其余 5 篇常规精读（`20261228-deepseek-v41-flash-single-gb10`、`20261228-minimax-bunny-parallel-agent`、`20261228-arxiv-riemann-8k-qwen-math`、`20261228-anthropic-kill-authority-hn-backlash`、`20261228-apollo-compute-5x-ft-debt-cds`）一并本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=12, failures=0`），保存于 `ai-news-app/public/covers/articles/`。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（1 篇）、`硬核论文`（2 篇）与 `硅谷大咖`（1 篇），简讯同步补齐 `大模型头条`、`Agent实战`、`算力风向` 与 `硅谷大咖` 四大板块前沿动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261228-deepmind-organizing-intelligence-coordination` · DeepMind 新研究：AI 协同能力为何比单兵跑分更关键（置顶头条 · 大模型头条）
+   - [arXiv:2611.05417（Organizing Intelligence — Alex Imas, Andrew Koh, Shane Legg）](https://arxiv.org/abs/2611.05417)
+   - [The Decoder（Your job is safe for now only because AI is still terrible at working together, Deepmind researchers say）](https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/)
+
+2. `20261228-anthropic-claude-code-resumable-64-subagents` · Claude Code 升级 64 路子代理并支持断点续传（大模型头条）
+   - [Claude Platform Docs（Resumable Messages — resumption-2026-10-08）](https://platform.claude.com/docs/en/build-with-claude/resumable-messages)
+   - [Claude Platform Docs（Release Notes Overview）](https://platform.claude.com/docs/en/release-notes/overview)
+   - [Claude Code Docs（Changelog v2.1.354–v2.1.358）](https://code.claude.com/docs/en/changelog)
+   - [GitHub（anthropics/claude-code CHANGELOG.md）](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+
+3. `20261228-google-ad-manager-agent-ban-2027` · Google 禁用未授权 Agent 操作企业广告网页后台（Agent实战）
+   - [Google Platforms Policies（Prohibited activity）](https://support.google.com/platformspolicy/answer/3013851?hl=en)
+   - [The Decoder（Google will ban AI agents from accessing its ad manager platforms starting in January 2027）](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)
+   - [Ginny Marvin on X（@adsliaison — Google Ads 政策边界澄清）](https://x.com/adsliaison/status/2135733213532127522)
+
+4. `20261228-tensorworld-tensoraxiom-physics-foundation` · 物原科技发布 TensorAxiom：八类物理公理打通跨场仿真（硬核论文）
+   - [量子位（全球首个通用物理基础模型！仿真提速1000倍，打通设计、仿真、制造全闭环）](https://www.qbitai.com/2026/12/519952.html)
+
+5. `20261228-arxiv-ai-agents-science-statistics-loop` · 140 万预印本审计：AI 如何重塑科研统计规范与预注册（硬核论文）
+   - [arXiv:2612.31175（Converging Evidence for AI's Role in Reshaping Empirical Research Practices）](https://arxiv.org/abs/2612.31175)
+   - [The Decoder（AI agents and AI-assisted peer reviews are standardizing statistical methods across science）](https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/)
+
+6. `20261228-nadella-golden-age-living-reflection` · Nadella 年末长文反思：AI 繁荣与普通人获得感的落差（硅谷大咖）
+   - [Satya Nadella on X（A Golden Age for the Living）](https://x.com/satyanadella/status/2137211713187713495)
+   - [Windows Central（Microsoft CEO admits he's not convinced AI is improving people's lives）](https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261228-b-microsoft-aion-copilot-plus` · 微软端侧模型Aion 1.0发布：2.3B参数、32K上下文
+   - [Windows Central（Microsoft replaces Phi Silica with Aion in January, giving Copilot+ a second chance）](https://www.windowscentral.com/microsoft/microsoft-ceo-admits-hes-not-convinced-ai-is-improving-peoples-lives-i-sometimes-catch-myself-wondering-whether-any-of-this-will-actually-leave-people-better-off)
+2. `20261228-b-qwen-audio-31-live-tts` · 阿里推出Qwen-Audio-3.1家族，升级全双工语音对话
+   - [arXiv:2612.14740（Qwen-Audio-3.1-Captioner Technical Report）](https://arxiv.org/abs/2612.14740)
+3. `20261228-b-360-ai-dajin-finance-defense` · 360起底AI打金攻击链：逾50家支付机构银企直连遭盗划
+   - [量子位（360首次起底“打金”攻击，发布金融行业专项AI安全防护方案）](https://www.qbitai.com/2026/12/519893.html)
+4. `20261228-b-gmail-ai-inbox-agent-shift` · Gmail实测AI Inbox：底层过滤冗余邮件并重构为待办
+   - [The Verge（I’m ready to hand my inbox over to AI）](https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents)
+5. `20261228-b-taichu-low-altitude-compute` · 太初元碁发布低空国产算力方案：十亿级航图适配仅0.09秒
+   - [量子位（国产算力筑基低空经济：太初元碁助力三大低空技术成果在深发布）](https://www.qbitai.com/2026/12/519961.html)
+6. `20261228-b-xllama-xbox-local-ai` · 开源项目xllama：Xbox本地跑大模型达103.9 tok/s
+   - [GitHub（gianlucamazza/xllama）](https://github.com/gianlucamazza/xllama)
+7. `20261228-b-somebodygpt-humans-replace-ai` · 反讽网站SomebodyGPT登HN热榜：真人60秒替AI答疑
+   - [SomebodyGPT（Humans Replace AI）](https://somebodygpt.com/)
+8. `20261228-b-kevin-burke-anthropic-tower-sf` · 工程师建言Anthropic在旧金山建高密度公寓塔楼引热议
+   - [Kevin Burke（Time for Anthropic to build the tower）](https://kevin.burke.dev/kevin/anthropic-should-build-the-tower/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 置顶头条（`20261228-deepmind-organizing-intelligence-coordination`）尝试调用 `image-generator` 时遇 `HTTP 503 UNAVAILABLE` 容量受限，按规范不作重试，直接由 `scripts/generate-covers.py --skip-existing` 与本档其余 5 篇常规精读（`20261228-anthropic-claude-code-resumable-64-subagents`、`20261228-google-ad-manager-agent-ban-2027`、`20261228-tensorworld-tensoraxiom-physics-foundation`、`20261228-arxiv-ai-agents-science-statistics-loop`、`20261228-nadella-golden-age-living-reflection`）一并本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=18, failures=0`），保存于 `ai-news-app/public/covers/articles/`。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条与 5 篇常规精读各配 2 组原生图解（覆盖 `compare`、`flow`、`kpi`、`bars`），严格不含站外链接。
