@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.29 · 2026-12-28 晚报
+
+- 增量合入 2026 年 12 月 28 日晚报（18:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 18 篇深度 + 24 条简讯，零复用近期及今日早午档选题），晚报置顶锁定 **Anthropic Claude Desktop 暗藏加密 WASM 模块 `umber-finch.bin` 风波**（开源逆向社区 LiteLoaderCC 拆解发现其激活后可执行 **153 次**系统查询并收集 **136 项**宿主机字段，在 HN 斩获 **1432 赞 404 评**；Anthropic 工程师 **Addy Osmani** 证实系打击账号农场与转售的受限测试且不读聊天记录，随后官方下线并清除该模块）。
+- 深度板块覆盖 `大模型头条`（技术博客 RuntimeNotes 实测将约 **510GB** 的 **`DeepSeek-V4.1-Flash-1214`** 塞入单台 **128GB** NVIDIA **GB10 / DGX Spark**，借助 2-bit 量化、SSD 智能缓存卸载与动态投机解码将生成速度从 **12.4 tok/s** 提至平均 **37.3 tok/s**、代码最高 **50–56 tok/s**，开启思考在 `GPQA Diamond` 仍守住 **92.9%**）、`Agent实战`（**MiniMax** 公开 AI 管家 **`Bunny`** 底层架构：单一长驻对话统筹最多 **20 项**并行任务，用 `Tool Round` 预算逼迫协调者「多派活、少下场」，配合 `/new-bunny` 换脑不换账本降低人类注意力开销 **20%–68%**）、`硬核论文`（上交大等推出 **`Riemann-8K`** `arXiv:2612.32252`，从 Levent Alpöge 与 Claude 合作的 **1700 万行**黎曼猜想 Lean 4 库提炼 **8,058 条**验证证明，助 **`Qwen3.8-27B`** 在 `miniF2F` 从 **39.34%** 跃升至 **70.49%**、`ProofNet` 翻倍至 **22.04%**）、`硅谷大咖`（数学家 Daniel Litt 质疑《Claude 宪法》措辞后，Anthropic 工程师 **Michael Graczyk** 在 X 发表「有限致死授权」与「精英不必是人类」言论引爆删帖及 HN 隐藏讨论质疑）以及 `算力风向`（**Apollo** 预测 2028 年美大型数据中心算力将从 **1300 万**暴涨逾 5 倍至 **7400 万 H100e 年**，同日《金融时报》披露 AI 基建巨债推高企业违约保险费率，**CoreWeave** CDS 破 **1400** 基点、软银飙至约 **600** 基点创 2009 年以来新高、**Oracle** 破 **420** 基点）。
+- 8 条精选 AI 简讯同步速递 **`JSON Huang`** GPU 并行前缀扫描解析算法与 Rust 库 `pleasant`、**`openJiuwen JiuwenRouter`** 夺得 `LLMRouterBench` 与 `TwinRouterBench` 双榜第一并降本 **66.54%**、**腾讯云联合 Gartner** 发布《企业级 Token 治理实践指南》剖析 **20%** 任务吞噬 **80%** 预算困局、**xAI `Grok Bot`** 接入 Slack 并发协作与 Apple iMessage 群聊并临时翻倍个人额度至 1 月 4 日、**OpenAI `GPT-Live-1.2`** 上线原生全双工视听与看屏（$0.05+$0.02/分钟）、**OpenAI `GPT-6.3 Astra Healthcare`** 开放 1.05M 临床循证索引配置、**Anthropic `Claude Conjectures`** 公开 270 项 AI 生物猜想与 1 亿美元湿实验资助却遭学界挑错，以及英国皇家学会刊发 **Bernhard Schölkopf**《AI in 2050》警惕智能体子目标漂移。
+- 晚报新增 6 张 `1200×675` 无字专属封面（由 `scripts/generate-covers.py --skip-existing` 本地零 Token 补齐，含置顶头条；`generated=6, skipped=12, failures=0`）与 13 组原生图解，并追加归档至 `EDITORIAL-SOURCES-2026-12-28.md` `## 晚报（18:00）` 小节。
+
 ## 2.1.28 · 2026-12-28 午报
 
 - 增量合入 2026 年 12 月 28 日午报（11:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 12 篇深度 + 16 条简讯，零复用近期及今日早报选题），午报置顶锁定 **OpenAI 发布网络攻防专用模型 `GPT-6.2 Cyber` 与 `Control Room` 安全闸门机制**（`ExploitBench Plus` 拿下 **82.7%**、被划定网络 **Critical** 级并仅通过 `Daybreak Red` 对受审白帽开放，同时强制所有内部推理任务通过 `Safety Case` 审批并披露 9–11 月主线训练触发 **41 次**输出暂停，其中 **33 次**由监控与控制故障自动触发）。

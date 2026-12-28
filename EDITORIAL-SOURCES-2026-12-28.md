@@ -116,3 +116,62 @@
   - 置顶头条（`20261228-openai-gpt62-cyber-control-room`）尝试调用 `image-generator` 时遇 `503 UNAVAILABLE` 容量受限，按规范不作重试，直接由 `scripts/generate-covers.py --skip-existing` 与本档其余 5 篇常规精读（`20261228-anthropic-constitution-v2-model8-pause`、`20261228-xai-grok48-looped-aa-568`、`20261228-deepseek-40c3-heretic-safety-bypass`、`20261228-arxiv-agent-memory-poisoning-refusal-leak`、`20261228-us-export-controls-act-trump-taiwan`）一并本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=6, failures=0`），保存于 `ai-news-app/public/covers/articles/`。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午档选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）、`硅谷大咖`（1 篇）与 `算力风向`（1 篇），简讯同步补齐五大板块高频前沿动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261228-anthropic-umber-finch-claude-desktop` · Claude Desktop 暗藏加密模块 `umber-finch.bin`（置顶头条 · 大模型头条）
+   - [LiteLoaderCC（claude-risk-control-report）](https://github.com/LiteLoaderCC/claude-risk-control-report)
+   - [LiteLoaderCC（Technical Breakdown README.en.md）](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md)
+   - [Addy Osmani on X（反灰产受限测试确认与下线回应）](https://twitter.com/addyosmani/status/2137276318526148657)
+   - [LiteLoaderCC Repository（field-reference）](https://github.com/LiteLoaderCC/LiteloaderCC)
+
+2. `20261228-deepseek-v41-flash-single-gb10` · 单张 128GB GB10 跑通 510GB `DeepSeek-V4.1-Flash-1214` 推理优化（大模型头条）
+   - [RuntimeNotes（Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10）](https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/)
+
+3. `20261228-minimax-bunny-parallel-agent` · MiniMax AI 管家 `Bunny` 底层架构：单窗口统筹 20 项并行任务（Agent实战）
+   - [量子位（MiniMax 公开 AI 管家 Bunny 底层架构）](https://www.qbitai.com/2026/12/519897.html)
+
+4. `20261228-arxiv-riemann-8k-qwen-math` · `Riemann-8K`：1700 万行黎曼猜想 Lean 4 库反哺开源大模型数学能力（硬核论文）
+   - [arXiv:2612.32252（Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data）](https://arxiv.org/abs/2612.32252)
+
+5. `20261228-anthropic-kill-authority-hn-backlash` · Anthropic 工程师「有限致死授权」与 HN 删帖争议引爆硅谷伦理争论（硅谷大咖）
+   - [Kotaku（Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'）](https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934)
+   - [ZeroHedge（'Elite Do Not Need To Be Human': Anthropic Engineer Says Claude Should Be Allowed To Kill, Then Deletes）](https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes)
+   - [Hacker News（Anthropic trying to hide submissions on HN wrt kill authority for Claude）](https://news.ycombinator.com/item?id=51080871)
+   - [X / Twitter（@nicodalporto 帖文记录）](https://twitter.com/nicodalporto/status/2137242152950452287)
+   - [X / Twitter（@mgrczyk 帖文记录）](https://twitter.com/mgrczyk/status/2136614860826067238)
+
+6. `20261228-apollo-compute-5x-ft-debt-cds` · 美 AI 算力 2028 年暴涨 5 倍撞上 AI 债务违约保险费率历史新高（算力风向）
+   - [Apollo Global Management（US AI Compute to More Than Quintuple by 2028）](https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028)
+   - [Financial Times（AI debt insurance cost surges to record level）](https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261228-b-gpu-json-huang-parsing` · JSON Huang 算法开源：把串行 JSON 解析改造成 GPU 并行前缀扫描
+   - [Chunk of Coal（JSON Huang: an algorithm for parsing JSON on GPUs）](http://chunkofcoal.com/posts/gpu-json/)
+2. `20261228-b-openjiuwen-jiuwenrouter-no1` · openJiuwen JiuwenRouter 夺公开模型路由双榜第一，成本降 66.54%
+   - [量子位（openJiuwen JiuwenRouter 拿下模型路由双榜第一）](https://www.qbitai.com/2026/12/519915.html)
+3. `20261228-b-tencent-token-governance-guide` · 腾讯云发布《企业级 Token 治理实践指南》：20% 任务吞噬 80% 预算
+   - [量子位（20% 任务吃掉 80% Token 预算！大模型算账指南来了）](https://www.qbitai.com/2026/12/519889.html)
+4. `20261228-b-xai-grok-bot-slack-imessage` · xAI Grok Bot 接入 Slack 与 Apple iMessage 群聊并临时翻倍个人额度
+   - xAI Grok Bot Release Notes（Desktop 1.14.0 & iMessage/Slack Integration） / Tesla North
+5. `20261228-b-openai-gpt-live-12-duplex` · OpenAI 落地 `GPT-Live-1.2` 原生全双工视听模型
+   - OpenAI API Documentation（GPT-Live-1.2 Audio & Video Pricing） / OpenRouter
+6. `20261228-b-openai-gpt63-astra-healthcare` · OpenAI 开放 `GPT-6.3 Astra Healthcare` 医疗专用配置
+   - OpenAI Responses API Documentation（GPT-6.3 Astra Healthcare & Medical Index）
+7. `20261228-b-anthropic-claude-conjectures-biology` · Anthropic 发布 `Claude Conjectures` 270 项生物猜想与 1 亿美元悬赏
+   - [量子位（中国药企正在探索的肾病方向，被 Claude 科研猜想曝光了）](https://www.qbitai.com/2026/12/519838.html)
+   - Anthropic Claude Conjectures（`conjectures.claude.com`）
+8. `20261228-b-royal-society-ai-2050-scholkopf` · 英国皇家学会刊发 Schölkopf 2050 AI 展望：警惕智能体子目标漂移
+   - [The Royal Society（AI in 2050: Three obsessions and a utopia）](https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 置顶头条（`20261228-anthropic-umber-finch-claude-desktop`）尝试调用 `image-generator` 时遇 `503 UNAVAILABLE` 容量受限，按规范不作重试，直接由 `scripts/generate-covers.py --skip-existing` 与本档其余 5 篇常规精读（`20261228-deepseek-v41-flash-single-gb10`、`20261228-minimax-bunny-parallel-agent`、`20261228-arxiv-riemann-8k-qwen-math`、`20261228-anthropic-kill-authority-hn-backlash`、`20261228-apollo-compute-5x-ft-debt-cds`）一并本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=12, failures=0`），保存于 `ai-news-app/public/covers/articles/`。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
