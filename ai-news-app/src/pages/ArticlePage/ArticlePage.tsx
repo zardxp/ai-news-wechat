@@ -28,7 +28,8 @@ export default function ArticlePage() {
   const readingContent = useRef<HTMLDivElement>(null);
   const { feed, error, loading } = useFeed();
   const article = feed?.articles.find((item) => item.id === id);
-  useReading(article?.id);
+  const readingId = article?.id ?? (id && /^\d{8}-[a-z0-9-]{1,200}$/.test(id) ? id : undefined);
+  useReading(readingId);
   const morning = !!article && publicationHour(article.published_at) === '04';
   const night = !!article && nightEdition(article.published_at);
   const [mode, setMode] = useState<{ id: string; enabled: boolean } | null>(null);

@@ -32,7 +32,7 @@ export default function StatsPage() {
       <h1 className="mt-6 text-2xl font-bold">阅读统计</h1>
       <section className="my-5 rounded-2xl bg-[#1c2735] p-6 text-slate-100">
         <p className="text-sm text-slate-300">今日阅读</p>
-        <p className="my-3 text-4xl font-bold">{duration(values.at(-1) || 0)}</p>
+        <p className="my-3 text-4xl font-bold">{duration(values[values.length - 1] || 0)}</p>
         <p>连续阅读 {stats.streak} 天 · 共读过 {stats.titles} 篇</p>
       </section>
       <div className="flex items-center justify-between">
@@ -56,8 +56,8 @@ export default function StatsPage() {
       <div className="mt-2 flex justify-between text-xs text-slate-600"><span>{dayLabel(today-range+1).slice(5)}</span><span>今天</span></div>
       <p aria-live="polite" className="my-4 text-center">{dayLabel(today-offset)} · {duration(values[range-1-offset])}</p>
       <p className="border-t border-slate-300 py-4">累计阅读 {duration(stats.all)} · {stats.days} 天</p>
-      <p className="text-sm leading-6 text-slate-600">{!log ? '浏览器存储不可用，无法读取记录。' : !stats.days ? '打开一篇文章就会开始计时。' : ''}
-        默认保存在本机，按北京时间统计。离开阅读页或静置 90 秒后暂停，继续操作即可恢复。</p>
+      <p className="text-sm leading-6 text-slate-600">{!log ? '浏览器存储不可用，无法读取记录。' : !stats.days ? '打开首页简讯或文章就会开始计时。' : ''}
+        默认保存在本机，按北京时间统计（涵盖首页简讯与文章正文）。切到后台或静置 3 分钟后暂停，继续浏览即可恢复。</p>
       <DevicePanel />
     </main>
   );

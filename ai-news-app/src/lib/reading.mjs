@@ -4,10 +4,11 @@ export const dayNumber = ms => Math.floor((ms + OFFSET) / DAY);
 export const dayLabel = day => new Date(day * DAY).toISOString().slice(0, 10);
 export const nightEdition = stamp => new Date(Date.parse(stamp) + OFFSET).getUTCHours() === 22;
 export const isNight = ms => (ms + OFFSET + 2 * 3600000) % DAY < 8 * 3600000;
+export const isHomeBriefId = id => /^\d{8}-home-briefs$/.test(id);
 
 export function credit(log, id, start, end) {
   // Discard suspended tabs and clock jumps. Split active intervals at Beijing midnight.
-  if (end <= start || end - start > 15000) return;
+  if (end <= start || end - start > 60000) return;
   while (start < end) {
     const day = dayNumber(start);
     const until = Math.min(end, (day + 1) * DAY - OFFSET);
@@ -27,6 +28,6 @@ export function summarize(log, today) {
   return {
     series, streak, days: days.length,
     all: days.reduce((sum, d) => sum + total(d), 0),
-    titles: new Set(days.flatMap(d => Object.keys(log[d]))).size,
+    titles: new Set(days.flatMap(d => Object.keys(log[d])).filter(id => !isHomeBriefId(id))).size,
   };
 }

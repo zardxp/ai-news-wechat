@@ -3,6 +3,7 @@ import { nightEdition } from '@/lib/reading.mjs';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Flame } from 'lucide-react';
 import { useFeed } from '@/hooks/use-feed';
+import { useReading } from '@/hooks/use-reading';
 import {
   LAB_FILTERS,
   SLUG_TO_CATEGORY,
@@ -25,6 +26,8 @@ const PAGE = 20;
 
 export default function HomePage() {
   const { feed, error, loading } = useFeed();
+  const homeReadingId = feed?.edition ? `${feed.edition.split('-').join('')}-home-briefs` : undefined;
+  useReading(homeReadingId);
   const [params, setParams] = useSearchParams();
   const cat = params.get('cat') ?? '';
   const category = Object.hasOwn(SLUG_TO_CATEGORY, cat) ? SLUG_TO_CATEGORY[cat] : null;

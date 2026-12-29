@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { credit } from '@/lib/reading.mjs';
+import { localKey as key, updated } from '@/lib/device-sync';
 
-import { localKey as key } from '@/lib/device-sync';
 type Log = Record<number, Record<string, number>>;
+
+const IDLE_MS = 180000;
+const MAX_STEP_MS = 60000;
 
 export function readLog(): Log | null {
   try {
@@ -19,17 +22,19 @@ export function readLog(): Log | null {
 export function useReading(id?: string) {
   useEffect(() => {
     if (!id) return;
-    const active = () => document.visibilityState === 'visible' && document.hasFocus();
+    const active = () => document.visibilityState === 'visible';
     let start = active() ? Date.now() : 0;
-    let deadline = start + 90000;
+    let deadline = start + IDLE_MS;
     function flush() {
       const now = Date.now();
-      if (start && now > start && now - start <= 15000 && start < deadline) {
+      if (start && now > start && now - start <= MAX_STEP_MS && start < deadline) {
         const log = readLog();
         if (log) {
           credit(log, id, start, Math.min(now, deadline));
-          try { localStorage.setItem(key, JSON.stringify(log)); }
-          catch { /* Reading remains available if storage is disabled. */ }
+          try {
+            localStorage.setItem(key, JSON.stringify(log));
+            window.dispatchEvent(new Event(updated));
+          } catch { /* Reading remains available if storage is disabled. */ }
         }
       }
       start = active() ? now : 0;
@@ -42,20 +47,21 @@ export function useReading(id?: string) {
         flush();
         start = now;
       }
-      deadline = now + 90000;
+      deadline = now + IDLE_MS;
     }
     function visibility() { if (active()) resume(); else pause(); }
-    const activity = ['pointerdown', 'keydown', 'scroll', 'touchmove', 'focus', 'pageshow'];
-    activity.forEach(e => window.addEventListener(e, resume, { passive: true }));
-    window.addEventListener('blur', pause);
+    const docActivity = ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart', 'touchmove'];
+    const winActivity = ['focus', 'pageshow'];
+    docActivity.forEach(e => document.addEventListener(e, resume, { passive: true, capture: true }));
+    winActivity.forEach(e => window.addEventListener(e, resume, { passive: true }));
     window.addEventListener('pagehide', pause);
     document.addEventListener('visibilitychange', visibility);
     const timer = window.setInterval(() => { if (start) flush(); }, 5000);
     return () => {
       pause();
       clearInterval(timer);
-      activity.forEach(e => window.removeEventListener(e, resume));
-      window.removeEventListener('blur', pause);
+      docActivity.forEach(e => document.removeEventListener(e, resume, { capture: true }));
+      winActivity.forEach(e => window.removeEventListener(e, resume));
       window.removeEventListener('pagehide', pause);
       document.removeEventListener('visibilitychange', visibility);
     };
