@@ -59,3 +59,56 @@
   - 其余 5 篇常规精读文章（`20261229-anthropic-researcher-trust-ban-wave`、`20261229-senior-swe-bench-vague-prompts`、`20261229-singapore-megaspeed-nvidia-h800-charges`、`20261229-arxiv-shadow-principals-agent-liability`、`20261229-microsoft-github-adherebench-process`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=1, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+## 午报（11:00）
+
+本期午报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`硅谷大咖`（1 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）与 `算力风向`（1 篇）五大板块，简讯同步补齐 `大模型头条`、`Agent实战`、`硬核论文`、`硅谷大咖` 与 `算力风向` 高频动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261229-openai-perplexity-speed-limit-blind-spots` · OpenAI 首席科学家提议用「困惑度」给 AI 限速，0.8 红线遭 METR 拆穿三大盲区（置顶头条 · 大模型头条）
+   - [TechCrunch（OpenAI thinks perplexity could help put a speed limit on AI — researchers see some blind spots）](https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/)
+
+2. `20261229-google-gemini-titanium-fairwind-beacon` · 48 小时狂挖逾百个零日漏洞！Google 推出 Gemini Titanium，凭「白名单闸门」严控攻防双刃剑（大模型头条）
+   - [Google 官方博客（Gemini Titanium: frontier cyber defense & Fairwind Beacon）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+   - [The Next Web（Google restricts Gemini Titanium cyber model via Fairwind Beacon）](https://thenextweb.com/news/google-gemini-titanium-cyber-model-fairwind-beacon)
+
+3. `20261229-deepseek-engineer-mind-hn-debate` · GPU 利用率干到 98%+，却在亲手革自己的命！DeepSeek 工程师自述刷屏 HN 引爆开源路线大辩论（硅谷大咖）
+   - [Fred Gao 专栏（Inside the Mind of a DeepSeek Engineer）](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer)
+
+4. `20261229-websitebench-browser-rebuild-gap` · 剥离源码 16 小时复刻全栈网站！WebsiteBench 撕开 Agent 断层，Opus 5.5 仅过 26.1%（Agent实战）
+   - [arXiv:2612.39766（WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?）](https://arxiv.org/abs/2612.39766)
+
+5. `20261229-deepmind-mit-ai-science-empirical` · 百万对话与 18.5 万条 Agent 轨迹揭秘：DeepMind 联手 MIT 用真实数据重估 AI 科研（硬核论文）
+   - [arXiv:2609.28504（AI in Science: Early Insights, v3 Dec 2026）](https://arxiv.org/abs/2609.28504)
+   - [Google 官方博客（AI in Science: Early Insights）](https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/)
+
+6. `20261229-xai-colossus3-arizona-6gw-appeals` · 500 亿美元吞掉全州 20% 电力！xAI 超级集群 Colossus 3 刚过初审就遭连环起诉（算力风向）
+   - [Arizona Daily Star / Tucson.com（Cochise County Colossus 3 data center approval & appeals）](https://tucson.com/news/local/government-politics/article_a58d91f8-6883-43d7-a26c-94437f8a21ca.html)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261229-b-cohere-aleph-alpha-merger` · Cohere完成合并Aleph Alpha，共筑主权AI底座
+   - [Aleph Alpha 官网（Cohere and Aleph Alpha complete transatlantic sovereign AI agreement）](https://aleph-alpha.com/en/news/cohere-agreement-transatlantic-sovereign-ai/)
+2. `20261229-b-dutch-court-meta-ai-glasses-ban` · 荷兰法院紧急禁售Meta智能眼镜，逾期每日罚10万欧
+   - [CNN（Dutch court bans sale of Meta smart glasses over privacy concerns）](https://www.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl)
+3. `20261229-b-claude-code-jan5-feb16-deadlines` · Claude Code发布1月5日与2月16日升级提醒
+   - [Claude 官方更新日志（Claude Code advisor turns off by default）](https://claude.com/changelog/claude-code-advisor-turns-off-by-default)
+4. `20261229-b-nvidia-nemotron-35-decision-8b` · NVIDIA开源8.49B单步概率决策模型Nemotron 3.5
+   - [Hugging Face（nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16）](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16)
+5. `20261229-b-meta-muse-video-2-native-audio` · Meta发布Muse Video 2：支持30秒720p原生音画生成
+   - [The Next Web（Meta Muse Video 2 AI video generation with native audio）](https://thenextweb.com/news/higgsfield-meta-muse-video-2-ai-video-native-audio)
+6. `20261229-b-cadagentbench-mechanical-workflows` · CADAgentBench评测200项工业任务：Argon胜率75%
+   - [arXiv:2612.06015（CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows）](https://arxiv.org/abs/2612.06015)
+7. `20261229-b-agent-failure-taxonomy-2612-10794` · 新论文提出Agent轨迹诊断三指标，定位多步执行故障
+   - [arXiv:2612.10794（When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems）](https://arxiv.org/abs/2612.10794)
+8. `20261229-b-techcrunch-2027-ai-security-patching` · TechCrunch展望2027：AI编程推高漏洞，研发迎恐慌修补潮
+   - [TechCrunch（AI’s gift to workers in 2027 could be more security holes to patch）](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261229-openai-perplexity-speed-limit-blind-spots`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（81KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261229-google-gemini-titanium-fairwind-beacon`、`20261229-deepseek-engineer-mind-hn-debate`、`20261229-websitebench-browser-rebuild-gap`、`20261229-deepmind-mit-ai-science-empirical`、`20261229-xai-colossus3-arizona-6gw-appeals`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
