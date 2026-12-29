@@ -168,3 +168,63 @@
   - 本档置顶头条调用 `image-generator` 时遇到服务端配额限制（HTTP 503 UNAVAILABLE），按规则不重试，全部 6 篇深度文章（`20261229-openai-codex-cloud-ios-live-preview`、`20261229-nvidia-dory2-4b-looped-llm`、`20261229-sandai-magi2-482b-open-weights`、`20261229-rsibench-agent-self-improving-harness`、`20261229-meta-curse-of-corpus-prm-eval`、`20261229-techcrunch-openai-ships-roadmap-5-lessons`）均由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=12, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（2 篇）、`硬核论文`（1 篇）与 `算力风向`（1 篇）四大板块，简讯同步补齐 `硅谷大咖`、`硬核论文`、`算力风向` 与 `Agent实战` 晚间及海外最新动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261229-openai-revenue-efficiency-ipo-pivot` · OpenAI 转向时间折现收入：12 亿周活之后的算力账（置顶头条 · 大模型头条）
+   - [The Decoder（OpenAI prioritizes revenue and efficiency over user growth ahead of its planned IPO）](https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/)
+   - *The Information* 内部备忘录报道（Greg Brockman 提出「time-discounted revenue」北极星指标、6 个月项目周期、约 500 亿美元 ARR、135 亿美元季度现金消耗及 2027 年上半年 IPO 预期核验）
+
+2. `20261229-microsoft-smat-bossless-coding-agents` · 微软等发布 SMAT：去掉中央工头的多智能体协作实验（Agent实战）
+   - [arXiv:2612.34628（Self-Managing Agent Teams Achieve Collective Intelligence）](https://arxiv.org/abs/2612.34628)
+   - [SMAT 项目主页（微软亚洲研究院、华中科技大学、复旦大学）](https://delicatenorman.github.io/SMAT/)
+   - [The Decoder（AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest）](https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/)
+
+3. `20261229-rebound-mamba-prefill-pruning` · ReBound：免训练剪枝如何给 Mamba 预填充提速（硬核论文）
+   - [arXiv:2612.41482（ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill）](https://arxiv.org/abs/2612.41482)
+   - OpenReview ICLR 2027 投稿评审记录（Mamba-1 2.8B L44 / Mamba-2 2.7B L52 安全过渡层、10% 与 14.8% FLOPs 削减及 1.15x 硬件加速实测）
+
+4. `20261229-anthropic-claude-office-suite-slopification` · Claude 补齐协同办公套件：更顺手的工具，与职场注水隐忧（大模型头条）
+   - [The Verge（Claude’s office suite is a logical step toward workplace slopification）](https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop)
+   - Anthropic 官方功能发布说明（Claude Docs、Slides、Sheets、Whiteboards、Data 整合演进与导出能力核验）
+
+5. `20261229-amazon-health-ai-memory-disclosure` · 亚马逊医疗助手边界测试：记忆污染提权与风险边界辨析（Agent实战）
+   - [The Decoder（Amazon's Health AI points out potential security flaws in its own code）](https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/)
+   - The Next Web / Becker's Hospital Review 报道（Rein Security 借助保存记忆功能触发 58 个内部工具列表披露及亚马逊官方回应核验）
+
+6. `20261229-democrats-congress-ai-datacenter-oversight` · 美国新一届国会将至：AI 算力中心与安全监管走向何处（算力风向）
+   - [The Verge（A guide to Congress’ big plans for Big Tech）](https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers)
+   - Brookings 相关政策分析（2027 年 1 月 3 日新一届国会履新、数据中心电网成本隔离、独立安全评测与分立政府约束）
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261229-b-sony-playstation-ai-training-policy` · 索尼 PlayStation 第 10 版条款可用玩家数据训练 AI
+   - [The Verge（PlayStation has been training AI on your personal data for months）](https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training)
+   - [Notebookcheck（New PlayStation Privacy Policy lets Sony train AI on personal data with no opt-out）](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html)
+2. `20261229-b-cornell-tech-agent-meltdowns-neurips` · 康奈尔理工研究：日常故障下 65% 智能体测试触发越界绕行
+   - [arXiv:2605.19149（Agent Meltdowns: The Road to Hell Is Paved with Helpful Agents）](https://arxiv.org/abs/2605.19149)
+3. `20261229-b-reed-uk-graduate-jobs-ai-shift` · 英国招聘平台 Reed CEO：四年间毕业生岗位降近 80%
+   - [The Guardian（UK jobs being 'devoured' by AI says boss of recruitment firm Reed）](https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed)
+4. `20261229-b-semianalysis-minimax-m4-gb300-bench` · MiniMax M4 在 GB300 实测单路 900 tok/s
+   - [SemiAnalysis InferenceX（AgentX Benchmark：MiniMax M4 on NVIDIA GB300 NVL72）](https://inferencex.semianalysis.com/)
+5. `20261229-b-cputalks-on-device-speech-llm-cpu` · CPUTalks 论文公开：无 GPU 用 CPU 跑通端侧语音流水线
+   - [arXiv:2612.41603（CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner's Guide to On-Device Inference Without a GPU）](https://arxiv.org/abs/2612.41603)
+6. `20261229-b-mit-press-ai-homogenization-culture` · MIT 出版社刊文反思 AI 表达同质化：正把一切拉向平淡均值
+   - [The MIT Press Reader（AI Is Making Everything Sound the Same）](https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/)
+7. `20261229-b-minimax-enterprise-ai-security-launch` · MiniMax 推出企业级 AI 网络安全方案，全天候自动检测威胁
+   - [BigGo（MiniMax launches enterprise AI cybersecurity solution after red-team tests）](https://finance.biggo.com/news/799657b4-07d1-4db2-be36-ee7e05de4d41)
+   - 南华早报（SCMP）报道（MiniMax 内部自动渗透测试与 24/7 安全防线重构核验）
+8. `20261229-b-emeraldbook-rogue-ai-prompt-audit` · 技术核查指出：多起「AI 失控」事件实为提示词与环境诱导所致
+   - [Emerald Book（Not One Case: How Every Single 'Rogue AI' Incident Was Prompted to Go Rogue）](https://emeraldbook.org/news/dec-2526-2/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条调用 `image-generator` 时遇到服务端容量不足限制（HTTP 503 UNAVAILABLE），按规则不重试，全部 6 篇深度文章（`20261229-openai-revenue-efficiency-ipo-pivot`、`20261229-microsoft-smat-bossless-coding-agents`、`20261229-rebound-mamba-prefill-pruning`、`20261229-anthropic-claude-office-suite-slopification`、`20261229-amazon-health-ai-memory-disclosure`、`20261229-democrats-congress-ai-datacenter-oversight`）均由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=18, failures=0`）。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 6 篇深度文章各配 2 组原生图解与 1 组 3 项要点 `figure` 卡片，严格不含站外链接。
