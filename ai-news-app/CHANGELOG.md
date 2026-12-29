@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.34 · 2026-12-29 晚报
+
+- 增量合入 2026 年 12 月 29 日晚报（18:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 18 篇深度 + 24 条简讯，零复用近期及今日早午档选题），晚报置顶锁定 **OpenAI 为 Codex Cloud 上线 iPhone 与 iPad 应用实时交互预览**（Plus/Pro/Business 用户可在网页及手机端 ChatGPT 内用自然语言生成并直接「Take over」交互试玩 *Powderline* 等云端 SwiftUI 应用，但真机安装与签名上架仍需 Mac + Xcode）。
+- 深度板块覆盖 `大模型头条`（**NVIDIA** Nemotron Labs 开源 4B 弹性循环架构模型 **`Dory2.0 4B`**，4 轮潜空间循环在 `AIME25` 飙至 **94.6**、`IMO-AnswerBench` 达 **82.8** 反超 35B MoE，且输出 Token 压缩最高 **44%**；**Sand.ai** 开源 **482B/27B** 音画一体 MoE 视频模型 **`MAGI-2`**，单次推理直出 540p/720p 视频与 44.1 kHz 立体声并首日适配 `vLLM-Omni` FP8/NVFP4 与 `SGLang Diffusion`）、`Agent实战`（UBC、牛津、CMU 与 Google 等发布 **`RSIBench`** `arXiv:2612.41450` 评测冻结权重 Agent 自改开源 `Pi` Harness 泛化能力，**Claude Opus 5** 未见测试集泛化涨 **+8.33 pp** 至 **44.75%** 而 **GPT-5.5** 仅 **+0.55 pp** 并在 Science 倒跌 **-8.33 pp**）、`硬核论文`（**Meta AI** 发布《*Curse of Corpus*》`arXiv:2612.29403`，揭露不读文本的哑打分器凭语料来源与位置在混合 AUROC 刷出 **0.9228** 反超 31B 验证器，提出首错受控指标 `$A_{\text{hazard}}$` 打回 **0.50** 随机基准）以及 `硅谷大咖`（*TechCrunch* 汇总 Radical Ventures、Webflow 与 Airbyte 掌门人对 **2027 年 AI 创业者直面 OpenAI/Anthropic 吞噬路线图**的五大生存法则）。
+- 8 条精选 AI 简讯同步速递 **英国金融行为监管局（FCA）** 警示消费者勿向自主 AI 智能体交付网银密码与凭证（汇丰等大行已封禁直连）、**`EvolvingResearch`**（`arXiv:2612.41016`）150 项多轮动态研究基准评测 Kimi K3/GLM-5.3/DeepSeek-V4/Claude Sonnet 5、佐治亚理工与思科 **`The Agent Amendments`**（`arXiv:2612.04609`）修复 `ALE` 环境漏洞助 `Qwen3.8-27B` 暴涨 8.4 个百分点至 **67.4%**、**`Grok Build`**（原 Cursor）开放新版 Agents Window 并新增 macOS 虚拟机与 Android 模拟器、**`Devin Desktop`**（原 Windsurf）更新 `v3.18.13` 推进 Rust 本地引擎提速、**加拿大 16 亿加元扶持 Cohere** 因商业条款保密引发前黑莓联席 CEO 质询、**Mistral AI** 联合 CERN/CNRS/INRIA 成立开放科学团队 **Mistral Discovery**，以及我国首部 **6 章 81 条《人工智能法草案》** 提请全国人大常委会初审。
+- 晚报新增 6 张 `1200×675` 无字专属封面（因 AI 生图服务端 503 配额限制，按规则由 `scripts/generate-covers.py --skip-existing` 统一本地零 Token 生成；`generated=6, skipped=12, failures=0`）与 13 组原生图解，并追加归档至 `EDITORIAL-SOURCES-2026-12-29.md` `## 晚报（18:00）` 小节。
+
 ## 2.1.33 · 2026-12-29 午报
 
 - 增量合入 2026 年 12 月 29 日午报（11:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 12 篇深度 + 16 条简讯，零复用近期及今日早报选题），午报置顶锁定 **OpenAI 首席科学家 Jakub Pachocki 提出「预训练困惑度限速」倡议遭 TechCrunch 与 METR 拆穿三大盲区**（OpenAI 首度披露 GPT-4 约 `0.91` 内部对数困惑度与跌破 `0.8` 临界跃迁节点，但独立评测指出 GPT-4o 与 o1 预训练分数几乎一致，后训练 RL 与测试时计算跃迁、跨厂词表不可比及 Goodhart 指标博弈令该「测速仪」极易沦为纸面红线）。

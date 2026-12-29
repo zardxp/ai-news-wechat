@@ -112,3 +112,59 @@
   - 其余 5 篇常规精读文章（`20261229-google-gemini-titanium-fairwind-beacon`、`20261229-deepseek-engineer-mind-hn-debate`、`20261229-websitebench-browser-rebuild-gap`、`20261229-deepmind-mit-ai-science-empirical`、`20261229-xai-colossus3-arizona-6gw-appeals`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午档已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（3 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）与 `硅谷大咖`（1 篇）四大板块，简讯同步补齐 `Agent实战`、`硬核论文`、`硅谷大咖`、`大模型头条` 与 `算力风向` 高频动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261229-openai-codex-cloud-ios-live-preview` · Mac 真的要被省掉了？OpenAI 上线 Codex Cloud 实时预览：手机聊天框里直接手搓并试玩 iOS 应用！（置顶头条 · 大模型头条）
+   - [OpenAI 官方社区（Build and preview iPhone apps from your iPhone）](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446)
+   - [9to5Mac（OpenAI brings live iPhone and iPad app previews to Codex Cloud）](https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/)
+   - [The Decoder（OpenAI's Codex Cloud brings live previews of iPhone and iPad apps to your browser）](https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/)
+   - [量子位（用iPhone直接开发App，OpenAI新功能把Mac省了）](https://www.qbitai.com/2026/12/520014.html)
+
+2. `20261229-nvidia-dory2-4b-looped-llm` · 4B 小模型在潜空间「连想四遍」，数学竞赛竟反超 35B 对手！NVIDIA 开源循环架构 Dory2.0（大模型头条）
+   - [NVIDIA 研究院（Dory2.0: Scaling Inference Compute with Elastic Latent Recurrence）](https://research.nvidia.com/labs/nemotron/dory2.0/)
+   - [Hugging Face（nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16）](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+
+3. `20261229-sandai-magi2-482b-open-weights` · 4820 亿参数音画一锅出！Sand.ai 开源旗舰视频模型 MAGI-2，首日就打通 80GB 显卡量化生态（大模型头条）
+   - [Hugging Face（sand-ai/MAGI-2）](https://huggingface.co/sand-ai/MAGI-2)
+   - [GitHub（SandAI-org/MAGI-2-preview）](https://github.com/SandAI-org/MAGI-2-preview)
+   - [量子位（视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重）](https://www.qbitai.com/2026/12/520025.html)
+
+4. `20261229-rsibench-agent-self-improving-harness` · 权重完全冻结也能自我进化？RSIBench实测：Opus 5泛化暴涨8.33%，GPT-5.5竟遭遇过拟合翻车！（Agent实战）
+   - [arXiv:2612.41450（RSIBench: Can AI Agents Improve Their Own Harnesses?）](https://arxiv.org/abs/2612.41450)
+
+5. `20261229-meta-curse-of-corpus-prm-eval` · 盲人哑模型0.9228碾压31B验证器！Meta AI论文揭穿推理评测「语料诅咒」漏洞（硬核论文）
+   - [arXiv:2612.29403（Curse of Corpus: Do Models Reason Beyond Counting and Composition?）](https://arxiv.org/abs/2612.29403)
+
+6. `20261229-techcrunch-openai-ships-roadmap-5-lessons` · 一觉醒来路线图被OpenAI直接发布了？2027 AI创业者绝境求生五大铁律！（硅谷大咖）
+   - [TechCrunch（When OpenAI ships your roadmap: 5 lessons for AI founders in 2027）](https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261229-b-uk-fca-ai-agents-bank-warning` · 英国FCA警示勿向AI智能体交网银凭证，汇丰已封禁直连
+   - [英国金融行为监管局 FCA（Using personal AI agents）](https://www.fca.org.uk/consumers/using-personal-ai-agents)
+2. `20261229-b-evolvingresearch-dra-multi-turn` · 多轮基准EvolvingResearch公开：150项任务
+   - [arXiv:2612.41016（EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?）](https://arxiv.org/abs/2612.41016)
+3. `20261229-b-agent-amendments-ale-audit` · ALE长程基准纠偏：Qwen3.8-27B涨8.4分
+   - [arXiv:2612.04609（The Agent Amendments: Repairing exams for trustworthy evaluation）](https://arxiv.org/abs/2612.04609)
+4. `20261229-b-grok-build-cursor-rebrand` · Cursor更名Grok Build：新增macOS沙盒
+   - [Grok 官方博客（Cursor is now Grok Build）](https://grok.com/news/cursor-is-now-grok-build)
+5. `20261229-b-devin-desktop-v318-rust` · Devin Desktop更新v3.18.13：Rust提速
+   - [Devin 官方更新日志（Devin Desktop Changelog）](https://docs.devin.ai/desktop/changelog)
+6. `20261229-b-cohere-canada-16b-scrutiny` · 加拿大16亿加元扶持Cohere引质询，前黑莓联席CEO质疑条款保密
+   - [Global News（Canada Cohere investment concerns）](https://globalnews.ca/news/12207628/canada-cohere-investment-concerns/)
+7. `20261229-b-mistral-discovery-hydrodynamics` · Mistral建科研团队Discovery，联手CERN开源
+   - [AlphaSignal（Mistral Discovery & Mistral 5 Flash open-science hydrodynamics）](https://alphasignal.ai/news/mistral-s-mistral-5-flash-beats-claude-on-math-olympiad-for-under-1)
+8. `20261229-b-china-npc-ai-bill-first-reading` · 我国首部《人工智能法草案》提请初审，共6章81条拟建分级监管
+   - [中国政府网英文版（China's top legislature reviews draft AI law）](https://english.www.gov.cn/news/202612/29/content_WS6b3349cac6d00ca5f9a0f24b.html)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条调用 `image-generator` 时遇到服务端配额限制（HTTP 503 UNAVAILABLE），按规则不重试，全部 6 篇深度文章（`20261229-openai-codex-cloud-ios-live-preview`、`20261229-nvidia-dory2-4b-looped-llm`、`20261229-sandai-magi2-482b-open-weights`、`20261229-rsibench-agent-self-improving-harness`、`20261229-meta-curse-of-corpus-prm-eval`、`20261229-techcrunch-openai-ships-roadmap-5-lessons`）均由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=6, skipped=12, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配 3 组原生图解，5 篇常规精读各配 2 组原生图解，严格不含站外链接。

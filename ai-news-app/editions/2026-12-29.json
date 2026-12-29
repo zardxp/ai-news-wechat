@@ -1,7 +1,795 @@
 {
   "edition": "2026-12-29",
-  "generated_at": "2026-12-29T11:05:00+08:00",
+  "generated_at": "2026-12-29T18:06:00+08:00",
   "articles": [
+    {
+      "id": "20261229-openai-codex-cloud-ios-live-preview",
+      "title": "Mac 真的要被省掉了？OpenAI 上线 Codex Cloud 实时预览：手机聊天框里直接手搓并试玩 iOS 应用！",
+      "summary": "OpenAI 为 Codex Cloud 上线 iPhone 与 iPad 应用实时预览，Plus、Pro 及 Business 用户无需 Mac 即可边聊边改代码并点击试玩；但云端仅运行 SwiftUI 子集，真机打包签名仍离不开 Mac。",
+      "category": "大模型头条",
+      "published_at": "2026-12-29T18:07:00+08:00",
+      "is_top": true,
+      "tags": [
+        "OpenAI",
+        "Codex Cloud",
+        "iOS开发"
+      ],
+      "cover": "/covers/articles/20261229-openai-codex-cloud-ios-live-preview.webp",
+      "cover_caption": "Codex Cloud 将可交互的 iOS 应用实时预览直接嵌入网页端与手机端对话流",
+      "sections": [
+        {
+          "heading": "告别本地 Xcode 苦等？对话旁直接点开可玩 App",
+          "paragraphs": [
+            "过去想从零跑通一个 iOS 或 iPadOS 原型，开发者的起点几乎毫无悬念地绑死在 **Mac 电脑与 Xcode 本地编译环境** 上。哪怕只是调整一个按钮坐标，也得经历配置工程、等待编译和拉起模拟器的繁琐链路，把大量非桌面端创意挡在了门外。",
+            "12 月 28 日晚间至 29 日，OpenAI 正式打破这一硬件前置条件，为 **Codex Cloud** 上线「iPhone 与 iPad 应用实时交互预览」能力。这项更新同步覆盖网页端与 **ChatGPT iOS 移动客户端**，面向 ChatGPT Plus、Pro 与 Business 订阅用户全面开放。",
+            "与此前只能输出静态代码块或界面截图的编程助手截然不同，开发者现在只需在聊天窗口用自然语言提出修改要求，Codex 便会在 **云端虚拟机** 中自动修改 SwiftUI 代码。数秒之后，对话旁就会实时渲染出可点击交互的 App 视图，让应用原型第一次真正「活」在聊天框里。"
+          ],
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Codex Cloud iOS 实时预览交互闭环",
+              "subtitle": "网页端与 ChatGPT iOS 端同步支持",
+              "caption": "基于 OpenAI 官方发布说明整理的云端 SwiftUI 实时预览工作流",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "自然语言提需求",
+                  "detail": "在网页或 ChatGPT iOS 客户端输入功能修改或界面调整指令"
+                },
+                {
+                  "step": "02",
+                  "title": "云端改写 SwiftUI",
+                  "detail": "Codex 在云端虚拟机自动定位源码并修改 SwiftUI 视图逻辑"
+                },
+                {
+                  "step": "03",
+                  "title": "对话旁实时渲染",
+                  "detail": "聊天窗口旁即时刷新出可点击交互的 iPhone/iPad 应用画面"
+                },
+                {
+                  "step": "04",
+                  "title": "接管试玩再微调",
+                  "detail": "点击「Take over」直接操作验证手感，不满意继续口头指挥重绘"
+                }
+              ]
+            }
+          ],
+          "callout": "当可交互预览直接贴着对话气泡生长出来，移动端应用开发第一次摆脱了随身携带电脑与本地编译器的物理束缚。"
+        },
+        {
+          "heading": "实测 Powderline：一句话改代码，拇指原地试跳",
+          "paragraphs": [
+            "为了展示这种「零本地环境」的工作流，OpenAI 官方用一款名为 **Powderline** 的滑雪游戏进行了现场演示。用户在 iPhone 端打开 ChatGPT 应用，只需输入一句极其口语化的指令：`Add backflips to my iOS game`，整个修改与验证流程随即在掌心启动。",
+            "接到指令后，Codex 在后台定位并改写游戏源码 `Tricks.swift`，自动为滑雪角色补齐后空翻动作逻辑，并在界面上新增一个「Flip」触发按钮。画面刷新后，用户点击界面的 **「Take over」** 控制权接管按钮，就能直接操控屏幕里的滑雪者完成跳跃、翻滚与实时计分。",
+            "更具颠覆性的体验出现在试玩之后的微调环节。用户单手测试时一旦觉得新增按钮位置别扭，无需切换窗口或翻找布局参数，只需继续在对话里发出 **口头指令**，要求把按钮挪到拇指更顺手的区域，云端视图便会立刻重绘并呈现调整后的最新布局供下一轮试玩。",
+            "OpenAI 总裁 **Greg Brockman** 也亲自下场转发背书，晒出自己借助这一实时预览功能首次亲手做出 iOS 应用的经历。对于产品经理、独立设计师或灵感突发的程序员而言，过去只存在于通勤路上的碎片构想，如今在手机上就能顺手推演成 **可点击的交互原型**。"
+          ],
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Codex Cloud 实时预览核心能力矩阵",
+              "subtitle": "面向订阅用户全面开放",
+              "caption": "汇总自 OpenAI 社区公告与 9to5Mac 实测梳理",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "3 类订阅",
+                  "label": "开放用户范围",
+                  "note": "ChatGPT Plus、Pro 与 Business 订阅用户可用"
+                },
+                {
+                  "value": "2 大入口",
+                  "label": "全端交互覆盖",
+                  "note": "桌面网页端与 ChatGPT iOS 移动客户端同步上线"
+                },
+                {
+                  "value": "Take over",
+                  "label": "无缝接管模式",
+                  "note": "对话旁即时渲染视图并支持手动点击试玩与连续调优"
+                }
+              ]
+            }
+          ],
+          "callout": "从敲下指令到拇指直接测试手感的交互延迟被压缩进同一屏，「写代码」与「用产品」的界面边界正在迅速消融。"
+        },
+        {
+          "heading": "狂欢背后的冷思考：为什么 Mac 依然拆不掉？",
+          "paragraphs": [
+            "在社区热议「以后是不是再也不用买 Mac 写 iOS 应用」之际，这项新能力的实测边界也迅速浮出水面。OpenAI 云端托管虚拟机里跑通的并非完整无缺的苹果系统运行时，而仅仅是 **Apple SwiftUI 的一个子集**，主要服务于轻量化界面逻辑与即时交互验证。",
+            "更关键的限制落在分发与真机安装环节：即便你在 Codex Cloud 里生成了私有预览链接并分享给团队成员，打开链接也 **绝对不会** 将原生应用直接安装到任何一台实体 iPhone 上。云端画布充其量是一块高保真沙盒画板，而非绕过苹果生态分发体系的侧载通道。",
+            "一旦项目跨过早期原型验证、真正走向产品化交付，包括完整编译二进制安装包、执行 **代码签名（code-signing）**，以及通过 Apple 开发者账号部署真机测试或提交 App Store 审核，开发者依然绕不开一台实体 Mac 与完整的 **Xcode** 工具链。"
+          ],
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "云端实时预览与本地 Mac + Xcode 工程边界对比",
+              "subtitle": "快速原型验证 vs 正式真机交付",
+              "caption": "依据 OpenAI 官方说明与苹果开发流程梳理两者适用阶段",
+              "after_paragraph": 2,
+              "left": {
+                "title": "Codex Cloud 实时预览",
+                "badge": "云端沙盒",
+                "points": [
+                  "依赖 OpenAI 托管虚拟机运行 Apple SwiftUI 子集",
+                  "支持在网页端与 ChatGPT iOS 端随时修改并点击 Take over 试玩",
+                  "私有预览链接仅限云端查看，无法把应用直接安装到实体 iPhone"
+                ]
+              },
+              "right": {
+                "title": "Mac + Xcode 完整链路",
+                "badge": "正式交付",
+                "points": [
+                  "支持完整 iOS/iPadOS 原生框架编译与底层系统特性调用",
+                  "可完成本地二进制打包与开发者证书代码签名（code-signing）",
+                  "通过 Apple 开发者账号安装至真机测试并提交 App Store 上架"
+                ]
+              }
+            }
+          ],
+          "callout": "OpenAI 把创意验证的门槛降到了零，但苹果生态的签名、编译与上架终局权，依然牢牢攥在本地 Xcode 手里。"
+        },
+        {
+          "heading": "云端沙盒重塑原型流，IDE 战争驶入「随时可玩」时代",
+          "paragraphs": [
+            "尽管无法一举取代桌面端工程环境，Codex Cloud 此次把可交互端侧预览直接塞进移动端聊天框，依然精准击中了 **创意验证与需求对齐** 的最大痛点。在代码仓库与需求文档之间，实时可点的界面远比千行解释文字更能统一团队认知。",
+            "对前端、客户端和全栈团队而言，未来的工作分工正出现清晰裂变：通勤与会议间隙用手机和网页版 Codex 快速推演交互与视觉手感，回到工位后再将成熟的 **SwiftUI 源码** 接入本地 Mac 进行深度性能调优、原生框架调用与签名打包。",
+            "当编程 Agent 不再满足于在文本框里吐出补丁，而是自带可托管、可接管、可即时把玩的云端沙盒，AI 编码工具的竞争焦点已经从「谁的代码补全更准」全面转向 **「谁能把运行结果最快交到用户指尖」**。"
+          ],
+          "callout": "真正的效率革命未必是彻底消灭某台硬件，而是把最耗神的冷启动与环境搭建，提前折叠进每一次随手对话里。"
+        }
+      ],
+      "figure": {
+        "title": "Codex Cloud iOS 实时预览三项关键边界",
+        "items": [
+          {
+            "label": "开放范围",
+            "text": "覆盖网页端与 ChatGPT iOS 客户端，面向 Plus、Pro 与 Business 订阅用户开放"
+          },
+          {
+            "label": "交互方式",
+            "text": "基于云端 SwiftUI 子集实时渲染，点击「Take over」即可手动试玩并口头调优"
+          },
+          {
+            "label": "真机门槛",
+            "text": "私有预览链接不能安装到实体 iPhone，二进制编译、代码签名与上架仍需 Mac 与 Xcode"
+          }
+        ]
+      },
+      "sources": [
+        "OpenAI 官方社区",
+        "9to5Mac"
+      ]
+    },
+    {
+      "id": "20261229-nvidia-dory2-4b-looped-llm",
+      "title": "4B 小模型在潜空间「连想四遍」，数学竞赛竟反超 35B 对手！NVIDIA 开源循环架构 Dory2.0",
+      "summary": "NVIDIA Nemotron Labs 开源 4B 参数弹性循环模型 Dory2.0 4B，通过将 24 层共享块循环 1 至 4 轮，把 AIME25 推高至 94.6、反超 Qwen3.6 35B-A3B，并将显式输出最多压缩 44%。",
+      "category": "大模型头条",
+      "published_at": "2026-12-29T18:06:00+08:00",
+      "is_top": false,
+      "tags": [
+        "NVIDIA",
+        "Dory2.0",
+        "循环架构"
+      ],
+      "cover": "/covers/articles/20261229-nvidia-dory2-4b-looped-llm.webp",
+      "cover_caption": "Dory2.0 4B 通过动态调节潜空间循环次数，以 40 亿参数换取跨量级推理跃迁",
+      "sections": [
+        {
+          "heading": "参数死守 4B，却能把 24 层大脑反复循环四遍",
+          "paragraphs": [
+            "小模型性能的天花板，是否只能靠无止境堆大物理参数量来打破？12 月下旬，NVIDIA **Nemotron Labs** 给出了一个截然不同的架构答案——正式开源仅 **40 亿参数（4B）** 的弹性潜空间循环语言模型 `Dory2.0 4B`，把计算深度动态伸缩搬进了模型内部。",
+            "在结构上，`Dory2.0 4B` 放弃了传统单向直通式深层堆叠，转而采用「14 层输入块 + **24 层共享循环块** + 14 层输出块」的混合设计，融合标准注意力层与 Gated DeltaProduct（GDP）层，并原生支持高达 **256K** 的超长上下文窗口。",
+            "它最核心的机关在于推理期可随时调节的循环次数 `K`（支持 1 至 4 轮，官方推荐默认 `K=2` 以兼顾速度与精度）。同一个权重文件无需重训，面对简单问答跑一轮即走，遇到高难推演则在 **潜空间** 里反复迭代，用推理计算换取深度思考。"
+          ],
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Dory2.0 4B「14+24+14」弹性潜空间循环机制",
+              "subtitle": "单权重 4B 参数支持 K=1 至 4 动态调度",
+              "caption": "依据 NVIDIA Nemotron Labs 架构说明绘制的模型内部计算流",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "14 层输入块编码",
+                  "detail": "融合注意力层与 GDP 层接收长序列输入，支持最高 256K 上下文"
+                },
+                {
+                  "step": "02",
+                  "title": "24 层共享块循环",
+                  "detail": "按请求动态循环 K=1 至 4 轮（默认推荐 K=2），在潜空间完成多步推理"
+                },
+                {
+                  "step": "03",
+                  "title": "14 层输出块解码",
+                  "detail": "将隐状态收敛为精简显式表达，高循环下输出 Token 最多压缩 44%"
+                },
+                {
+                  "step": "04",
+                  "title": "自投机与缓存加速",
+                  "detail": "支持 1 轮快速起草、高轮验证的自投机解码与末轮 KV 缓存优化"
+                }
+              ]
+            }
+          ],
+          "callout": "参数量依然只有 4B 的显存身段，思考深度却能按单次请求难度实时「加钟」，小模型第一次拥有了弹性脑容量。"
+        },
+        {
+          "heading": "AIME25 狂飙至 94.6 反超 35B，工程代码却显露边界",
+          "paragraphs": [
+            "这种潜空间循环究竟能换来多大幅度的能力跃迁？根据 NVIDIA **NeMo Evaluator SDK** 与 NeMo Gym 的单次评测结果，当开发者将循环次数从 `K=1` 拉满至 `K=4` 时，模型在多项高难度基准测试中展现出惊人的 **非线性爆发力**。",
+            "在竞赛数学基准 AIME25 上，得分从 1 轮的 74.8 一路飙升至 4 轮的 **94.6**，直接反超总参数量接近 9 倍的 **Qwen3.6 35B-A3B**（92.0）；在 IMO-AnswerBench 上同样从 59.2 跳涨至 82.8，压过对手的 80.4。",
+            "但在更考验长链路工程修补与多文件上下文感知的 **SWE-bench Verified** 上，尽管循环 4 轮把成绩从 47.1 拉高到 **65.5**，仍略低于 Qwen3.6 35B-A3B 的 69.9。这表明循环计算极擅深挖逻辑推演，却尚不能完全替代大参数对广博工程知识的记忆容量。"
+          ],
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "Dory2.0 4B（K=1 vs K=4）与 Qwen3.6 35B-A3B 实测对比",
+              "subtitle": "NeMo Evaluator SDK / NeMo Gym 单次评测",
+              "caption": "循环次数提升大幅推高数学与代码得分，数学两项反超 35B-A3B，工程代码仍差 4.4 分",
+              "after_paragraph": 2,
+              "bars": [
+                {
+                  "label": "AIME25 · Dory2.0 4B (K=1)",
+                  "value": 74.8,
+                  "display": "74.8"
+                },
+                {
+                  "label": "AIME25 · Dory2.0 4B (K=4)",
+                  "value": 94.6,
+                  "display": "94.6",
+                  "note": "反超约 9 倍总参数的 Qwen3.6 35B-A3B（92.0）"
+                },
+                {
+                  "label": "IMO-AnswerBench · Dory2.0 4B (K=4)",
+                  "value": 82.8,
+                  "display": "82.8",
+                  "note": "由 K=1 的 59.2 跳涨 23.6 分，高于 Qwen3.6 35B-A3B（80.4）"
+                },
+                {
+                  "label": "SWE-bench Verified · Dory2.0 4B (K=1)",
+                  "value": 47.1,
+                  "display": "47.1"
+                },
+                {
+                  "label": "SWE-bench Verified · Dory2.0 4B (K=4)",
+                  "value": 65.5,
+                  "display": "65.5",
+                  "note": "显著提升 18.4 分，但仍略低于 Qwen3.6 35B-A3B（69.9）"
+                },
+                {
+                  "label": "SWE-bench Verified · Qwen3.6 35B-A3B",
+                  "value": 69.9,
+                  "display": "69.9"
+                }
+              ]
+            }
+          ],
+          "callout": "94.6 分反超 9 倍体量对手证明了循环推理的含金量，而 SWE-bench 的 4.4 分差距也冷静标出了小参数记忆库的物理上限。"
+        },
+        {
+          "heading": "输出少写 44% 废话，全格式开源直指端云部署",
+          "paragraphs": [
+            "更让推理成本敏感型团队惊喜的是，循环思考不仅抬高了正确率上限，还大幅砍掉了冗长的显式推理链。由于大量试错与逻辑推演已在隐式状态中消化完毕，`Dory2.0 4B` 在高循环设置下能把最终 **显式输出 Token 长度最多压缩 44%**，省下可观的解码耗时。",
+            "为了防止浅层循环学不会高阶策略，NVIDIA 在训练阶段引入了 **深度蒸馏技术**，让深层配置主动指导浅层表征对齐。在此基础上，模型原生支持「**自投机解码**」——用 1 轮快速起草、高轮批量验证，并搭配末轮 KV 缓存优化进一步压榨吞吐。",
+            "目前，该模型已基于 **OpenMDW 许可协议** 在 Hugging Face 开源，提供 `NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16`、面向 Blackwell 的 `NVFP4` 与本地 `GGUF` 全套格式，并打通 `llama.cpp` 与 `vLLM`。"
+          ],
+          "callout": "把「想清楚再说」写进隐状态循环，省下来的不仅是 44% 的输出 Token，更是端侧 AI 落地的真金白银。"
+        }
+      ],
+      "figure": {
+        "title": "Dory2.0 4B 弹性循环架构三大核心指标",
+        "items": [
+          {
+            "label": "架构配比",
+            "text": "14 层输入 + 24 层共享循环（K=1 至 4，推荐 K=2）+ 14 层输出，支持 256K 上下文"
+          },
+          {
+            "label": "越级跑分",
+            "text": "K=4 时 AIME25 达 94.6、IMO-AnswerBench 达 82.8，双双超越 Qwen3.6 35B-A3B"
+          },
+          {
+            "label": "推理效率",
+            "text": "显式输出 Token 最多压缩 44%，支持自投机解码与 llama.cpp / vLLM 全格式部署"
+          }
+        ]
+      },
+      "sources": [
+        "NVIDIA 研究院",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "20261229-sandai-magi2-482b-open-weights",
+      "title": "4820 亿参数音画一锅出！Sand.ai 开源旗舰视频模型 MAGI-2，首日就打通 80GB 显卡量化生态",
+      "summary": "Sand.ai 正式开源 482B 总参数、27B–28B 激活的 MoE 音画生成底座 MAGI-2，单次推理即可同步输出 720p 视频与 44.1kHz 立体声；vLLM-Omni 等首日适配量化，但商用评估仍需书面授权。",
+      "category": "大模型头条",
+      "published_at": "2026-12-29T18:05:00+08:00",
+      "is_top": false,
+      "tags": [
+        "Sand.ai",
+        "MAGI-2",
+        "开源视频模型"
+      ],
+      "cover": "/covers/articles/20261229-sandai-magi2-482b-open-weights.webp",
+      "cover_caption": "MAGI-2 采用 482B MoE 扩散 Transformer，在单次统一时间轴内同步生成画面与立体声",
+      "sections": [
+        {
+          "heading": "482B MoE 统一时间轴：画面与 44.1kHz 立体声一次成型",
+          "paragraphs": [
+            "过去开源视频模型往往逃不开「先出哑巴画面、再外挂配音或逐帧超分」的割裂流水线，音画口型与环境声效总是差了半拍。12 月 28 至 29 日，AI 视频创业公司 **Sand.ai** 正式开源旗舰底座 **`MAGI-2`** 的完整权重与推理代码，剑指原生音画同轨生成。",
+            "在底座规格上，`MAGI-2` 祭出了极为激进的混合专家（MoE）扩散 Transformer 架构：总参数量高达 **4820 亿（482B）**，单 Token 仅激活约 **270 亿–280 亿（27B–28B）**参数，全网由 40 层、6144 隐藏维度构成，每层配置 256 个专家并每次激活其中 8 个。",
+            "围绕这条统一时间轴，Sand.ai 选用 **`Qwen3.5-27B`** 作文本编码器，联动 `Wan2.2 VAE`、`EAR_VAE` 与 `MAGI-2-TurboVAED` 加速解码器，单次推理即可同步生成 **540p / 720p 视频与 44.1 kHz 立体声**，覆盖文生、图生与参考图生视频。"
+          ],
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "MAGI-2 音画联合生成底座核心规格",
+              "subtitle": "MoE 扩散 Transformer + 原生音画同轨",
+              "caption": "整理自 Hugging Face（sand-ai/MAGI-2）与 GitHub 开源仓库技术参数",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "482B",
+                  "label": "MoE 总参数量",
+                  "note": "40 层架构、6144 隐藏维度，每层 256 个专家"
+                },
+                {
+                  "value": "27B–28B",
+                  "label": "单 Token 激活参数",
+                  "note": "每次动态激活 8 个专家，兼顾稀疏容量与推理开销"
+                },
+                {
+                  "value": "Qwen3.5-27B",
+                  "label": "文本编码器",
+                  "note": "联动 Wan2.2 VAE、EAR_VAE 与 TurboVAED 加速解码"
+                },
+                {
+                  "value": "720p + 44.1kHz",
+                  "label": "单次同步音画规格",
+                  "note": "统一时间轴生成 540p/720p 视频与立体声音频"
+                }
+              ]
+            }
+          ],
+          "callout": "用 Qwen3.5-27B 吃透语义，再靠 482B 稀疏专家把声波与像素焊死在同一条时间轴上，视频生成终于不再是「默片拼配音」。"
+        },
+        {
+          "heading": "965GB 巨兽怎么跑？Day-0 生态把门槛拉回 80GB 集群",
+          "paragraphs": [
+            "如此庞大的 MoE 架构，在原生精度下对硬件的胃口堪称巨兽级。Hugging Face 仓库 `sand-ai/MAGI-2` 公布的原生 `bf16` 权重体积达到约 **965 GB**，若想实现全量无损加载，至少需要 **8 张约 240GB 显存的企业级 GPU** 才能勉强兜住。",
+            "所幸这头算力巨兽并未把中小研发团队完全挡在门外。就在权重公开的 **Day-0** 首日，主流推理引擎 **`vLLM-Omni`** 便火速跟进，不仅提供官方 Docker 镜像，还直接内置 FP8 与 NVFP4 量化方案以及逐层显存卸载策略，大幅压缩单卡显存峰值。",
+            "与此同时，**`SGLang Diffusion`** 也同步上线了对 `MAGI-2` 的并行推理支持，配合 GitHub 仓库 `SandAI-org/MAGI-2-preview` 的官方推理管线，原本高不可攀的近 TB 级模型迅速拥有了在 **80GB 级别显卡集群** 上开箱试跑的工程可行性。"
+          ],
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "MAGI-2 原生全量加载 vs Day-0 量化加速方案",
+              "subtitle": "近 TB 级权重体积的硬件门槛拆解",
+              "caption": "基于官方 bf16 权重规格与 vLLM-Omni / SGLang Diffusion 首日适配方案整理",
+              "after_paragraph": 2,
+              "left": {
+                "title": "原生 bf16 无损部署",
+                "badge": "全量精度",
+                "points": [
+                  "bf16 完整权重体积约 965 GB，对显存带宽要求极高",
+                  "全量无损加载需配备 8 张约 240GB 显存的企业级 GPU",
+                  "适合头部研究机构与超大规模集群进行基准复现"
+                ]
+              },
+              "right": {
+                "title": "Day-0 量化与并行生态",
+                "badge": "80GB 友好",
+                "points": [
+                  "vLLM-Omni 首日支持 FP8 与 NVFP4 量化及逐层显存卸载",
+                  "提供开箱即用的官方 Docker 镜像降低环境配置成本",
+                  "SGLang Diffusion 同步提供并行推理，显著拉低 80GB 集群试跑门槛"
+                ]
+              }
+            }
+          ],
+          "callout": "开源模型的真竞争力早已不止于权重有多大，更在于发布首日有多少推理框架愿意替它把显存门槛砍半。"
+        },
+        {
+          "heading": "开源不等于免费商用：连内部评估都必须先拿书面授权",
+          "paragraphs": [
+            "在技术参数与 Day-0 生态双双拉满的同时，社区团队在动手拉取权重前，必须先看清 `MAGI-2` 头顶悬着的协议红线。该模型并未选用宽松的 Apache 2.0 或 MIT，而是采用了自定义条款 **`MAGI Model Community License Agreement v1.0`**。",
+            "根据该协议规定，个人开发者、学术机构以及非营利研究组织可以免费获取并使用模型权重开展非商业研究。但一旦主体变成 **商业机构**，即便是仅仅在公司内部服务器上进行技术选型或 **内部评估测试**，也必须另行与官方签署书面商业授权协议。",
+            "这种 **「研究完全开放、商用评估严控」** 的分级授权模式，正在成为头部创业公司开源重型多模态底座的新常态：既能借全球开源社区迅速打响技术声量、吸引推理框架共建适配，又能为未来的企业级算力授权与 **商业化变现** 守住防线。"
+          ],
+          "callout": "模型代码和 965GB 权重都已摆上开源货架，但企业技术团队按下下载键前，法务审批最好先跑在 GPU 前头。"
+        }
+      ],
+      "figure": {
+        "title": "Sand.ai MAGI-2 开源架构与落地三要点",
+        "items": [
+          {
+            "label": "音画同构",
+            "text": "482B MoE（激活 27B–28B）配 Qwen3.5-27B，单次推理输出 540p/720p 与 44.1kHz 立体声"
+          },
+          {
+            "label": "首日适配",
+            "text": "原生 bf16 约 965GB 需 8×240GB 显存，vLLM-Omni 与 SGLang Diffusion 首日支持降槛"
+          },
+          {
+            "label": "授权边界",
+            "text": "个人与学术免费，商业机构哪怕用于内部评估也须另行签署书面商业授权"
+          }
+        ]
+      },
+      "sources": [
+        "Hugging Face",
+        "量子位"
+      ]
+    },
+    {
+      "id": "20261229-rsibench-agent-self-improving-harness",
+      "title": "权重完全冻结也能自我进化？RSIBench实测：Opus 5泛化暴涨8.33%，GPT-5.5竟遭遇过拟合翻车！",
+      "summary": "UBC、牛津、CMU 与 Google 联合发布 `RSIBench`，检验大模型在权重冻结下能否自改外部框架实现递归自改进。实测 **Claude Opus 5** 未见测试集飙升 **+8.33 个百分点**，GPT-5.5 仅涨 +0.55 并在科学测试集反跌 -8.33。",
+      "category": "Agent实战",
+      "published_at": "2026-12-29T18:04:00+08:00",
+      "is_top": false,
+      "tags": [
+        "RSIBench",
+        "Claude Opus 5",
+        "递归自改进"
+      ],
+      "cover": "/covers/articles/20261229-rsibench-agent-self-improving-harness.webp",
+      "cover_caption": "RSIBench 在模型权重完全冻结前提下检验 Agent 自我改写外部执行框架的真实泛化能力",
+      "sections": [
+        {
+          "heading": "不改权重改框架，RSIBench拷问真·递归自改进",
+          "paragraphs": [
+            "12 月下旬，UBC、滑铁卢大学、哥伦比亚大学、牛津大学、CMU 及 Google 联合团队发布论文 `arXiv:2612.41450`。研究直指 `RSIBench` 核心命题：当**模型权重完全冻结**时，智能体能否仅靠修改外部「Agent Harness」实现**递归自改进（RSI）**？",
+            "所谓 Agent Harness，涵盖工具运行时、提示词模板、上下文管理与代码执行回路。团队基于开源 `Pi` Harness 搭建试验场，让 **7 款前沿模型**在四大领域共 **100 项任务**上展开自进化实战，覆盖软件工程 `DeepSWE` 与科学发现 `ScienceAgentBench` 等。",
+            "除上述两项赛道外，基准还纳入终端操作 `Terminal-Bench 2.1` 与环境学习 `EdgeBench`。每轮运行后，智能体复盘成败轨迹并提交 Harness 代码补丁，**只有训练集提分的补丁才能保留**，最终统一放入**未见保留测试集**核算真实泛化增益。"
+          ],
+          "callout": "决定智能体能否自主进化的，不只是参数规模，更是大模型能否在冻结权重下精准重构自己的执行回路。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "RSIBench 递归自改进（RSI）闭环验证流程",
+              "caption": "只有通过训练集严苛筛选的补丁才能保留，最终统一在未见保留测试集检验真实泛化增益。",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "基准执行",
+                  "detail": "7 款前沿模型基于开源 Pi Harness 运行涵盖 100 项任务的四大领域评测。"
+                },
+                {
+                  "step": "02",
+                  "title": "轨迹诊断",
+                  "detail": "智能体分析上一轮成功与失败的执行轨迹，定位工具调用或上下文管理瓶颈。"
+                },
+                {
+                  "step": "03",
+                  "title": "补丁准入",
+                  "detail": "提交 Harness 代码修改方案，仅当在训练集取得提分时才会保留进入下一轮。"
+                },
+                {
+                  "step": "04",
+                  "title": "盲测验真",
+                  "detail": "在完全未见过的保留测试集上核算真实泛化增益（RSI Lift），剔除伪进步。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Opus 5全线正迁移8.33%，GPT-5.5撞上过拟合陷阱",
+          "paragraphs": [
+            "盲测结果揭晓后，两大头部模型拉开了刺眼鸿沟。**Claude Opus 5** 在未见测试集上交出 **+8.33 个百分点**的总体泛化涨幅，平均成功率由 36.4% 拉升至 44.75%。更难得的是，它在四大评测领域实现全线正迁移，没有任何赛道拖后腿。",
+            "分项战绩显示，Claude Opus 5 在软件工程 `DeepSWE` 猛涨 **+12.50 个百分点**至 **79.17%**，在科学发现 `ScienceAgentBench` 也跃升 +11.11 个百分点至 33.33%，展现出跨代码与科研场景的真实框架泛化力。",
+            "与此同时，Claude Opus 5 在终端操作 `Terminal-Bench 2.1` 提升 **+8.89 个百分点**至 42.22%，在环境学习 `EdgeBench` 也稳步增加 **+3.32 个百分点**至 38.05%，四大垂直方向全部跑出扎实的增量收益。",
+            "形成剧烈反差的则是 **GPT-5.5**，其总体泛化增益仅录得微弱的 +0.55 个百分点。深入轨迹发现，它在训练集拼命特化科学题型规则，结果切换到未见 Science 测试集后反而暴跌 **-8.33 个百分点**，彻底撞上「规则过拟合」陷阱。"
+          ],
+          "callout": "训练集刷高分只是幻觉，未见测试集才是一面照出「真泛化」还是「硬编码作弊」的照妖镜。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Claude Opus 5 vs GPT-5.5 未见测试集泛化对比",
+              "caption": "同场改写 Pi Harness 后，Claude Opus 5 实现跨领域全线正迁移，GPT-5.5 则在科学测试集严重倒退。",
+              "after_paragraph": 3,
+              "left": {
+                "title": "Claude Opus 5",
+                "badge": "全线正迁移",
+                "points": [
+                  "总体泛化涨 +8.33 pp（由 36.4% 升至 44.75%）",
+                  "DeepSWE 涨 +12.50 pp 达 79.17%",
+                  "ScienceAgentBench 涨 +11.11 pp 达 33.33%",
+                  "Terminal-Bench 2.1 涨 +8.89 pp，EdgeBench 涨 +3.32 pp"
+                ]
+              },
+              "right": {
+                "title": "GPT-5.5",
+                "badge": "规则过拟合",
+                "points": [
+                  "未见测试集总体泛化增益仅 +0.55 pp",
+                  "在训练集高频打补丁特化科学题目规则",
+                  "未见 Science 测试集得分反跌 -8.33 pp",
+                  "暴露训练集提分掩盖真实泛化衰退的风险"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "改控制流才管用！30轮实验打破无限复利幻想",
+          "paragraphs": [
+            "究竟哪种自修补丁才能带来跨任务迁移？联合团队归因后发现，带来真实泛化跃升的修改几乎全部来自**实质性的执行控制流代码改动**——例如重写工具运行时与代码执行回路；相比之下，单纯停留在表层提示词微调的改动极难转化成稳定收益。",
+            "论文同时给盲目乐观者泼了一盆冷水：即便把自主迭代周期一口气拉长到 **30 轮**，前沿智能体也很快撞上**「早期平台期」**，后续轮次不再产生有效改进。这直接打破了靠自改外部框架实现「无限复利自我进化」的盲目幻想。"
+          ],
+          "callout": "表层改提示词换不来真正进化，而即便改写执行控制流，目前的自主迭代也很快在早期触顶。"
+        }
+      ],
+      "figure": {
+        "title": "RSIBench 递归自改进评测核心结论",
+        "items": [
+          {
+            "label": "泛化标杆",
+            "text": "Claude Opus 5 未见测试集均分涨 +8.33 pp 至 44.75%，四大领域全线正迁移"
+          },
+          {
+            "label": "过拟合警报",
+            "text": "GPT-5.5 总体仅涨 +0.55 pp，在未见科学测试集上反向暴跌 -8.33 pp"
+          },
+          {
+            "label": "演化天花板",
+            "text": "有效进步源于执行控制流代码改动，但 30 轮迭代仍明显受困于早期平台期"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "20261229-meta-curse-of-corpus-prm-eval",
+      "title": "盲人哑模型0.9228碾压31B验证器！Meta AI论文揭穿推理评测「语料诅咒」漏洞",
+      "summary": "Meta AI 发布论文《Curse of Corpus》，掀翻过程奖励模型（PRM）评测底座：一个不读推理文本、仅看题库来源与步数的「盲人哑打分器」，竟在混合 `AUROC` 上刷出 **0.9228**，反超微调 **31B 验证器**（0.9151）。",
+      "category": "硬核论文",
+      "published_at": "2026-12-29T18:03:00+08:00",
+      "is_top": false,
+      "tags": [
+        "Meta AI",
+        "过程奖励模型",
+        "评测基准"
+      ],
+      "cover": "/covers/articles/20261229-meta-curse-of-corpus-prm-eval.webp",
+      "cover_caption": "Meta AI 揭示混合语料与吸收标签如何让不读文本的哑模型在 PRM 评测中取得虚高分数",
+      "sections": [
+        {
+          "heading": "不看一个字也能拿高分？31B验证器输给「盲人打分器」",
+          "paragraphs": [
+            "12 月，Meta AI 四位研究者 Subrata Ashe、Thomas Rochman 等人发布论文《Curse of Corpus》（`arXiv:2612.29403`），直接掀翻了当前推理大模型**「过程奖励模型（PRM）」**长期倚重的评测方法底座。",
+            "业界普遍采用「步骤级 `AUROC`」衡量验证器是否真正看懂每一步推理——典型做法是跨多个数据源混合计算 pooled `AUROC`，并配合**吸收标签规则**（一旦某步出错，其后所有步骤一律判错）。这套看似严密的评分体系，如今被爆出惊天漏洞。",
+            "Meta 团队构造了一个**完全不读推理文本**的「盲人哑打分器」，仅输入步骤出自哪个语料库以及位于第几步两个元数据。结果这个瞎猜模型竟在混合 `AUROC` 上狂刷 **0.9228**，直接碾压了精细微调的 31B 大参数验证器（0.9151）。"
+          ],
+          "callout": "当一个不读任何推理文本的哑模型都能跑赢 31B 验证器，说明旧评测基准本身已经沦为作弊温床。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "混合步骤级 AUROC vs A_hazard 评测结果对比",
+              "caption": "旧评测体系下盲人哑打分器反超 31B 验证器；切换至 A_hazard 后，投机模型瞬间跌回 0.50 随机水平。",
+              "after_paragraph": 2,
+              "bars": [
+                {
+                  "label": "盲人哑打分器（混合 AUROC · 仅看语料与步数）",
+                  "value": 92.28,
+                  "display": "0.9228",
+                  "note": "不读任何文本"
+                },
+                {
+                  "label": "微调 31B 验证器（混合 AUROC）",
+                  "value": 91.51,
+                  "display": "0.9151",
+                  "note": "完整阅读推理文本"
+                },
+                {
+                  "label": "哑打分器（A_hazard 首错受控标尺）",
+                  "value": 50,
+                  "display": "0.50",
+                  "note": "打回纯随机猜测水平"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "拆解「语料诅咒」：猜来源、数步数如何伪装成深度推理",
+          "paragraphs": [
+            "为何一字不读的模型也能稳坐高分宝座？论文将其归因于**「语料诅咒（Curse of Corpus）」**。一旦把不同难度等级的题库与不同平均解答长度的数据混池评测，跨语料、跨位置的配对比较就会直接泄露大量先验信号，让评分变成单纯的分布猜测。",
+            "吸收标签规则进一步放大了这一失真：只要模型在某一步出错，后续所有步骤都会被机械打上错误标记，导致越靠后的步骤整体出错概率越高。于是 PRM 根本不必理解数学推导或代码语义，只要学会**「猜来源、数步数」**就能稳稳刷出高 `AUROC` 伪装成高级裁判。"
+          ],
+          "callout": "跨语料混合与吸收标签联手制造了评测幻觉，模型只需数清步数并猜出题库来源就能轻松刷榜。"
+        },
+        {
+          "heading": "Meta给出破局标尺：A_hazard让投机者瞬间打回0.50",
+          "paragraphs": [
+            "为了彻底堵死统计学捷径，Meta 团队在论文中提出了全新的首错受控指标体系 `A_hazard`。该机制首先砍掉了吸收标签带来的后段连坐污染，强制将每条推理轨迹**截断到首个错误发生为止**，让评测焦点真正回归到首次出错的瞬间。",
+            "更关键的是，`A_hazard` 设立了近乎严苛的受控配对铁律：每一个错误步骤**只能与同一语料库、相同步骤位置且总长度完全一致**的正确步骤进行配对比较。通过同时锁死来源、位置与总长三大元数据变量，任何外部统计线索都被彻底抹除。",
+            "新标尺的照妖镜效果立竿见影：在 `A_hazard` 体系下，所有依赖语料来源与位置偏移投机取巧的哑打分器，得分全部瞬间被打回 **0.50** 的纯随机猜测基线。从此，过程奖励模型唯有真正读懂语义并揪出逻辑破绽，才能分出高下。"
+          ],
+          "callout": "`A_hazard` 把投机模型打回 0.50 原形，逼迫过程奖励模型回到语义与逻辑推理的真实考场。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Meta AI 首错受控标尺 A_hazard 堵漏三步法",
+              "caption": "通过截断连坐标签并锁死同语料、同位置、同长度配对，彻底封死非语义统计捷径。",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "截断至首次出错",
+                  "detail": "废除后续全判错的吸收标签，推理链在首个错误步骤处即刻截断计分。"
+                },
+                {
+                  "step": "02",
+                  "title": "锁死三同配对",
+                  "detail": "错误步仅能与同一语料库、相同步骤位置且总长度一致的正确步配对比较。"
+                },
+                {
+                  "step": "03",
+                  "title": "回归纯逻辑较量",
+                  "detail": "靠语料和步数作弊的哑模型得分跌回 0.50，迫使验证器凭语义实力胜出。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "Meta AI PRM 评测漏洞拆解与破局关键",
+        "items": [
+          {
+            "label": "反常碾压",
+            "text": "盲人哑打分器混合 AUROC 达 0.9228，直接击败微调 31B 验证器（0.9151）"
+          },
+          {
+            "label": "作弊捷径",
+            "text": "跨语料池化与吸收标签泄露难度及位置先验，使模型靠猜来源数步数刷分"
+          },
+          {
+            "label": "A_hazard 归零",
+            "text": "同语料、同位置、同总长受控配对将所有哑打分器得分瞬间打回 0.50"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv",
+        "Meta AI 研究"
+      ]
+    },
+    {
+      "id": "20261229-techcrunch-openai-ships-roadmap-5-lessons",
+      "title": "一觉醒来路线图被OpenAI直接发布了？2027 AI创业者绝境求生五大铁律！",
+      "summary": "面对 OpenAI 与 Anthropic 加速向上游应用层吞并，TechCrunch 集结 **Radical Ventures、Webflow 与 Airbyte** 三位掌门人拆解 2027 生存铁律：远离单点薄层功能，借企业级托管与生态拥抱买下时间。",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-29T18:02:00+08:00",
+      "is_top": false,
+      "tags": [
+        "OpenAI",
+        "AI创业",
+        "生态护城河"
+      ],
+      "cover": "/covers/articles/20261229-techcrunch-openai-ships-roadmap-5-lessons.webp",
+      "cover_caption": "硅谷一线投资人与 SaaS 掌门人复盘基础模型巨头向上挤压下的创业突围路径",
+      "sections": [
+        {
+          "heading": "巨头向上游收网！当你的产品变成OpenAI的一次版本更新",
+          "paragraphs": [
+            "12 月 28 日，TechCrunch 刊发年度复盘，汇总了 Radical Ventures 合伙人 **Rob Toews** 与 Webflow CEO **Linda Tong** 等人对 2027 年 AI 创业生存法则的一线实战判断。",
+            "同场发声的还有 Airbyte 联合创始人兼 CEO **Michel Tricot**。三位嘉宾在 TechCrunch Disrupt Builders Stage 共同直面 2026 年应用层最深的焦虑：OpenAI 与 Anthropic 加速**「向上游应用层挤压」**。",
+            "过去支撑起创业公司独立估值的代码预览、Agent 编排、语音交互与办公流工具，正被基础模型巨头接连做成平台原生功能。要想避免一觉醒来路线图被直接发布，创业者必须先分辨自己做的究竟是**「产品」还是「功能」**。"
+          ],
+          "callout": "凡是仅靠单点交互存活的薄层能力，随时都可能被基础模型的一次版本更新直接吞并。"
+        },
+        {
+          "heading": "五大求生铁律：与其硬碰硬，不如把模型巨头变成上游客户",
+          "paragraphs": [
+            "第一条铁律直指产品边界：**警惕仅靠单点交互存活的薄层功能**。基础模型越强大，孤立的小工具越容易被顺手集成；第二条铁律则给出反向解题思路——**与其对撞，不如反向拥抱巨头**，主动接管企业级托管、合规审计、精细权限与治理全生命周期，把潜在对手变成上游集成来源甚至客户。",
+            "第三条铁律打破了对「永久护城河」的执念：AI 时代**没有一劳永逸的护城河，只有「买时间」的壁垒**。深厚的行业 Know-how、嵌入多系统复杂工作流的深度、严苛的合规能力以及高昂迁移成本，不能保证永远安全，却能为团队争取持续迭代的时间窗口。",
+            "第四与第五条铁律聚焦数据与攻防节奏：**专有数据只是起跑线，而非永久盾牌**。通用模型进化极快，静态数据集贬值速度惊人，真正壁垒在于如何围绕客户信任安全地持续激活数据；同时必须紧盯巨头科研论文、开发者大会与战投动向，赶在对手出手前主动自我颠覆。"
+          ],
+          "callout": "没有永久护城河，行业 Know-how、合规治理与高迁移成本买来的「时间窗口」才是创业者的真命脉。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "2027 年 AI 创业者抗挤压五大生存铁律",
+              "caption": "汇总 Radical Ventures、Webflow 与 Airbyte 掌门人在 TechCrunch Disrupt 的核心方法论。",
+              "after_paragraph": 2,
+              "items": [
+                {
+                  "title": "分辨「产品」与「功能」",
+                  "tag": "铁律 01",
+                  "detail": "远离单点交互薄层工具，防止能力被基础模型一次常规更新直接吞并。"
+                },
+                {
+                  "title": "反向拥抱大模型巨头",
+                  "tag": "铁律 02",
+                  "detail": "承接托管、合规审计与精细权限治理，把潜在对手转为上游集成方甚至客户。"
+                },
+                {
+                  "title": "构建「买时间」的壁垒",
+                  "tag": "铁律 03",
+                  "detail": "用行业 Know-how、复杂多系统工作流嵌入与高迁移成本换取持续迭代窗口。"
+                },
+                {
+                  "title": "持续安全激活数据流",
+                  "tag": "铁律 04",
+                  "detail": "承认静态数据集快速贬值，围绕客户信任安全地持续获取并激活业务数据。"
+                },
+                {
+                  "title": "主动追踪并自我颠覆",
+                  "tag": "铁律 05",
+                  "detail": "盯紧巨头科研论文、开发者大会与战投布局，在对手动手前先革自己的命。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "告别静态护城河，2027年应用层的真正胜负手",
+          "paragraphs": [
+            "纵观三位一线大咖的判断，2027 年 AI 应用层的竞争重心已彻底脱离「拼提示词与套壳速度」的草莽阶段，全面转向**企业全生命周期治理与信任基础设施**。模型基座越通用，大企业对权限隔离、审计追溯与多系统耦合的刚需就越难被模型厂商一揽子包办。",
+            "这意味着创业公司并非没有胜算，而是必须告别对静态数据的盲目自信，主动往**复杂企业流程与信任链路深处**扎根。只要能用生态嵌入稳稳买下迭代时间，并比对手更早读懂论文风向完成自我革命，就能在巨头版图之外长出不可替代的位置。"
+          ],
+          "callout": "专有数据只是起跑线，围绕客户信任持续激活数据并自我颠覆，才配留在 2027 年的牌桌上。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "高危「套壳功能」vs 韧性「企业系统」生存架构",
+              "caption": "2027 年 AI 创业公司的抗风险能力，取决于是否承接了巨头不愿深耕的企业全生命周期治理。",
+              "after_paragraph": 1,
+              "left": {
+                "title": "高危薄层功能",
+                "badge": "易被吞并",
+                "points": [
+                  "依赖单点交互存活，易被平台原生更新覆盖",
+                  "迷信静态专有数据集，忽视快速贬值现实",
+                  "与大模型正面比拼通用生成体验而非企业治理",
+                  "缺乏多系统深度耦合，客户迁移成本极低"
+                ]
+              },
+              "right": {
+                "title": "韧性系统壁垒",
+                "badge": "买下时间",
+                "points": [
+                  "接管托管、合规审计、精细权限与治理全流程",
+                  "围绕客户信任持续安全获取并激活动态数据",
+                  "把大模型厂商转化为上游集成来源甚至客户",
+                  "紧盯科研论文与战投动向，抢先自我颠覆迭代"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "2027 AI 创业抗挤压核心路线图",
+        "items": [
+          {
+            "label": "生态冲击",
+            "text": "OpenAI 与 Anthropic 加速将代码预览、Agent 编排与办公流转为原生功能"
+          },
+          {
+            "label": "壁垒本质",
+            "text": "没有永久护城河，靠行业 Know-how、合规与高迁移成本买下迭代时间"
+          },
+          {
+            "label": "破局策略",
+            "text": "接管企业治理把巨头变客户，盯紧论文与战投动向主动自我颠覆"
+          }
+        ]
+      },
+      "sources": [
+        "TechCrunch"
+      ]
+    },
     {
       "id": "20261229-openai-perplexity-speed-limit-blind-spots",
       "title": "OpenAI 首席科学家提议用「困惑度」给 AI 限速，0.8 红线遭 METR 拆穿三大盲区",
@@ -1552,6 +2340,138 @@
     }
   ],
   "briefs": [
+    {
+      "id": "20261229-b-uk-fca-ai-agents-bank-warning",
+      "title": "英国FCA警示勿向AI智能体交网银凭证，汇丰已封禁直连",
+      "summary": "12月29日，英国FCA警示消费者勿向自主AI智能体托管网银密码或财务文件。调研显示英国18至24岁群体近**30%**用过个人AI Agent，约八分之一成年人愿授权其免审批投资100英镑。违规交出凭证恐丧失投诉赔付权益，**汇丰（HSBC）**等主流银行已封禁第三方Agent直连，FCA建议改用受监管的开放银行接口。",
+      "category": "Agent实战",
+      "published_at": "2026-12-29T18:01:55+08:00",
+      "tags": [
+        "英国FCA",
+        "金融Agent",
+        "账户安全"
+      ],
+      "highlight": "监管紧急警示",
+      "sources": [
+        "英国金融行为监管局",
+        "Al Jazeera"
+      ]
+    },
+    {
+      "id": "20261229-b-evolvingresearch-dra-multi-turn",
+      "title": "多轮基准EvolvingResearch公开：150项任务",
+      "summary": "多轮动态基准**EvolvingResearch**（`arXiv:2612.41016`）公开，在DRACO上扩展**150项**任务、543回合，覆盖深化、撤回、切换与混合四类场景。同用ReAct框架时，Kimi K3与GLM-5.3总分领先DeepSeek-V4及Claude Sonnet 5，但全员在方向切换边界`P`与延续保持`Q`上均退化。",
+      "category": "硬核论文",
+      "published_at": "2026-12-29T18:01:48+08:00",
+      "tags": [
+        "EvolvingResearch",
+        "深度研究",
+        "多轮评估"
+      ],
+      "highlight": "多轮研究基准",
+      "sources": [
+        "arXiv",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "20261229-b-agent-amendments-ale-audit",
+      "title": "ALE长程基准纠偏：Qwen3.8-27B涨8.4分",
+      "summary": "佐治亚理工与思科在《The Agent Amendments》（`arXiv:2612.04609`）审计`Agents' Last Exam`全链路，修复`ALE-Claw`压缩误删进度及禁网漏洞。纠偏后开源模型普遍回升，**Qwen3.8-27B**在Linux任务大涨**8.4个百分点**至67.4%，逼近GPT-6.1 Terra（67.8%）。",
+      "category": "硬核论文",
+      "published_at": "2026-12-29T18:01:41+08:00",
+      "tags": [
+        "Agent评测",
+        "Qwen3.8",
+        "评测审计"
+      ],
+      "highlight": "纠偏涨8.4分",
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "id": "20261229-b-grok-build-cursor-rebrand",
+      "title": "Cursor更名Grok Build：新增macOS沙盒",
+      "summary": "被xAI与SpaceX收购并从Cursor更名的**Grok Build**公布12月更新，开放新版**Agents Window**公测。其云端智能体新增macOS虚拟机与Android模拟器，支持动态记忆及Anthropic、Google模型，并将Slack与GitHub内`@Cursor`触发标签迁为`@Build`。",
+      "category": "Agent实战",
+      "published_at": "2026-12-29T18:01:34+08:00",
+      "tags": [
+        "Grok Build",
+        "Cursor",
+        "AI编程"
+      ],
+      "highlight": "云端沙盒升级",
+      "sources": [
+        "Grok 官方博客"
+      ]
+    },
+    {
+      "id": "20261229-b-devin-desktop-v318-rust",
+      "title": "Devin Desktop更新v3.18.13：Rust提速",
+      "summary": "整合原Windsurf的智能体IDE**Devin Desktop**在圣诞推出**v3.18.13**稳定版及12月更新。新版用Rust重写本地引擎加速`Devin Local`响应，上线统一Web界面与并排会话视图，并向企业补充集中插件治理、更多Claude模式，优化Git worktree与SSH协作。",
+      "category": "Agent实战",
+      "published_at": "2026-12-29T18:01:27+08:00",
+      "tags": [
+        "Devin Desktop",
+        "Windsurf",
+        "IDE"
+      ],
+      "highlight": "Rust引擎提速",
+      "sources": [
+        "Devin 官方更新日志"
+      ]
+    },
+    {
+      "id": "20261229-b-cohere-canada-16b-scrutiny",
+      "title": "加拿大16亿加元扶持Cohere引质询，前黑莓联席CEO质疑条款保密",
+      "summary": "12月下旬，加拿大马克·卡尼内阁向多伦多大模型独角兽**Cohere**承诺**16亿加元**主权AI投资支持，引发前黑莓联席CEO Jim Balsillie与反对党议员强烈质询。批评者聚焦商业条款保密、公司估值升逾357亿美元后的利益冲突疑虑，以及除本地算力与就业承诺外纳税人能获何种实质保障，令北美主权AI补贴透明性承压。",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-29T18:01:20+08:00",
+      "tags": [
+        "Cohere",
+        "主权AI",
+        "政商争议"
+      ],
+      "highlight": "16亿加元质询",
+      "sources": [
+        "Global News"
+      ]
+    },
+    {
+      "id": "20261229-b-mistral-discovery-hydrodynamics",
+      "title": "Mistral建科研团队Discovery，联手CERN开源",
+      "summary": "法国**Mistral AI**组建开放科学团队Mistral Discovery，联合CNRS、INRIA与CERN推进基础科学开源研究。官方演示博士生用**Mistral 5 Flash**与开源`vibe-cli`，将随机流体力学论文及CUDA代码重构为WebGPU实时应用，流畅模拟数十万粒子演化。",
+      "category": "大模型头条",
+      "published_at": "2026-12-29T18:01:13+08:00",
+      "tags": [
+        "Mistral AI",
+        "Mistral 5 Flash",
+        "AI科研"
+      ],
+      "highlight": "科研开源团队",
+      "sources": [
+        "Mistral AI",
+        "AlphaSignal"
+      ]
+    },
+    {
+      "id": "20261229-b-china-npc-ai-bill-first-reading",
+      "title": "我国首部《人工智能法草案》提请初审，共6章81条拟建分级监管",
+      "summary": "12月28日，全国人大常委会第二十六次会议对国务院提请的我国首部综合性《**人工智能法草案**》展开首次审议。草案共**6章81条**，坚持统筹发展与安全原则，拟把现行生成式AI暂行办法与内容标识规范整合为统一顶层框架，建立分类分级监管及全生命周期安全责任机制，并对关键人工智能技术设置更严格监管与违法追责条款。",
+      "category": "算力风向",
+      "published_at": "2026-12-29T18:01:06+08:00",
+      "tags": [
+        "人工智能法草案",
+        "合规治理",
+        "产业政策"
+      ],
+      "highlight": "81条草案初审",
+      "sources": [
+        "中国日报",
+        "南华早报"
+      ]
+    },
     {
       "id": "20261229-b-cohere-aleph-alpha-merger",
       "title": "Cohere完成合并Aleph Alpha，共筑主权AI底座",
