@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.40 · 2026-12-31 早报
+
+- 新增 2026 年 12 月 31 日早报（04:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（零复用近期已发选题），早报置顶锁定 **《纽约时报》披露 SpaceX 密用 Anthropic Claude 蒸馏训练 Grok 逾一年并遭停用**：SpaceX 高层接 Anthropic 抗议后紧急禁用工具、永久封禁涉事训练人员并让渡模型使用审计权，Tesla 短暂波及后另签长期协议，马斯克反击称「是我切断了他们」且样本「微不足道」，同时折射 Anthropic 租用 SpaceX Colossus 1 算力的竞合悖论。
+- 深度板块覆盖 `大模型头条`（字节跳动 Seed 发布可编程 4D 世界模型 **`SeedWorld 1.0 Preview`**，解耦空间、运动、相机、逻辑与原生音频，在 WBench 获 **87.64**、AV-Phys Bench 获 **82.46%** 并接入 VLA 机器人强化学习仿真）、`硬核论文`（`arXiv:2612.39025` 推出侧信道推理基准 **`BenchImpossible`**，测试 60 项电表/声学/时序反推任务，GPT-6.3 Astra 均分 **77.2%**、Claude Opus 5.5 为 **61.1%**）、`Agent实战`（韩国多部门出台公共呼叫中心紧急指引，应对 **Pickle** 周活暴涨至 **110 万+** 引发的占线危机，授权客服对未自报身份、警告后连拨 **3 次**及以上或陷入死循环的 AI 来电免责挂断）、`硅谷大咖`（医学顶刊 ***NEJM AI*** 主编 **Isaac S. Kohane** 宣布 2027 年起改制同行评审，由 1 位外部人类审稿 + 1 份责编保密企业级 AI 辅助审查协同完成，严禁 AI 作录用裁决）以及 `算力风向`（OpenAI 硬件副总裁 **Richard Ho** 接受 *Semafor* 采访谈及与博通合作推理 ASIC **「Jalapeño」** 及 AI 闭环设计芯片后，表示不排除未来自建晶圆厂走向彻底垂直整合）。
+- 8 条精选 AI 简讯同步速递 **Claude Opus 5.6** 激进密码学护栏导致 `MathArena` 误拒约 **49%** 数学题、**`MITNC-1.0/1.1`**（「MIT + No Claude」）抗议协议 GitHub 星标破 **2.62 万**、确定性重放推理验证框架 **`Aevum`**（`arXiv:2612.45611`）提速约 **10 倍**、编码 Agent 树搜索 **`SWE-Xplorer`**（`arXiv:2612.44936`）在 `SWE-bench Verified` 达 **61.4%** 且成本降 **64.9%**、西班牙巴塞罗那逮捕涉嫌用 AI 工具攻击国家交通总局（DGT）的 21 岁嫌犯、OpenAI **`Codex CLI rust-v0.180.0`** 原生支持 `--effort` 推理强度分级与长时 MCP 追踪、交互式可视化图解《*How LLMs work*》以 **357 赞**登 HN 热榜，以及恶搞仓库 **`xraymemory/shrooms.md`** 凭 **173 赞**讽刺 `SKILL.md` 插件热潮。
+- 早报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=1, failures=0`）与 13 组原生图解，并归档核验信源至 `EDITORIAL-SOURCES-2026-12-31.md` `## 早报（04:00）` 小节。
+
 ## 2.1.39 · 2026-12-30 夜报
 
 - 增量合入 2026 年 12 月 30 日夜报（22:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 24 篇深度 + 32 条简讯，零复用近期及今日早午晚档选题），夜报置顶锁定 **Anthropic 将 Claude Opus 5.6 列为受监管模型并收紧默认零数据留存（ZDR）**：跨 Claude Platform、Claude Code、AWS Bedrock、Google Cloud 与 Microsoft Foundry 默认启用 **30 天**留存，并开放支持企业自管存储与自有密钥、仅回传脱敏 `Safety Case` 的 **Enterprise Frontier Safeguards（EFS）** 公测架构。
