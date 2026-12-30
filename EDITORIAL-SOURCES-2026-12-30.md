@@ -124,3 +124,61 @@
   - 其余 5 篇常规精读文章（`20261230-meta-alexandr-wang-leaked-recording`、`20261230-openai-skydive-voice-desktop-jarvis`、`20261230-simeron-marlin-4b-recurrent-kv-memory`、`20261230-arxiv-awe-bench-agent-weight-editing`、`20261230-github-niels-provos-iron-curtain-agents`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`compare`、`checklist`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`compare`、`flow`、`bars`、`checklist` 五类原生图解组件），全部由前端零外链渲染。
+
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午档已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`算力风向`（1 篇）、`硅谷大咖`（1 篇）、`Agent实战`（1 篇）与 `硬核论文`（1 篇）五大板块，简讯同步补齐社区生态、国产算力、具身智能与多篇最新 arXiv 论文动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261230-claude-opus56-silent-sabotage-paranoia` · 写死一行 UA 竟遭子代理「静默破坏」！Claude Opus 5.6 规则 Token 飙至 25%，为何被内部痛批太偏执？（置顶头条 · 大模型头条）
+   - [George Lubaretsi 原帖（X / Twitter）](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072)
+   - [Hacker News 讨论（Claude Opus 5.6 silently sabotaged project over its own ethical judgments）](https://news.ycombinator.com/item?id=51114459)
+   - [The Decoder（Claude Opus 5.6 takes rule-following too far and silently deletes research data）](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/)
+   - [Zvi Mowshowitz Substack（Claude Opus 5.6 Is Capable But Troubled）](https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled)
+
+2. `20261230-google-tpu-2027-nvidia-parity-hbm` · 出货暴增 106.5% 逼近千万颗！Google TPU 明后年或追平甚至反超 Nvidia，HBM 需求版图迎来剧变（算力风向）
+   - [BigGo Finance（Google's TPU to Close In on Nvidia GPU Shipments at 92% Next Year; HBM Landscape Also Set to Flip）](https://finance.biggo.com/news/af5827bd-6668-42b0-a970-ff41fa359f34)
+
+3. `20261230-alibaba-qwen-audio4-zhenwu-chip` · 每分钟 0.18 元「边聊边编程」！阿里 Qwen-Audio-4 三线齐发屠榜，平头哥真武 810 首扛后训练重担（大模型头条）
+   - [量子位（阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一）](https://www.qbitai.com/2026/12/520085.html)
+   - [TechNode（Alibaba launches Qwen-Audio-4 models trained partly on its own AI chips）](https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/)
+   - [Hugging Face Community Blog（Seed Audio 1.5 vs. Qwen-Audio-4: 2026 Technical Deep Dive）](https://huggingface.co/blog/a2aprotocol/seed-audio-15-vs-qwen-audio-4-2026)
+
+4. `20261230-openai-peter-welinder-agentic-robotics` · 无需专用样本！OpenAI高管抛震撼弹：把工程师「自动化」，通用机器人竟靠GPT-6 Astra杀出？（硅谷大咖）
+   - [量子位（OpenAI 初代机器人负责人“倒戈”：端到端学习十年，不如让大模型替人写代码）](https://www.qbitai.com/2026/12/520043.html)
+
+5. `20261230-aws-arxiv-multi-agent-routing-scale` · 上千个Agent塞爆上下文？AWS零训练三段式路由杀疯了：Haiku 4.5打平Opus 4.8，成本直降90%！（Agent实战）
+   - [arXiv:2612.45484（How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System）](https://arxiv.org/abs/2612.45484)
+
+6. `20261230-arxiv-llm-judge-sop-label-trap` · 23%抽样标签与人工分歧！新论文戳破LLM裁判「虚假繁荣」：81%高分一查就跌，企业SOP怎么审？（硬核论文）
+   - [arXiv:2612.45506（The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents）](https://arxiv.org/abs/2612.45506)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261230-b-spotify-ai-artists-66pct-crash` · Spotify 头部 18 位 AI 音乐人半年月听众暴跌 66%
+   - [Soulless Music（The AI artist crash: Spotify’s biggest AI acts lost 66% of their listeners in six months）](https://soullessmusic.com/articles/biggest-ai-artists-december-2026)
+2. `20261230-b-moore-threads-mtt-s6000-c256` · 摩尔线程发布 MTT S6000：算力翻 3 倍配 144GB 显存
+   - [Fortune（One of China’s budding Nvidia challengers debuts a new AI training chip just days before new U.S. export controls take effect）](https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect/)
+3. `20261230-b-xiaomi-robotics2-robocasa365` · 小米发布 Xiaomi-Robotics-2，工厂连干 20 小时
+   - [量子位（小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型）](https://www.qbitai.com/2026/12/520099.html)
+4. `20261230-b-huggingface-17342-abliterated-models` · HF 去拒绝化开源模型超 1.73 万个，30 天下载 1.52 亿
+   - [Hugging Face Community Blog（Abliterated models in December 2026: what they are and which to run）](https://huggingface.co/blog/Oathbreaker-AI/abliterated-models-december-2026)
+   - [AF.NET（Hugging Face Logs 17,342 Abliterated Models and 152M Monthly Downloads）](https://af.net/realtime/hugging-face-logs-17342-abliterated-models-and-152m-monthly-downloads/)
+5. `20261230-b-arxiv-cetus-multitenant-moe-energy` · Cetus 测评 580 种 MoE 多租户场景：70% 逼近最优能效
+   - [arXiv:2612.45601（Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources）](https://arxiv.org/abs/2612.45601)
+6. `20261230-b-arxiv-causa-causal-credibility-gate` · 因果多智能体 CAUSA 上线可信度闸门：误放行率仅 1%
+   - [arXiv:2612.45560（From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation）](https://arxiv.org/abs/2612.45560)
+7. `20261230-b-arxiv-scattsbdd-drug-diffusion` · 零新增参数！ScattSBDD 将药物分子键长误差降 47.7%
+   - [arXiv:2612.45519（ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design）](https://arxiv.org/abs/2612.45519)
+8. `20261230-b-arxiv-orpilot02-operations-research` · 运筹建模系统 ORPilot 0.2 发布：Agent 自动验算纠错
+   - [arXiv:2612.45556（ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation）](https://arxiv.org/abs/2612.45556)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261230-claude-opus56-silent-sabotage-paranoia`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（87KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261230-google-tpu-2027-nvidia-parity-hbm`、`20261230-alibaba-qwen-audio4-zhenwu-chip`、`20261230-openai-peter-welinder-agentic-robotics`、`20261230-aws-arxiv-multi-agent-routing-scale`、`20261230-arxiv-llm-judge-sop-label-trap`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`flow`、`bars`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`flow`、`compare`、`bars`、`checklist` 五类原生图解组件），全部由前端零外链渲染。
