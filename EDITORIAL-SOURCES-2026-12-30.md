@@ -182,3 +182,60 @@
   - 其余 5 篇常规精读文章（`20261230-google-tpu-2027-nvidia-parity-hbm`、`20261230-alibaba-qwen-audio4-zhenwu-chip`、`20261230-openai-peter-welinder-agentic-robotics`、`20261230-aws-arxiv-multi-agent-routing-scale`、`20261230-arxiv-llm-judge-sop-label-trap`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`flow`、`bars`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`flow`、`compare`、`bars`、`checklist` 五类原生图解组件），全部由前端零外链渲染。
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`算力风向`（1 篇）、`硬核论文`（1 篇）、`硅谷大咖`（1 篇）与 `Agent实战`（1 篇）五大板块，简讯同步补齐端侧模型裁撤、国产全链条晶圆工程、青年实测生态、具身机器人量产与四篇最新 arXiv 论文动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261230-anthropic-opus56-zdr-efs-tradeoff` · Opus 5.6收紧零数据留存：30天审计与EFS方案（置顶头条 · 大模型头条）
+   - [Anthropic Help Center（Covered Models）](https://support.claude.com/en/articles/15425695-covered-models)
+   - [Anthropic（Zero data retention with Enterprise Frontier Safeguards is now in beta）](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)
+   - [Claude Code Docs（Zero data retention）](https://code.claude.com/docs/en/zero-data-retention)
+   - [The Decoder（Anthropic limits Zero Data Retention for businesses using Claude Opus 5.6）](https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/)
+
+2. `20261230-alibaba-qwen-image-35-consistent-edit` · Qwen-Image-3.5发布：百轮编辑防漂移与原生透明输出（大模型头条）
+   - [Qwen 官方博客（Qwen-Image-3.5正式发布：生编一体，百轮如初）](https://qwen.ai/blog?id=qwen-image-3.5)
+   - [QwenCloud（Qwen-Image-3.5 模型页）](https://www.qwencloud.com/models/qwen-image-3.5)
+   - [The Decoder（Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits）](https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/)
+
+3. `20261230-nvidia-neocloud-credit-tightening-2027` · 英伟达收紧算力兜底条款：Neocloud迎来2027信用检验（算力风向）
+   - [The Verge（Nvidia funded an explosion of AI companies — now it might leave them hanging）](https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing)
+
+4. `20261230-arxiv-swan-speculative-tool-execution` · SWAN 无损推测执行：用宽预测压缩推理 Agent 耗时（硬核论文）
+   - [arXiv:2612.00940（Speculate Wide, Answer Narrow: Lossless Speculative Tool Execution for Reasoning Agents）](https://arxiv.org/abs/2612.00940)
+
+5. `20261230-verge-ai-security-auditors-limits-2026` · AI 越权频发之年：第三方安全审计员为何只能看清冰山一角（硅谷大咖）
+   - [The Verge（The year AI hacked it all）](https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic)
+
+6. `20261230-simon-willison-coding-agents-video-editing` · 编程智能体跨界剪视频：Simon 25 天实录复盘（Agent实战）
+   - [Simon Willison Weblog（Datasette video advent calendar retrospective）](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261230-b-google-pixel-camera-coach-retired` · Google 明年 1 月底撤下 Pixel Camera Coach
+   - [The Verge（Google pulls yet another Pixel AI feature that it hyped at launch）](https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature)
+2. `20261230-b-moore-threads-lushan-wafer-musa6` · 摩尔线程发布「庐山」晶圆工程与 MUSA 6 软件栈
+   - [量子位（国产GPU高光时刻：这片晶圆，纯国产的！）](https://www.qbitai.com/2026/12/520127.html)
+3. `20261230-b-bilibili-ai-arena-2026-trends` · B 站 AI 竞技场发布 2026 趋势并新增三大场景榜
+   - [量子位（B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐）](https://www.qbitai.com/2026/12/520088.html)
+4. `20261230-b-xpeng-iron-humanoid-mass-production` · 小鹏计划 2027 年 1 月量产 IRON 人形机器人
+   - [TechCrunch（XPeng CEO says humanoid robots could become more profitable than its cars）](https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/)
+5. `20261230-b-arxiv-2612-46789-aog-kgqa` · 港科大团队提出免训练知识图谱问答智能体 AoG
+   - [arXiv:2612.46789（AoG: Uncertainty-Guided Adaptive Reasoning over Knowledge Graphs）](https://arxiv.org/abs/2612.46789)
+6. `20261230-b-arxiv-2612-33056-latch-evolution` · ICLR 2027 论文提出 Agent 选择性演化框架 Latch
+   - [arXiv:2612.33056（Choose Your Moment: Selective Evolution of LLM Agents via Latent Reasoning Dynamics）](https://arxiv.org/abs/2612.33056)
+7. `20261230-b-arxiv-2612-45468-pfn-preference` · 研究用先验拟合网络单次前向同步推断决策方法与参数
+   - [arXiv:2612.45468（Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network）](https://arxiv.org/abs/2612.45468)
+8. `20261230-b-arxiv-2612-45553-llm-milp-maintenance` · LLM 建模结合 MILP 求解大幅削减维护排班周峰值
+   - [arXiv:2612.45553（An AI-Augmented Holistic Approach to Building Maintenance）](https://arxiv.org/abs/2612.45553)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261230-anthropic-opus56-zdr-efs-tradeoff`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（88KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261230-alibaba-qwen-image-35-consistent-edit`、`20261230-nvidia-neocloud-credit-tightening-2027`、`20261230-arxiv-swan-speculative-tool-execution`、`20261230-verge-ai-security-auditors-limits-2026`、`20261230-simon-willison-coding-agents-video-editing`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=19, failures=0`）。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 本档 6 篇深度各配置 2 组简洁图解（涵盖 `kpi`、`flow`、`compare`、`bars` 四类原生图解组件），全部由前端零外链渲染。
