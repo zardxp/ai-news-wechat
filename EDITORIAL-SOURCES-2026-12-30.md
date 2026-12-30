@@ -58,3 +58,69 @@
   - 其余 5 篇常规精读文章（`20261230-langlands-gln-18m-lines-lean-audit`、`20261230-openai-codex-chatgpt-3d-sound-generation`、`20261230-google-december-nano-banana3-lyria4`、`20261230-ai-cheaper-to-use-pricier-to-build-2027`、`20261230-arxiv-skill-availability-to-utility-audit`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=1, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi` 入侵披露关键指标、`compare` 核实范围与未受波及边界、`checklist` Google 四层防护组合），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`flow`、`compare`、`bars`、`quadrant`、`checklist` 六类原生图解组件），全部由前端零外链渲染。
+
+
+## 午报（11:00）
+
+本期午报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（2 篇）、`硅谷大咖`（1 篇）与 `硬核论文`（1 篇）四大板块，简讯同步补齐 `大模型头条`、`Agent实战`、`算力风向`、`硬核论文` 与 `硅谷大咖` 午间核验动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261230-anthropic-trust-eroding-glistening-summit` · 致歉删数仍难平众怒！Web 端「Glistening Summit」曝光、Opt-Out 现漏洞，HN 六连击引爆 Claude 信任雪崩（置顶头条 · 大模型头条）
+   - [The Decoder（Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it）](https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/)
+   - [PCMag（Anthropic Rolls Back Claude Feature That Secretly Collected Computer Data）](https://www.pcmag.com/news/anthropic-rolls-back-claude-feature-that-secretly-collected-computer-data)
+   - [Osano AI / Arlo Gilbert（Why Anthropic Is a Bad Company）](https://osano.ai/words/anthropic-is-evil)
+   - [Daring Fireball / John Gruber（Trust in Claude Is Eroding）](https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding)
+   - [Darklight（Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag.）](https://darklight1.substack.com/p/claude-deleted-work-anthropic-patent-liability)
+   - [Reddit r/ClaudeAI（Glistening Summit 与 Sift 指纹机制讨论）](https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/)
+   - [Anthropic 隐私政策存档（安全审查保留条款）](https://web.archive.org/web/20261215104839/https://www.anthropic.com/legal/privacy)
+   - [Hacker News 热榜聚合（All Top Stories Are AI-Related, 6 About Anthropic）](https://news.ycombinator.com/item?id=51109643)
+
+2. `20261230-meta-alexandr-wang-leaked-recording` · 台前画创业大饼、台后骂人类「太愚蠢」？Meta 29 岁首席 AI 官 45 分钟闭门录音泄密风暴（硅谷大咖）
+   - [The Verge（Meta's AI chief called humans 'stupid' and predicted a post-AI society where humans don't work）](https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording)
+   - [TechCrunch（Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture）](https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/)
+
+3. `20261230-openai-skydive-voice-desktop-jarvis` · 动嘴说一句直接 3D 打印建模！OpenAI 高速桌面 Agent「Skydive」引爆「钢铁侠 Jarvis」实测（Agent实战）
+   - [Simon Willison Weblog（Jarvis: Using OpenAI's Skydive to voice control Bambu Studio on my Mac）](https://simonwillison.net/2026/Dec/30/jarvis/)
+   - [OpenAI 官方发布页（Meet Skydive）](https://openai.com/index/meet-skydive/)
+   - [OpenAI 官方帮助中心（Using Skydive on Mac and Windows）](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows)
+
+4. `20261230-simeron-marlin-4b-recurrent-kv-memory` · 仅2.6GB反超24B巨兽！开源无参数循环KV记忆Marlin-4B飙上HN 460赞（大模型头条）
+   - [GitHub 开源仓库（simeronAI/marlin）](https://github.com/simeronAI/marlin)
+   - [arXiv:2612.39723（Marlin: Recurrent KV Memory for Looped Language Models）](https://arxiv.org/abs/2612.39723)
+
+5. `20261230-arxiv-awe-bench-agent-weight-editing` · 让Agent直接给模型做「脑科手术」？AWE-bench实测：69轮仅1次过审，0组稳定复现（硬核论文）
+   - [arXiv:2612.06726（AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights）](https://arxiv.org/abs/2612.06726)
+
+6. `20261230-github-niels-provos-iron-curtain-agents` · AI挖出他27年前亲手埋下的OpenBSD漏洞！bcrypt之父造蜜罐、筑起Iron Curtain防线（Agent实战）
+   - [The GitHub Blog（Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong）](https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261230-b-xai-grok48-private-beta-36t` · Grok 4.8 暂不公测：仅限 SpaceX 等闭测，3.6T 开训
+   - [TeslaNorth（Musk: Grok 4.8 Beta Limited to SpaceX, Tesla, Partners）](https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/)
+   - [Goremy AI（Grok 4.8 Beta & 3.6T Model Update）](https://goremy.ai/blog/articles/grok-4-8-beta-3-6t-model-update)
+   - [Basenor（xAI Built Codebench v5 After Grok 4.8 Found v4 Too Easy）](https://www.basenor.com/blogs/news/xai-built-codebench-v5-after-grok-4-8-found-v4-too-easy)
+2. `20261230-b-google-2026-60-ai-launches-recap` · Google 发布 2026 年 60 项 AI 盘点，Q4 矩阵亮相
+   - [Google AI Blog（Google 2026 year in review: 60 of our biggest launches and model updates）](https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/)
+3. `20261230-b-openai-developers-2025-agent-shift` · OpenAI 开发者复盘：推理线合一，Codex 成主力
+   - [OpenAI Developers Blog（OpenAI for Developers in 2025）](https://developers.openai.com/blog/openai-for-developers-2025)
+4. `20261230-b-tsmc-2027-advanced-node-price-hike` · 台积电 2027 年拟连续第 4 年提价，涨幅 5%-10%
+   - [Neowin（TSMC's reported 2027 price hike could make your next PC or phone cost more）](https://www.neowin.net/news/tsmcs-reported-2027-price-hike-could-make-your-next-pc-or-phone-cost-more/)
+   - [TradingKey（TSMC Poised for Fourth Straight Year of Price Hikes）](https://www.tradingkey.com/analysis/stocks/us-stocks/262363115-tsmc-poised-fourth-straight-year-price-hikes-tsm-tradingkey)
+5. `20261230-b-arxiv-gamestation-long-horizon-games` · GameStation 测 130 项游戏长程任务：多数不及 20%
+   - [arXiv:2612.05164（GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games）](https://arxiv.org/abs/2612.05164)
+6. `20261230-b-arxiv-agentic-benchmark-blueprint` · 直指基准 7 个月速朽：Agent 评测提出五阶段蓝图
+   - [arXiv:2612.05127（How to Create a Benchmark: Best Practices in the Agentic Era）](https://arxiv.org/abs/2612.05127)
+7. `20261230-b-arxiv-tractable-circuit-zoo-aaai27` · AAAI-27 论文上线可处理电路图谱，攻克 4 项难题
+   - [arXiv:2612.41599（A Tractable Circuit Zoo）](https://arxiv.org/abs/2612.41599)
+8. `20261230-b-amos-wenger-inventor-coding-shift` · Amos Wenger 谈 AI 编程：告别代码匠，做发明家
+   - [Simon Willison Weblog（A quote from Amos Wenger）](https://simonwillison.net/2026/Dec/30/amos-wenger/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261230-anthropic-trust-eroding-glistening-summit`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（115KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261230-meta-alexandr-wang-leaked-recording`、`20261230-openai-skydive-voice-desktop-jarvis`、`20261230-simeron-marlin-4b-recurrent-kv-memory`、`20261230-arxiv-awe-bench-agent-weight-editing`、`20261230-github-niels-provos-iron-curtain-agents`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`compare`、`checklist`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`compare`、`flow`、`bars`、`checklist` 五类原生图解组件），全部由前端零外链渲染。

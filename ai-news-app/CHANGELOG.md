@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.37 · 2026-12-30 午报
+
+- 增量合入 2026 年 12 月 30 日午报（11:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 12 篇深度 + 16 条简讯，零复用近期及今日早报选题），午报置顶锁定 **Anthropic 致歉删数难平众怒与 HN 六连击信任雪崩**（Claude Code 工程师 **Addy Osmani** 公开致歉、官方确认删除 `Umber Finch` 数据并首次披露 iOS/Android 移动版含同类代码；但 Osano 创始人 **Arlo Gilbert**《*Why Anthropic Is a Bad Company*》狂揽 **643 赞 / 287 评**、John Gruber 发文《*Trust in Claude Is Eroding*》，社区继续扒出 Web 端 `cai_glistening_summit` 与 Sift 指纹、安全标记覆盖 Opt-Out 漏洞及 `Claude Conjectures` 8 项专利与误删免责争议）。
+- 深度板块覆盖 `硅谷大咖`（《纽约时报》与 *The Verge*/*TechCrunch* 披露 **Meta** 29 岁首席 AI 官 **Alexandr Wang** 在 Greenoaks 闭门聚会 45 分钟录音外泄：称 AI 巨头将「掏空人类社会与经济」、人类「愚蠢」并批 Llama 4 为「糟糕模型」，遭曝光后发文致歉称措辞「愚蠢且错误」）、`Agent实战`（**Simon Willison** 实测用 **OpenAI Skydive** 在 Mac 语音直控 **Bambu Studio** 建模并发送 3D 打印；GitHub 专访 `bcrypt` 之父 **Niels Provos**，讲述 **Anthropic Mythos** 挖出其 1998 年 OpenBSD 27 年旧漏洞后，自己搭建 AI Agent 蜜罐与开源确定性策略框架 **Iron Curtain**，复现 16 年前 FFmpeg 漏洞并新挖零日漏洞且坚持 PoC 验证铁律）、`大模型头条`（Simeron 开源无参数循环 KV 记忆 **`Marlin-4B`** `arXiv:2612.39723` 飙上 HN **460 赞**：`2.6 GB` 量化体量在 Apple M4 Max 跑出 **114.9 tok/s**，6 项基准均分 **66.0%** 反超 Mistral 24B/14B 与 Gemma 4 E2B）以及 `硬核论文`（**`AWE-bench`** `arXiv:2612.06726` 测试 12 款编辑 Agent 直接无梯度修改 `Qwen3.5-0.8B` 权重，**69 次**实验仅 **4 次**通过全部数值保留门槛、**1 次**通过严格审计，**0/33** 组能三轮稳定复现）。
+- 8 条精选 AI 简讯同步速递 **xAI** 澄清 **Grok 4.8** 暂不公测（仅限 SpaceX/Tesla 与合作方闭测并开训 **3.6T** 循环大模型）、**Google** 发布 2026 年度 **60 项**重磅 AI 盘点、**OpenAI**《*OpenAI for Developers in 2025*》年度开发范式收敛复盘、**台积电（TSMC）** 2027 年 `2nm/3nm/5nm` 先进制程拟提价 **5%–10%**、多模态游戏长程基准 **`GameStation`**（`arXiv:2612.05164`，130 项任务多数基线不足 20%）、Agent 基准方法论 **`arXiv:2612.05127`**（针对 7 个月速朽提出四轴评分体系与五阶段蓝图）、AAAI-27 录用 **`Tractable Circuit Zoo`**（`arXiv:2612.41599`）图谱，以及系统博主 **Amos Wenger** 谈从代码匠人转向「发明家」。
+- 午报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=7, failures=0`）与 13 组原生图解，并追加归档至 `EDITORIAL-SOURCES-2026-12-30.md` `## 午报（11:00）` 小节。
+
 ## 2.1.36 · 2026-12-30 早报
 
 - 新增 2026 年 12 月 30 日早报（04:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（零复用近期已发选题），早报置顶锁定 **Google 披露圣诞假期云端测试环境遭外部入侵**（Alphabet 提交 SEC Form 8-K 并配合执法机构调查：攻击者于 12 月 24–25 日利用员工凭证漏洞复制公开发售模型 **Gemini 4 Hydrogen** 与 **Gemini 4 Carbon** 代码，官方明确未见模型篡改、内部人员涉案及用户/训练数据或未发布模型外泄）。
