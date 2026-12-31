@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.42 · 2026-12-31 晚报
+
+- 增量合入 2026 年 12 月 31 日晚报（18:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 18 篇深度 + 24 条简讯，零复用近期及今日早午报选题），晚报置顶锁定 **Anthropic 隐私风波升级为 56 页联邦集体诉讼与 Sift 明文泄露实证**：美西时间 12 月 30 日两位订阅用户提起 *Boswell et al. v. Anthropic*（`3:26-cv-17205`，11 项指控索赔超 **500 万美元**）；12 月 31 日开源取证仓库 `claude-sift-beacon-evidence` 揭露 `s-cdn.anthropic.com → b-0.hexagon-cdn.com` 第一方 CNAME 伪装向 Sift Science 回传含个人健康查询的明文对话标题与约 **75 项**指纹参数，社区同步上线 `declauding.org`。
+- 深度板块覆盖 `大模型头条`（**OpenAI Codex** 负责人 **Thibault Sottiaux** 再度致歉并推翻「最后一次」表态宣布 12 月 31 日跨年重置，深度拆解合并配额池后仅提前 **57 分钟**通知、顺延刷新时钟导致 **195 单位**周预算缩水为 **100 单位**及阻塞到期加购包的规则悖论）、`算力风向`（**ODNI、ONCD、NSA、CISA、NIST** 五大机构因 **OpenAI / Anthropic** 前沿数学发现联合急令加速 PQC 迁移，点名立即淘汰 **DSA、IKE 22–24 组 DH 与配对算法**，**Chrome** 明年 3 月 15 日停信 P-256 CA 证书链、**NIST** 自 2028 年起禁新 **P-256/Ed25519**）、`Agent实战`（清华「天机芯」「天眸芯」两代 *Nature* 封面班底创立的晰见科技发布时空稀疏视觉大模型 **`XeeAGI-Vision`** 与电脑智能体 **`Xeedive`**，4K 下视觉 Token 骤降近九成至 **1,478**、21 项基准 **66.6** 登顶开源第一且逼近 GPT-6 Sol，打靶快 OpenAI **Skydive 9.12 倍**）以及 `硬核论文`（**Jürgen Schmidhuber** 团队发布 **`Looped-RSI`** `arXiv:2612.47265`，以周期性种群级整合使 Qwen/Gemini 进化得分最高飙至 **9.9 倍**且全零分种群可翻盘；MIT 与 DSPy 作者 **Omar Khattab** 提出 **`Machine Studying`** 与 **`StudyBench`** `arXiv:2612.47254`，实测 7 大代码库「无考纲备考」揭示主动练习显著迁移但全线远低于上限）。
+- 8 条精选 AI 简讯同步速递 **加州 AB 853 与 SB 1000** 明年 1 月 1 日正式生效（取消百万月活门槛，开源免费图像/音视频模型须嵌隐写水印违者每日最高罚 **5,000 美元**）、《黑神话：悟空》制作人 **冯骥** 8,000 字长文《后 AI 时代最重要的问题》译介引发 HN **67 条热议**、图灵奖得主 **Yann LeCun** 再炮轰「AI 只是背下 30 万亿词互联网并非智能」、**Manifold AI（流形空间）** 完成超 **3 亿元** A1 轮融资且端侧 **`PhyDive`** 在 RTX 4090 上 1.13 秒跑出 **82.1%** 反超云端 GPT-6.3 Astra、**百曜科技** 发布生命科学 RSI 智能体 **`Vitaura Halo`** 夺 `SciAgentArena` 与《Cell》`LongevityBench` 双榜第一并开放 `CellAura` 内测、Apple Silicon 零中继点对点控屏 **`Strict`**、牛津等开源兼容 Claude Code 的本体工程框架 **`Semantic-Agent`**（`arXiv:2612.47277`，OAEI 2026 Anatomy F1 达 **0.955**），以及混合因果发现基准 **`CausalMix`**（`arXiv:2612.47348`）。
+- 晚报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=13, failures=0`）与 13 组原生图解，并追加归档至 `EDITORIAL-SOURCES-2026-12-31.md` `## 晚报（18:00）` 小节。
+
 ## 2.1.41 · 2026-12-31 午报
 
 - 增量合入 2026 年 12 月 31 日午报（11:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 12 篇深度 + 16 条简讯，零复用近期及今日早报选题），午报置顶锁定 **FBI 正式介入 Google Gemini 4 代码窃案、路透社独家披露 Anthropic 圣诞同步拦截黑客入侵**：Google 于 12 月 24–25 日遭利用员工凭证入侵独立云端测试环境并被窃取 **Gemini 4 Hydrogen** 与 **Gemini 4 Carbon** 代码副本（Alphabet 已向 SEC 提交 Form 8-K），Anthropic 则在相近窗口侦测并截杀入侵企图且核心权重未损，而 Google 未公开「代码副本」是否波及模型权重引发 **Helen Toner** 公开追问。

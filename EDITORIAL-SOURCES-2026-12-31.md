@@ -115,3 +115,65 @@
   - 其余 5 篇常规精读文章（`20261231-xai-grok5-private-beta-launch`、`20261231-google-gemini4-neon-coding-agent-compression`、`20261231-claude-opus56-api-breaking-migration-guide`、`20261231-arxiv-slopbench-models-prefer-human-reject`、`20261231-nate-silver-nobody-asked-for-ai-future`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`compare`、`checklist`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`flow`、`compare`、`bars`、`quadrant`、`checklist` 六类原生图解组件），全部由前端零外链渲染。
+
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`算力风向`（1 篇）、`Agent实战`（1 篇）与 `硬核论文`（2 篇）四大板块，简讯同步补齐监管立法、行业思辨、具身融资、生命科学智能体与最新 arXiv 论文动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20261231-anthropic-class-action-sift-beacon` · 56页诉状索赔超500万美元！Anthropic深陷隐私风暴，macOS缓存铁证曝光CNAME伪装回传私人对话标题（置顶头条 · 大模型头条）
+   - [Hall Attorneys（Anthropic Claude Desktop Privacy Class Action Complaint, N.D. Cal. No. 3:26-cv-17205）](https://www.hallattorneys.com/dockets/anthropic)
+   - [Notebookcheck（Anthropic hit with class action lawsuit after Claude Desktop secretly scanned users' PCs）](https://www.notebookcheck.net/Anthropic-hit-with-class-action-lawsuit-after-Claude-Desktop-secretly-scanned-users-PCs.1492758.0.html)
+   - [GitHub（DavidBellamy/claude-sift-beacon-evidence）](https://raw.githubusercontent.com/DavidBellamy/claude-sift-beacon-evidence/main/README.md)
+   - [Declaude（Request your Claude data）](https://declauding.org/)
+
+2. `20261231-openai-codex-forced-reset-paradox` · 提前57分钟才发X通知！OpenAI连续5天「突袭重置」反惹众怒，开发者195单位周预算被砍成100（大模型头条）
+   - [FindGoodAI（Four Straight Days of Free Codex Resets and a Dec 29 Encore—Why Paying Users Push Back）](https://www.findgoodai.com/openai-codex-dec-29-reset-rules/)
+   - [Notebookcheck（ChatGPT users hit limits up to 40% sooner after OpenAI billing fix）](https://www.notebookcheck.net/ChatGPT-users-hit-limits-up-to-40-sooner-after-OpenAI-billing-fix.1460643.0.html)
+   - [Gadgets Now / IndiaTimes（OpenAI reverses its December rate limit promise, announces fresh reset for December 31）](https://gadgetsnow.indiatimes.com/tech-news/openai-reverses-its-december-rate-limit-promise-announces-fresh-reset-for-december-31/articleshow/137190806.cms)
+   - [TechFlowPost（Codex Lead Tibo Schedules Another Rate Limit Reset）](https://www.techflowpost.com/en-US/newsletter/151842/codex-lead-tibo-schedules-another-rate-limit-reset)
+
+3. `20261231-us-five-agency-pqc-ai-crypto-alert` · 美国五大机构紧急点名四大算法！AI撕开椭圆曲线裂缝，Chrome明年3月断链、P-256后年起禁新（算力风向）
+   - [The Decoder（Washington's latest encryption warning names the algorithms companies should replace first）](https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/)
+   - [PostQuantum（Urgent PQC Migration: What to Replace First and by When）](https://postquantum.com/urgent-pqc-migration/)
+   - [SecurityWeek（US Government Names Crypto Algorithms at Risk From AI Discoveries）](https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/)
+
+4. `20261231-xeeagi-vision-xeedive-sparse-agent` · Token狂省90%、速度暴涨9.12倍！清华两代Nature封面班底出手，用类脑稀疏视觉正面硬刚OpenAI（Agent实战）
+   - [量子位（清华三兄弟：Skydive还需要更本质的创新——时空稀疏视觉大模型XeeAGI，面世了）](https://www.qbitai.com/2026/12/520348.html)
+   - [Hugging Face（XeeAGI 开源主页）](https://huggingface.co/XeeAGI)
+
+5. `20261231-arxiv-looped-rsi-schmidhuber` · 零分种群也能逆天翻盘！Schmidhuber团队祭出Looped-RSI，智能体自进化得分暴涨9.9倍（硬核论文）
+   - [arXiv:2612.47265（Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts）](https://arxiv.org/abs/2612.47265)
+
+6. `20261231-arxiv-machine-studying-khattab` · MIT和Omar Khattab定义「机器备考」：AI刷题越狠越能跨界迁移，但离天花板还差得远（硬核论文）
+   - [arXiv:2612.47254（Machine Studying）](https://arxiv.org/abs/2612.47254)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20261231-b-california-ab853-sb1000-watermark` · 加州AI隐写水印新规明日生效，开源模型与托管平台均纳入
+   - [Reclaim The Net（California Outlaws Free AI Tools That Won't Secretly Tag Your Pictures）](https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging)
+2. `20261231-b-fengji-post-ai-manifesto-hn` · 冯骥8000字后AI长文引HN热议，提出「AI寄生虫假说」
+   - [Fred Gao（Black Myth: Wukong’s Creator Just Wrote a Viral AI Manifesto）](https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote)
+3. `20261231-b-lecun-memorized-internet-jepa` · LeCun再炮轰纯语言大模型：背下互联网并非真正智能
+   - [YouTube / Berggruen Institute（AI Memorized the Internet. That's Not Intelligence. – Yann LeCun）](https://www.youtube.com/watch?v=HjKRaty1dU4)
+4. `20261231-b-manifold-ai-300m-a1-phydive` · 流形空间获超3亿元A1轮融资，端侧PhyDive跑赢云端大模型
+   - [量子位（Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」）](https://www.qbitai.com/2026/12/520317.html)
+   - [IT之家（Manifold AI流形空间获超3亿元A1轮融资，构建国产「具身 Astra」）](https://www.ithome.com/1/050/514.htm)
+5. `20261231-b-vitaura-halo-cellaura-sota` · 百曜科技发布生命科学智能体Vitaura Halo，国际双榜夺冠
+   - [量子位（国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo）](https://www.qbitai.com/2026/12/520306.html)
+6. `20261231-b-strict-p2p-mac-tailscale` · Strict详解Mac点对点控屏架构：Tailscale零中继直连
+   - [Strict（Peer-to-Peer Apple Silicon Screen Sharing Over Tailscale）](https://strict.ai/blog/peer-to-peer-mac-screen-sharing)
+7. `20261231-b-arxiv-semantic-agent-oaei2026` · 牛津等开源Semantic-Agent：兼容Claude Code
+   - [arXiv:2612.47277（Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents）](https://arxiv.org/abs/2612.47277)
+8. `20261231-b-arxiv-causalmix-hybrid-discovery` · CausalMix评测：GPT-6-Astra混合因果发现反超GIES
+   - [arXiv:2612.47348（CausalMix: Benchmarking Hybrid Causal Discovery with Language Models）](https://arxiv.org/abs/2612.47348)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20261231-anthropic-class-action-sift-beacon`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（65KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20261231-openai-codex-forced-reset-paradox`、`20261231-us-five-agency-pqc-ai-crypto-alert`、`20261231-xeeagi-vision-xeedive-sparse-agent`、`20261231-arxiv-looped-rsi-schmidhuber`、`20261231-arxiv-machine-studying-khattab`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`flow`、`compare`、`quadrant`、`checklist` 五类原生图解组件），全部由前端零外链渲染。

@@ -1,7 +1,771 @@
 {
   "edition": "2026-12-31",
-  "generated_at": "2026-12-31T11:09:00+08:00",
+  "generated_at": "2026-12-31T18:09:00+08:00",
   "articles": [
+    {
+      "id": "20261231-anthropic-class-action-sift-beacon",
+      "title": "56页诉状索赔超500万美元！Anthropic深陷隐私风暴，macOS缓存铁证曝光CNAME伪装回传私人对话标题",
+      "summary": "美西时间12月30日，两名付费用户就Claude Desktop隐藏检测程序「Umber Finch」向加州北区联邦法院提起集体诉讼，索赔超500万美元。次日开源的macOS缓存更显示，Anthropic借CNAME伪装向Sift回传明文对话标题与约75项指纹。",
+      "category": "大模型头条",
+      "is_top": true,
+      "published_at": "2026-12-31T18:07:00+08:00",
+      "cover": "/covers/articles/20261231-anthropic-class-action-sift-beacon.webp",
+      "cover_caption": "Boswell诉Anthropic案与macOS本地缓存取证揭示客户端遥测争议",
+      "tags": [
+        "Anthropic",
+        "Claude Desktop",
+        "隐私诉讼"
+      ],
+      "sections": [
+        {
+          "heading": "56页诉状落地：11项指控直指「先斩后奏」的设备扫描",
+          "paragraphs": [
+            "跨年前夕，以安全与对齐立身的Anthropic站上被告席。美西时间12月30日，德州Claude Pro用户Ryan Boswell与密歇根州Max/Ultra用户James Downey委托Cutter Law及Hall Attorneys，向加州北区联邦法院递交案号`3:26-cv-17205`诉状。",
+            "这份56页的集体诉状（Boswell et al. v. Anthropic, PBC）一口气列出11项加州、德州及密歇根州隐私与反欺诈指控，按集体诉讼索赔超500万美元。原告直指Anthropic通过常规桌面客户端更新，在用户不知情下秘密部署了名为「Umber Finch」的隐藏检测程序。",
+            "诉状中最具杀伤力的一句指控写道：**「它向Anthropic请求了许可，却从未问过客户。」**文件指出，Claude Desktop在扫描用户电脑前会先向Anthropic服务器确认指令，却完全绕过了设备所有者的知情同意。诉状据此提议划分两类群体：所有收到涉事更新软件的用户，以及电脑实际遭遇扫描的用户。"
+          ],
+          "callout": "诉状尚属原告单方主张，截至目前法院尚未认证集体或作出实质裁决，但56页诉讼材料已将桌面客户端的静默遥测权限摆上台面。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Boswell诉Anthropic集体诉讼核心数字",
+              "caption": "案号 3:26-cv-17205（ECF No. 1），诉状尚属原告主张，法院尚未作出实质裁决",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "56页",
+                  "label": "联邦诉状篇幅",
+                  "note": "美西时间12月30日提交加州北区"
+                },
+                {
+                  "value": "11项",
+                  "label": "州隐私与反欺诈指控",
+                  "note": "涵盖加州、德州与密歇根州法律"
+                },
+                {
+                  "value": ">500万美元",
+                  "label": "拟议集体索赔门槛",
+                  "note": "另有禁令、删档与单独同意诉求"
+                },
+                {
+                  "value": "<10%",
+                  "label": "官方承认触达账户比例",
+                  "note": "12月15日至27日覆盖多类个人账户"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "macOS缓存铁证：第一方域名伪装与明文对话标题泄露",
+          "paragraphs": [
+            "诉讼余波未平，12月31日社区再抛重磅实证。开发者David Bellamy在GitHub开源`claude-sift-beacon-evidence`（HN获88赞），公开从macOS版Claude Desktop的Chromium Simple Cache目录提取的未编辑缓存`*_0`，还原了后台信标路径。",
+            "尽管Anthropic在公开子处理商名单中将Sift列为「欺诈与滥用检测」服务商，原始缓存却暴露出更敏感的工程细节：客户端并未直连第三方，而是利用第一方CNAME伪装将`s-cdn.anthropic.com`解析指向`b-0.hexagon-cdn.com`，借第一方域名绕过常规拦截。",
+            "编号`198745b96454e578_0`（6,437字节）显示，`2026-09-11 20:46:34 GMT`发往`s-cdn.anthropic.com/images/497750.gif`的`HTTP/1.1 200`响应含`GIF89a`与Sift证书链，虽无正文却将`/chat/`路径与UUID传出。",
+            "更令社区震动的是，URL竟**明文携带健康咨询对话标题**`t=B12%20and%20pins%20and%20needles%20relief%20-%20Claude`，连同`ui`、`uu`、`S`标识及约75项指纹送往Sift。Bellamy强调这只是代表样本，并非其传出的最敏感记录。"
+          ],
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "macOS Claude Desktop本地缓存还原的Sift信标链路",
+              "caption": "取证源自 David Bellamy 开源的未编辑 Simple Cache 文件 198745b96454e578_0 与 2fc9766c30157916_0",
+              "after_paragraph": 1,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "第一方CNAME伪装加载",
+                  "detail": "客户端访问 s-cdn.anthropic.com，DNS层面实际指向 b-0.hexagon-cdn.com 并拉取缓存脚本 s.js。"
+                },
+                {
+                  "step": "02",
+                  "title": "嵌入指纹脚本与证书",
+                  "detail": "25,301字节的 s.js 捆绑 fingerprintjs2 与 hexagon-analytics.com，携带 Sift Science, Inc. TLS证书链。"
+                },
+                {
+                  "step": "03",
+                  "title": "触发1×1像素GIF信标",
+                  "detail": "页面浏览请求打向 497750.gif，返回 HTTP/1.1 200 与 GIF89a 图像体并携带账户标识。"
+                },
+                {
+                  "step": "04",
+                  "title": "回传标题与约75项参数",
+                  "detail": "URL携带 ui/uu/S 会话ID、/chat/ 路径、明文私人对话标题及约75项硬件与浏览器指纹。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "「超出测试所需」的官方自白，碰上全网自查与证据保全潮",
+          "paragraphs": [
+            "面对舆论压力，Anthropic承认于12月15日至27日期间面向不到10%的Claude Desktop个人账户（覆盖Free、Pro、Max与Ultra）运行了反欺诈设备检测，初衷是打击批量注册与倒卖的虚假账号。公司强调未读取对话正文或文档内容，但也不得不承认代码范围**「超出测试所需」**。",
+            "但文件`2fc9766c30157916_0`（25,301字节，`2026-11-24`缓存）证实，`s-cdn.anthropic.com/s.js`早已捆绑`fingerprintjs2`与`hexagon-analytics.com`及Sift证书链，说明信标运行远早于12月「Umber Finch」测试。",
+            "随着原告在诉状中承认「仅安装软件尚不足以证明特定电脑已被检测」，外部用户的自查需求瞬间爆发。开源取证仓库不仅给出了SHA-256校验文件，还直接附带一条macOS本地`grep`命令，让每位桌面端用户都能当场翻查自己的`Cache_Data`目录，核实个人账户是否曾将对话标题送往外部接口。"
+          ],
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Anthropic官方口径 vs 开源本地缓存取证",
+              "caption": "基于 Anthropic 公开回应与 GitHub 开源仓库 claude-sift-beacon-evidence 的事实对照",
+              "after_paragraph": 1,
+              "left": {
+                "title": "Anthropic 官方回应与整改",
+                "badge": "官方声明",
+                "points": [
+                  "12月15–27日反欺诈测试仅触达不到10%个人桌面账户",
+                  "收集设备ID、硬件细节、安全设置、VPN及远程管理状态",
+                  "声明未读取聊天内容、文档或键盘输入，仅识别批量伪造账号",
+                  "承认代码范围「超出测试所需」并称正删除数据（受法定留存约束）"
+                ]
+              },
+              "right": {
+                "title": "本地缓存取证揭示的现实",
+                "badge": "原始缓存",
+                "points": [
+                  "样本时间横跨2026年9月11日与11月24日，早于12月专项测试",
+                  "通过 s-cdn.anthropic.com 第一方CNAME伪装向 Sift 传输数据",
+                  "信标虽无消息正文，但明文携带私人健康等敏感对话标题",
+                  "同步绑定账户UUID（ui/uu/S）、聊天路径及约75项指纹参数"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "从GitHub校验到declauding.org：AI桌面端信任防线迎大考",
+          "paragraphs": [
+            "更令开发者社区警觉的是隐私请求的合规通道。12月31日，社区工具`declauding.org`迅速登顶HN讨论（获261赞），提供一键式表单帮助用户生成发往`privacy@anthropic.com`的正式邮件，引导用户以Claude注册邮箱要求披露数据流向，并依法请求保全与此次检测相关的全部后台记录。",
+            "此前一天，Claude Code团队成员Addy Osmani已于12月29日就缺乏透明度单独致歉。而原告方的诉求显然不止于道歉：除了金钱赔偿与返还所得，诉状还要求法院下达禁令，限制Anthropic利用设备信息关联不同账户，并强制未来任何本地检测前必须获得用户单独授权。",
+            "目前，**案件仍处于初始立案阶段，法院尚未认证集体或就实体问题作出裁决**。但对所有押注桌面级AI Agent的厂商而言，这记警钟已然敲响：当AI助手以系统级权限常驻用户电脑，任何把「反欺诈」藏进静默更新或CNAME伪装的做法，终将在本地缓存与法律放大镜下无所遁形。"
+          ],
+          "callout": "当AI客户端深入用户本地操作系统，安全边界不再只是云端不训练承诺，而是每一次本地探测、每一条CNAME解析都必须经得起透明审计。"
+        }
+      ],
+      "figure": {
+        "title": "事件关键坐标",
+        "items": [
+          {
+            "label": "集体诉讼",
+            "text": "2026年12月30日提交56页诉状，含11项指控，拟议集体索赔超500万美元，法院尚未认证或裁决"
+          },
+          {
+            "label": "缓存取证",
+            "text": "开源文件 198745b96454e578_0 证实第一方CNAME伪装向Sift回传明文对话标题与约75项指纹"
+          },
+          {
+            "label": "社区响应",
+            "text": "取证仓库获HN 88赞，证据保全工具 declauding.org 获HN 261赞，直指 privacy@anthropic.com"
+          }
+        ]
+      },
+      "sources": [
+        "Hall Attorneys 诉状",
+        "GitHub 原始取证",
+        "Notebookcheck"
+      ]
+    },
+    {
+      "id": "20261231-openai-codex-forced-reset-paradox",
+      "title": "提前57分钟才发X通知！OpenAI连续5天「突袭重置」反惹众怒，开发者195单位周预算被砍成100",
+      "summary": "12月31日，OpenAI产品负责人Thibault Sottiaux再度致歉并推翻「最后一次」承诺，宣布跨年加推自动配额重置。然而从圣诞起连续多轮强制全局重置因顺延周刷新时钟、不入30天历史面板，反而令Plus与Pro用户蒙受算力缩水与加购包过期损失。",
+      "category": "大模型头条",
+      "is_top": false,
+      "published_at": "2026-12-31T18:06:00+08:00",
+      "cover": "/covers/articles/20261231-openai-codex-forced-reset-paradox.webp",
+      "cover_caption": "OpenAI跨年配额连续强制重置引发付费开发者强烈反弹",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "配额机制"
+      ],
+      "sections": [
+        {
+          "heading": "「最后一次」成空文：共享配额池上线引爆算力焦虑",
+          "paragraphs": [
+            "送免费算力本该是跨年福利，为何却逼出开发者论坛里高悬的「留着你的强制全局重置！」抗议帖？12月31日，OpenAI Codex与ChatGPT核心产品负责人Thibault \"Tibo\" Sottiaux在X上再度致歉，推翻此前「最后一次」重置的表态，宣布跨年夜再推新一轮自动配额重置。",
+            "这场混乱源自12月落地的**ChatGPT与Codex共享配额池改革**。Plus、Pro与Business套餐将两端Token计量并入同一配额池，高阶推理、语音与图像均共用额度，仅Instant即时文本免扣。加上GPT-6.3 Astra、Codex持久模式与GPT-Live-1.2消耗极快，额度频频告急。",
+            "早在11月26日，Sottiaux就曾因修复GPT-6.2 Astra与Sol自11月17日上线以来的计费低估缺陷，令用户触达Astra限额加快**40%**、Sol加快**25%**。当时OpenAI选择向付费账户发放1次「预存重置」（低于80%额度可手动兑换），11月24日也曾向Business账号提供该7天格式。"
+          ]
+        },
+        {
+          "heading": "「送福利」变「砍预算」：顺延刷新时钟的算术陷阱",
+          "paragraphs": [
+            "进入圣诞假期后，OpenAI却弃用了可自主触发的预存重置，转而在12月25日至28日连续四天推送强制全局重置，并在29日与31日接连加码。问题在于，根据OpenAI规则，**每一次强制重置都会将原本的7天周期时钟推后重算**，而用户的月度账单日却纹丝不动。",
+            "开发者`syedafahmy`在社区晒出一笔账：按每周100单位算，原计划周末前留95单位配合周一`23:35 GMT`刷新，本可动用**195单位**；但强制重置将95%补满至100%并把刷新延至下周日`08:07 GMT`，表面送5单位，实则当周预算缩水为**100单位**。",
+            "受伤的不止这一位规划型用户。一名日本时间Plus订阅者在12月28日剩88%周余额时被强行「补满」，代价是下次刷新从1月3日延后至1月4日，凭空推迟近**22小时**；另有月付200美元的Pro开发者痛批，由于月底过期的额外加购包只有在周配额归零后才开始扣减，反复补满的周配额反而彻底锁死了加购包的消耗通道。"
+          ],
+          "callout": "当「免费补满」不经同意就重置7天倒计时，本质上是把闲置期的小恩小惠，置换成高频开发者在冲刺窗口期的确定性算力亏损。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "同一周预算下的「自主节奏」vs「强制重置」算力落差",
+              "caption": "基于 OpenAI 开发者社区用户 syedafahmy 与 Plus/Pro 订阅者实测反馈整理",
+              "after_paragraph": 1,
+              "left": {
+                "title": "原定刷新计划（无强制重置）",
+                "badge": "195单位可用",
+                "points": [
+                  "周末前预留95单位配合周一23:35 GMT刷新，可连续投入195单位",
+                  "日本时区Plus用户按原定1月3日准时迎来新一轮满额周期",
+                  "200美元Pro用户周配额耗尽后可顺利消耗月底过期的加购包"
+                ]
+              },
+              "right": {
+                "title": "遭遇强制全局重置后",
+                "badge": "缩水至100单位",
+                "points": [
+                  "仅补回5%余额却将下次刷新推至下周日08:07 GMT，损失95单位窗口",
+                  "日本时区Plus用户88%余额补满后，下次刷新被顺延近22小时",
+                  "周配额池被反复填满，月底到期加购包被迫过期作废"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "57分钟预告与黑箱规则：催生23万次点击的民间预测站",
+          "paragraphs": [
+            "更令付费群体窒息的是配额治理的极度不透明。12月28日美西时间15:03，Sottiaux才在X上发帖予告16:00实施重置，窗口期仅有**57分钟**；面对用户追问为何不能提前通知，他在16:58仅回了一句「We will reset again tomorrow」，对具体时间、适用套餐与地区只字未提。",
+            "OpenAI于12月28日更新的官方说明更添疑云：所谓「全局」既不保证全员覆盖，也不会记入桌面端30天历史面板，客服不受理补发且即时重置已暂停。官方黑箱催生了民间预测站`Will Codex Reset`，靠追踪Sottiaux发帖估算重置，已吸引超4,000名订阅者、点击达**237,775次**。"
+          ],
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Codex配额震荡与开发者社区观测指标",
+              "caption": "数据源自 Notebookcheck、WindowsForum 与 Will Codex Reset 公开记录",
+              "after_paragraph": 0,
+              "metrics": [
+                {
+                  "value": "+40%",
+                  "label": "Astra限额触达提速",
+                  "note": "11月26日修复计费低估后（Sol加快25%）"
+                },
+                {
+                  "value": "57分钟",
+                  "label": "12月28日X预告提前量",
+                  "note": "15:03 PST发帖宣布16:00 PST重置"
+                },
+                {
+                  "value": "237,775",
+                  "label": "预测站用户请求点击数",
+                  "note": "Will Codex Reset已聚集超4,000订阅"
+                },
+                {
+                  "value": "0条",
+                  "label": "30天历史面板留痕数",
+                  "note": "官方规则明确全局重置不计入历史记录"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "配额机制关键脉络",
+        "items": [
+          {
+            "label": "计费收紧",
+            "text": "11月底修复低估令Astra触限加快40%、Sol加快25%，12月ChatGPT与Codex正式并池计量"
+          },
+          {
+            "label": "时钟悖论",
+            "text": "强制重置顺延周刷新时钟，使195单位周预算实测缩水为100，并阻塞月底加购包消耗"
+          },
+          {
+            "label": "沟通黑箱",
+            "text": "仅靠X账号提前57分钟预告且不入30天历史面板，迫使超4,000名开发者依赖民间预测站"
+          }
+        ]
+      },
+      "sources": [
+        "FindGoodAI",
+        "Notebookcheck"
+      ]
+    },
+    {
+      "id": "20261231-us-five-agency-pqc-ai-crypto-alert",
+      "title": "美国五大机构紧急点名四大算法！AI撕开椭圆曲线裂缝，Chrome明年3月断链、P-256后年起禁新",
+      "summary": "12月30日，美国五大机构联合点名必须优先替换的四大加密算法族，宣布P-256与Ed25519将于2027年底禁新，Chrome更将在2027年3月率先停信P-256 CA链。背后直指AI实验室未公开数学突破与GPT-6.3 Astra引发的密码学警报。",
+      "category": "算力风向",
+      "is_top": false,
+      "published_at": "2026-12-31T18:05:00+08:00",
+      "cover": "/covers/articles/20261231-us-five-agency-pqc-ai-crypto-alert.webp",
+      "cover_caption": "美国五大机构联手按下后量子密码迁移加速键",
+      "tags": [
+        "NSA",
+        "抗量子加密",
+        "AI安全"
+      ],
+      "sections": [
+        {
+          "heading": "五大机构罕见联手：四大算法族被列入优先淘汰清单",
+          "paragraphs": [
+            "距离2027年仅剩最后几十小时，华盛顿拉响了最高级别的加密资产警报。美东时间12月30日，美国ODNI、ONCD、NSA、CISA与NIST五大情报、网安及标准机构联合发布声明，重申自12月2日以来的严峻判断：美国顶尖研究实验室的数学发现，正在威胁现行传统公钥密码体系。",
+            "声明直接圈定必须加速切换至后量子密码（PQC）的四大算法族。其中，**DSA数字签名、过时Diffie-Hellman组（如IKE 22/23/24组）以及基于椭圆曲线的配对算法**被列为最脆弱的第一梯队，五大机构要求立即禁用于新系统并尽快替代，若暂无法撤除须叠加额外防护层。",
+            "波及普通互联网用户最广的则是第四类——**384位以下素数域椭圆曲线**，机构明确点名ECDH P-256、ECDSA P-256与Ed25519。NIST已将其列为弃用，2027年12月31日后禁用于新签名与新密钥；P-384、P-521及2048位以上RSA延至2028年后弃用、2032年底止新。"
+          ],
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "美国五大机构点名的四大待替换算法族与NIST新限期",
+              "caption": "依据 ODNI/ONCD/NSA/CISA/NIST 联合声明及 NIST 最新密码迁移时间表整理",
+              "after_paragraph": 1,
+              "items": [
+                {
+                  "title": "DSA、过时DH组（IKE 22/23/24）与椭圆曲线配对",
+                  "detail": "被认定为最脆弱算法，禁止任何新部署，须立即替换或在过渡期施加隔离与叠加防护。",
+                  "tag": "立即移除"
+                },
+                {
+                  "title": "P-256、Ed25519等384位以下素数域椭圆曲线",
+                  "detail": "NIST已列为弃用；2027年12月31日后禁用于新签名与新密钥（仅允许验证历史旧签名）。",
+                  "tag": "2027年底止新"
+                },
+                {
+                  "title": "P-384、P-521、≥2048位RSA与安全素数DH",
+                  "detail": "2028年内仍可作临时缓冲，2028年后弃用并于2032年12月31日后禁止新用。",
+                  "tag": "2032年底止新"
+                },
+                {
+                  "title": "目标标准：ML-KEM、ML-DSA、SLH-DSA与CNSA 2.0",
+                  "detail": "全面转向NIST PQC标准或含PQC的混合密钥交换；涉密国家安全系统须迁移至CNSA 2.0。",
+                  "tag": "终极目标"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Chrome 2027年3月先断链！倒计时如何倒逼科技巨头抢跑",
+          "paragraphs": [
+            "真正让全行业感到紧迫的，是128位安全强度的P-256竟然罕见地比112位RSA更早被判「死刑」，且浏览器生态已率先卡死节点。Google计划自**2027年3月15日**起在Chrome中停止信任包含P-256 CA密钥的证书链——留给全网证书基础设施排查和替换的时间已不足十五个月。",
+            "面对并行截止线，科技巨头正全速重排优先级。**微软**已将关键产品的抗量子迁移死线从2029年提前至**2027年底**，并加入Linux基金会后量子密码联盟；处于风暴中心的**OpenAI与Anthropic**节奏更紧，计划在**2027年中**率先把自身系统切换至NIST PQC标准。",
+            "针对无法一步到位的小型机构，五大机构给出的过渡原则也十分明确：按数据保密期限、是否守护核心信任根、外网暴露面以及迁移工程周期四项因子排定次序，优先启用混合密钥交换，或以P-384、RSA-3072作为临时垫脚石，同时做好架构解耦以应对2032年的下一轮切换。"
+          ],
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "2027—2032 抗量子密码迁移与主流厂商抢跑时间轴",
+              "caption": "整合 Chrome 证书停信、头部AI实验室与微软调整后时间线及 NIST 官方节点",
+              "after_paragraph": 1,
+              "steps": [
+                {
+                  "step": "2027.03",
+                  "title": "Chrome停信P-256 CA链",
+                  "detail": "3月15日起Chrome不再信任P-256 CA证书链，直接倒逼全网TLS与根证书率先改造。"
+                },
+                {
+                  "step": "2027年中",
+                  "title": "OpenAI与Anthropic率先切换",
+                  "detail": "两家前沿AI实验室计划在2027年中期完成自身基础设施向NIST后量子标准的迁移。"
+                },
+                {
+                  "step": "2027.12",
+                  "title": "P-256禁新与微软新死线",
+                  "detail": "12月31日起NIST禁止P-256/Ed25519新签名与新密钥；微软亦将原2029年死线提前至此。"
+                },
+                {
+                  "step": "2032.12",
+                  "title": "P-384与RSA全面止新",
+                  "detail": "P-384、P-521及2048位以上RSA于2028年后弃用，2032年底彻底禁止新用，全栈收口至ML-KEM/ML-DSA。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "幕后导火索：GPT-6.3 Astra数学攻防与NSA的「研究禁令」",
+          "paragraphs": [
+            "究竟是什么数学突破让华盛顿罕见喊出「赢得技术竞赛」的战时口号？迄今五大机构仍对具体漏洞细节严格保密，理由是公开细节会直接为攻击者递刀子。但多方信源直指OpenAI与Anthropic内部尚未公开的前沿数学研究，正是这波跨年密改风暴的直接扳机。",
+            "更具体的一块拼图来自学界：清华大学数学学者**Kaiyi Zhang**此前公开披露，他已借助OpenAI的**GPT-6.3 Astra**提出了一种针对椭圆曲线密码学的理论攻击方法。报道称，NSA随后已要求OpenAI与Anthropic暂停密码学研究，并将未来相关探索限制在经该机构协调批准的小规模团队内部。"
+          ],
+          "callout": "当大模型开始独立或辅助人类撬动椭圆曲线的数学根基，后量子加密不再只是防备未来量子计算机的远虑，而是AI时代迫在眉睫的近忧。"
+        }
+      ],
+      "figure": {
+        "title": "PQC迁移与AI安全焦点",
+        "items": [
+          {
+            "label": "四大淘汰族",
+            "text": "DSA、过时DH组（IKE 22/23/24）与配对算法最脆弱须立即移除；P-256/Ed25519将于2027年底禁新"
+          },
+          {
+            "label": "迁移加速",
+            "text": "Chrome将于2027年3月15日停信P-256 CA链；微软提前至2027年底，OpenAI与Anthropic瞄准2027年中"
+          },
+          {
+            "label": "AI触发点",
+            "text": "清华学者Kaiyi Zhang借GPT-6.3 Astra提出椭圆曲线理论攻击，NSA已限制两家头部实验室密码研究范围"
+          }
+        ]
+      },
+      "sources": [
+        "The Decoder",
+        "PostQuantum"
+      ]
+    },
+    {
+      "id": "20261231-xeeagi-vision-xeedive-sparse-agent",
+      "title": "Token狂省90%、速度暴涨9.12倍！清华两代Nature封面班底出手，用类脑稀疏视觉正面硬刚OpenAI",
+      "summary": "ChatGPT Pro每周额度只够OpenAI Skydive跑约5小时。12月31日，清华两代Nature封面班底创办的晰见科技发布`XeeAGI-Vision`与`Xeedive`，用双稀疏技术实现4K视觉Token降近九成、打靶快9.12倍。",
+      "category": "Agent实战",
+      "is_top": false,
+      "published_at": "2026-12-31T18:04:00+08:00",
+      "cover": "/covers/articles/20261231-xeeagi-vision-xeedive-sparse-agent.webp",
+      "cover_caption": "晰见科技推出时空稀疏视觉大模型XeeAGI-Vision与电脑操作智能体Xeedive",
+      "tags": [
+        "XeeAGI",
+        "视觉大模型",
+        "GUI智能体"
+      ],
+      "sections": [
+        {
+          "heading": "两代Nature封面班底：掀翻稠密视觉算力死结",
+          "paragraphs": [
+            "OpenAI `Skydive` 点燃了GUI与具身智能赛道，但全屏持续Token化的算力账单同样惊人。即便用户手握ChatGPT Pro账号，每周全部额度换算下来也只够其连续运行约5小时，实时视觉成本已成落地最大瓶颈。",
+            "12月31日，清华大学类脑中心核心团队创办的晰见科技正式推出时空稀疏视觉大模型 `XeeAGI-Vision`，并上线Hugging Face主页。团队没有小修小补推理框架，而是直接从输入底层重构AI看世界的方式。",
+            "三位掌舵人手握两篇《Nature》封面：2019年「天机芯」共同一作吴双任大模型CTO，五年后「天眸芯」一作杨哲宇任CEO、共同一作王韬毅任集成电路CTO，团队把近十年类脑感知积淀转化为新一代产品。"
+          ],
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "XeeAGI-Vision 核心性能与稀疏能效指标",
+              "caption": "时空双稀疏架构在高分辨率与高帧率场景下同步实现极低延迟与大幅Token削减",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "1,478",
+                  "label": "4K单帧视觉Token",
+                  "note": "由14,080骤降近90%"
+                },
+                {
+                  "value": "116ms",
+                  "label": "4K首Token延迟",
+                  "note": "精准识别远景箱体小字"
+                },
+                {
+                  "value": "66.6",
+                  "label": "21项基准均分",
+                  "note": "开源第一，距GPT-6 Sol差0.8"
+                },
+                {
+                  "value": "8 / 8",
+                  "label": "0.1秒电弧捕获",
+                  "note": "30fps全命中，省Token 83%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "TD+SD双稀疏实测：4K省九成Token，0.1秒电弧全中",
+          "paragraphs": [
+            "传统视觉大模型习惯用均匀网格铺满全屏，不管画面是否静止都全量切片编码。`XeeAGI-Vision` 则引入**时间差分（TD）与空间差分（SD）**两道动态筛选，让视觉网格只跟着真正发生动作的局部「活」起来。",
+            "时间上TD除定期保留关键帧锚定全局外，只对变化区域高频采样；空间上SD对关键细节细切、无关背景粗尺度略过。由此在4K像素增至720P九倍时，视觉Token反从14080降至1478个，首Token延迟仅116毫秒。",
+            "面对0.1秒受电弓电弧，常规每秒4帧采样极易漏检，而它在30fps下连测8次全部精准捕获并省83%Token。21项视频基准测试中，它以66.6均分登顶开源第一，仅距 `GPT-6 Sol` 0.8分，运动、时序与三维理解均夺魁。"
+          ],
+          "callout": "把算力留给变化的像素，不再重复编码静止背景，这正是类脑双稀疏架构打破稠密魔咒的关键。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Xeedive vs OpenAI Skydive 实战效率对决",
+              "caption": "在输入前端完成时空冗余剔除后，Xeedive在高频决策与长程操作中全面拉开速度差距",
+              "after_paragraph": 2,
+              "left": {
+                "title": "Xeedive（晰见科技）",
+                "badge": "前端稀疏输入",
+                "points": [
+                  "合成数字22秒走207步合出256，以2236比396大比分胜出",
+                  "平均每帧仅耗176视觉Token，上下文占用低至13.9%",
+                  "30靶极速打靶耗时2.5秒，完成速度达Skydive的9.12倍",
+                  "Minecraft石器时代6步任务耗时48.29秒，快出3.23倍"
+                ]
+              },
+              "right": {
+                "title": "OpenAI Skydive",
+                "badge": "全屏稠密流",
+                "points": [
+                  "同期最大仅合出64，最终以396分大幅落后于Xeedive",
+                  "全画面无论变化与否持续稠密Token化，额度消耗极快",
+                  "30靶极速打靶耗时22.8秒，实时视觉反馈链路明显承压",
+                  "Minecraft石器时代6步任务耗时156.03秒，受困高频重算"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "快9.12倍反杀Skydive：重构AI原生视觉底座",
+          "paragraphs": [
+            "依托稀疏底座，电脑操作智能体 `Xeedive` 同步亮相。合成数字实战中，它在22秒狂走207步率先合出256，同期 `Skydive` 仅合出64，最终2236比396大胜，平均每帧只耗176个Token、上下文占13.9%。",
+            "在极速操作与长程任务中优势更显：30靶打靶测试，`Xeedive` 仅用2.5秒全中，比 `Skydive` 的22.8秒快9.12倍；Minecraft「石器时代」6步任务里，它以48.29秒击败对手156.03秒，快3.23倍。",
+            "此外，团队推出端侧 `Token Camera` 与云端 `Token Server`，在进GPU集群前直接输出稀疏视觉Token。杨哲宇判断，两年内给人看的视觉技术与给AI看的视觉技术将分化为两条完全不同的赛道。"
+          ]
+        }
+      ],
+      "figure": {
+        "title": "核心档案",
+        "items": [
+          {
+            "label": "核心班底",
+            "text": "清华「天机芯」共同一作吴双与「天眸芯」一作杨哲宇、共同一作王韬毅"
+          },
+          {
+            "label": "稀疏战绩",
+            "text": "4K视觉Token降至1,478省近九成，21项视频基准66.6均分开源第一"
+          },
+          {
+            "label": "智能体提速",
+            "text": "Xeedive打靶2.5秒快Skydive 9.12倍，Minecraft石器时代快3.23倍"
+          }
+        ]
+      },
+      "sources": [
+        "量子位"
+      ]
+    },
+    {
+      "id": "20261231-arxiv-looped-rsi-schmidhuber",
+      "title": "零分种群也能逆天翻盘！Schmidhuber团队祭出Looped-RSI，智能体自进化得分暴涨9.9倍",
+      "summary": "传统递归自我改进困于「发现碎片化」与「能力改进器强耦合」。12月29日，Jürgen Schmidhuber团队提交36页论文提出`Looped-RSI`，靠周期性种群整合拿下基线9.9倍高分，全员零分也能抢救出有效进展。",
+      "category": "硬核论文",
+      "is_top": false,
+      "published_at": "2026-12-31T18:03:00+08:00",
+      "cover": "/covers/articles/20261231-arxiv-looped-rsi-schmidhuber.webp",
+      "cover_caption": "Looped-RSI通过周期性种群整合打破分支递归自我改进的碎片化困局",
+      "tags": [
+        "RSI",
+        "Schmidhuber",
+        "智能体进化"
+      ],
+      "sections": [
+        {
+          "heading": "分支自进化的两大死穴：碎片化与耦合遗传",
+          "paragraphs": [
+            "递归自我改进（RSI）正越来越依赖在自我修改智能体种群上做分支搜索。但12月29日提交arXiv的36页论文 `arXiv:2612.47265` 直指痛点，认为这种主流的树状演化范式存在两个无法回避的结构性缺陷。",
+            "第一是**演化发现碎片化**。并行延伸的多个分支往往各自积累了互补的有效洞察，比如有的分支改对了全局探索策略，有的修好了关键工具调用漏洞，但这些突破被困在孤立血脉里，种群中没有任何单一智能体能同时集齐全部成果。",
+            "第二是**任务与自改能力耦合遗传**。现有流程常直接挑选当前任务跑分最高的个体来负责改写下一代，却忽视了一个事实：直接解任务靠即时环境奖励，而判断谁擅长改写智能体，必须看其后代的整体质量，两者反馈形式截然不同。"
+          ],
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "传统分支式 RSI vs Looped-RSI 核心机制差异",
+              "caption": "从孤立谱系的单兵优胜劣汰，转向全种群证据整合与双轨独立遗传",
+              "after_paragraph": 2,
+              "left": {
+                "title": "传统分支式 RSI",
+                "badge": "单兵谱系筛选",
+                "points": [
+                  "仅在现有智能体个体中择优保留，无法融合跨分支洞察",
+                  "互补探索成果分散在不同血脉，难以汇聚到单一继任者",
+                  "任务能力与自我改进能力捆绑遗传，忽视反馈信号差异",
+                  "初始个体全员零分时缺乏梯度线索，搜索极易陷入停滞"
+                ]
+              },
+              "right": {
+                "title": "Looped-RSI",
+                "badge": "周期性种群整合",
+                "points": [
+                  "推理全种群累积探索证据，直接构造融合各方优点的新继任者",
+                  "让分散在搜寻过程中的局部发现汇流，形成可传承的整体优势",
+                  "按后代真实表现单独整合改进器，实现任务与改写能力解耦",
+                  "全员零分种群仍可抢救有效进步，且改进器可迁移至新环境"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "周期性种群整合：改进器与执行者彻底分家",
+          "paragraphs": [
+            "为此，Firas Laakom、Li Nanbo、Piotr Piękos与Jürgen Schmidhuber等八位学者提出 `Looped-RSI`。它在分支演化中嵌入**周期性种群级整合**，不再受限于从现成个体中选优，而是把整代搜索痕迹统一作为推理素材。",
+            "每到整合周期，系统会对全种群积累的跨谱系证据展开统一推理，像拼图般融合散落在各分支的局部突破，直接构造出一个全新的继任智能体。即便某些探索分支最终未能独立夺冠，它摸索出的关键洞见也能汇入主干延续进化。",
+            "更巧妙的是，「改进器」被从任务执行者身上剥离出来。`Looped-RSI` 专门依据改进器所产出后代的综合质量，对其自身实施**独立整合**。任务执行能力与自我改写能力各自依循适配的反馈独立进化，不再互相掣肘。"
+          ],
+          "callout": "递归进步不必被囚禁在单一谱系或个体状态里，它可以涌现于全种群搜索过程，并通过整合变得可遗传。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "Looped-RSI 周期性种群整合闭环",
+              "caption": "每轮分支探索结束后通过种群级证据推理合成继任者，并单独进化改进器",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "多谱系分支探索",
+                  "detail": "智能体种群在交互环境中并行修改并积累差异化轨迹"
+                },
+                {
+                  "step": "02",
+                  "title": "全种群证据汇总",
+                  "detail": "跨越单一谱系边界，统一收集并推理种群沉淀的互补洞见"
+                },
+                {
+                  "step": "03",
+                  "title": "构造全新继任者",
+                  "detail": "不局限于挑选现成最优个体，而是合成融合多方突破的新状态"
+                },
+                {
+                  "step": "04",
+                  "title": "独立整合改进器",
+                  "detail": "依据所产出后代的质量反馈，单独迭代升级自我改进模块"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "9.9倍碾压HyperAgent，全员零分照样翻盘",
+          "paragraphs": [
+            "研究团队同时采用 `Qwen` 与 `Gemini` 模型，在 `BabyAI`、`Crafter` 与 `MiniHack` 等交互式环境展开评测。在同等或更低的总推理成本下，`Looped-RSI` 生成了明显更强且更稳健的自我改进轨迹。",
+            "在多组横向对决中，`Looped-RSI` 取得的最高得分一举冲到强力基线 `HyperAgent` 的 **9.9倍**。这一跃升表明，制约自进化上限的往往不是单步推理不够强，而是常规分支搜索把大量算力耗散在互不相通的碎片化试错中。",
+            "最惊艳的是极端冷启动测试：即使初始种群里**每一个个体拿到的奖励全都是零分**，整合机制依然能从全军覆没的探索轨迹里抢救出可观的实质进展。而且单独整合锤炼出的改进器，无需推倒重来就能直接迁移到未见过的全新环境。"
+          ]
+        }
+      ],
+      "figure": {
+        "title": "核心档案",
+        "items": [
+          {
+            "label": "核心论文",
+            "text": "arXiv:2612.47265，36页，Jürgen Schmidhuber等八位学者联合发表"
+          },
+          {
+            "label": "性能突破",
+            "text": "基于Qwen与Gemini测试，同等或更低成本下最高达HyperAgent的9.9倍"
+          },
+          {
+            "label": "涌现特性",
+            "text": "全员零分种群仍可抢救出有效进展，整合后的改进器支持跨环境迁移"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "id": "20261231-arxiv-machine-studying-khattab",
+      "title": "MIT和Omar Khattab定义「机器备考」：AI刷题越狠越能跨界迁移，但离天花板还差得远",
+      "summary": "把AI扔进没有预设考纲的新代码库，它能提前备考再参加开卷考试吗？12月29日，MIT CSAIL与Omar Khattab团队发表论文提出「机器备考」与`StudyBench`，发现主动练习提升最猛，但学到的竟主要是跨库通用的开卷技巧。",
+      "category": "硬核论文",
+      "is_top": false,
+      "published_at": "2026-12-31T18:02:00+08:00",
+      "cover": "/covers/articles/20261231-arxiv-machine-studying-khattab.webp",
+      "cover_caption": "MIT研究团队提出Machine Studying范式与StudyBench基准，量化AI自主备考效率",
+      "tags": [
+        "Omar Khattab",
+        "MIT",
+        "StudyBench"
+      ],
+      "sections": [
+        {
+          "heading": "别只比开卷总分：MIT重新定义AI「专业度」",
+          "paragraphs": [
+            "接手陌生项目时，优秀工程师会先通读核心代码并梳理逻辑，好在排查问题时又快又准。12月29日提交arXiv的39页论文 `arXiv:2612.47254` 将这种前置准备抽象为全新研究问题——**机器备考（Machine Studying）**。",
+            "MIT CSAIL与OASYS实验室的Jacob Xiaochen Li、Rick Battle与Omar Khattab设定了严苛场景：智能体进入毫无预设考纲与下游任务标注的新领域，仅凭一份原始声明式语料库自主备考，随后参加开卷考试。",
+            "因为测试时投入更多推理算力总能推高准确率，单比静态总分已失去意义。作者将**专业度（expertise）**严格定义为把推理算力转化为准确率的效率，即性能-算力曲线下的加权面积，用于衡量备考是否真省算力。"
+          ],
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "StudyBench 基准构建原理与核心评估尺度",
+              "caption": "在缺乏人类专家的陌生领域，利用三重不对称性自动化生成开卷专业度测试",
+              "after_paragraph": 2,
+              "items": [
+                {
+                  "title": "信息不对称性",
+                  "detail": "出题侧持有更完整的全局或真值验证线索，倒逼答题侧主动在语料中检索求证",
+                  "tag": "自动出题"
+                },
+                {
+                  "title": "结构不对称性",
+                  "detail": "借助代码库天然的模块依赖与执行结构约束问题设计，无需人工逐题标注",
+                  "tag": "7个代码库"
+                },
+                {
+                  "title": "算力不对称性",
+                  "detail": "允许出题阶段消耗更高推理成本筛选难题，用于检验受试智能体的测试效率",
+                  "tag": "防作弊"
+                },
+                {
+                  "title": "专业度定义指标",
+                  "detail": "量化性能-算力曲线下的加权面积，而非单一算力预算下的孤立准确率数字",
+                  "tag": "核心标尺"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "三重不对称造出StudyBench：四大策略同台竞技",
+          "paragraphs": [
+            "要在缺少现成人类专家的新领域自动评测专业度，难点在于低成本生成高质量且防作弊的开卷考题。研究团队利用**信息、结构与算力三重不对称性**，跨越7个真实代码库自动化构建出开卷评测基准 `StudyBench`。",
+            "在 `StudyBench` 上，团队把AI常用的四种备考策略拉上同一擂台做系统对照：**通读（reading）**只顺着原始语料梳理理解，**死记（memorization）**侧重内部记忆巩固，**自主练习（practice）**自己出题模拟演练，**脚手架（scaffolding）**则搭建辅助结构。",
+            "对比结果非常明确：相较于被动通读与死记硬背，**主动练习（practice）带来的专业度提升最为显著**。经过充分自主出题与模拟推演的智能体，在开卷测试时能大幅减少无效翻找，以更低的推理算力直接锁定关键证据。"
+          ],
+          "charts": [
+            {
+              "kind": "quadrant",
+              "title": "Machine Studying 四大备考策略对比象限",
+              "caption": "系统评测通读、死记、主动练习与脚手架四种方式对算力转化效率的真实影响",
+              "after_paragraph": 2,
+              "quadrants": [
+                {
+                  "tag": "Reading",
+                  "title": "通读语料",
+                  "detail": "直接顺读原始声明式语料以建立初步认知，但缺乏针对性检索训练"
+                },
+                {
+                  "tag": "Memorization",
+                  "title": "死记硬背",
+                  "detail": "侧重对语料片段进行静态巩固，面对复杂开卷推理时算力转化有限"
+                },
+                {
+                  "tag": "Practice",
+                  "title": "自主出题练习",
+                  "detail": "专业度提升最显著，但其增益令人意外地高度跨语料库迁移"
+                },
+                {
+                  "tag": "Scaffolding",
+                  "title": "构建脚手架",
+                  "detail": "围绕原始文档搭建检索与结构化辅助底座，仍远未触及理论上限"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "惊人反转：刷题增益跨库迁移，上限仍遥不可及",
+          "paragraphs": [
+            "原本研究团队以为，主动练习换来的亮眼高分意味着智能体真正吃透了手头这一个特定代码库的专属架构与隐晦细节。然而接下来的一组跨语料库消融测试，却意外揭开了一个令研究者深感惊讶的反直觉信号。",
+            "实验发现，主动练习带来的大部分专业度增益**竟然能够高度迁移至完全陌生的其他语料库**。这说明智能体在刷题中真正学到的并非特定代码库的领域专长，而是**与具体领域无关的通用开卷检索、线索定位与高效答题技巧**。",
+            "更值得警醒的是，在 `StudyBench` 上所有已测方法的最终得分都**远远低于基准的理论上限**。当前AI只是练会了更聪明地翻阅开卷资料，如何让智能体真正内化陌生领域的专家级直觉，机器备考仍是亟待突破的前沿开放难题。"
+          ],
+          "callout": "智能体靠刷题练出了一身通用的开卷应试技巧，却远未吃透陌生领域的专家直觉，机器备考距天花板仍遥不可及。"
+        }
+      ],
+      "figure": {
+        "title": "核心档案",
+        "items": [
+          {
+            "label": "研究团队",
+            "text": "MIT CSAIL与OASYS实验室Jacob Xiaochen Li、Rick Battle、Omar Khattab"
+          },
+          {
+            "label": "核心基准",
+            "text": "基于三重不对称性横跨7个真实代码库构建开源开卷基准StudyBench"
+          },
+          {
+            "label": "反直觉结论",
+            "text": "主动练习提升最显著但增益高度跨库迁移，所有方法均远低于上限"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
     {
       "id": "20261231-anthropic-foils-hack-fbi-gemini4-breach",
       "title": "FBI 介入 Gemini 4 失窃案、Anthropic 惊险截杀同一波黑客？两大前沿实验室连遭入侵，权重是否外泄成最大悬疑！",
@@ -1555,6 +2319,140 @@
     }
   ],
   "briefs": [
+    {
+      "id": "20261231-b-california-ab853-sb1000-watermark",
+      "category": "算力风向",
+      "published_at": "2026-12-31T18:01:55+08:00",
+      "highlight": "明日生效",
+      "tags": [
+        "加州法案",
+        "隐写水印",
+        "开源监管"
+      ],
+      "title": "加州AI隐写水印新规明日生效，开源模型与托管平台均纳入",
+      "summary": "加州 `AB 853` 与 `SB 1000` 将于 2027 年 1 月 1 日生效，取消 **100 万**月活门槛，要求 AI 生成工具及 GitHub、Hugging Face 等平台嵌入含提供商、日期与标识的隐形水印并提供免费验证器，单次违规最高日罚 **5,000 美元**，引发截图擦除与匿名开源受阻争议。",
+      "sources": [
+        "加州立法公告",
+        "Reclaim The Net"
+      ]
+    },
+    {
+      "id": "20261231-b-fengji-post-ai-manifesto-hn",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-31T18:01:48+08:00",
+      "highlight": "HN 67条热议",
+      "tags": [
+        "冯骥",
+        "AI社会学",
+        "文明红利"
+      ],
+      "title": "冯骥8000字后AI长文引HN热议，提出「AI寄生虫假说」",
+      "summary": "《黑神话：悟空》制作人冯骥撰写的 **8,000 字**长文《后 AI 时代最重要的问题》经 Fred Gao 译介后，12 月 31 日登 Hacker News 热议（64 赞、67 条评论）。文中提出 **「AI 寄生虫假说」**，指 AI 改写奖赏回路令人类自愿供养芯片与电力，警示「中间 90%」脑力岗位受挤压，呼吁推行「文明红利」分配。",
+      "sources": [
+        "Fred Gao 译介",
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "20261231-b-lecun-memorized-internet-jepa",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-31T18:01:41+08:00",
+      "highlight": "炮轰LLM路线",
+      "tags": [
+        "Yann LeCun",
+        "JEPA",
+        "世界模型"
+      ],
+      "title": "LeCun再炮轰纯语言大模型：背下互联网并非真正智能",
+      "summary": "图灵奖得主 Yann LeCun 在 Berggruen Institute 等访谈中再次质疑纯语言大模型路线，12 月 31 日登 Hacker News 热榜。他指出全网文本约 **30 万亿词**仅属有限符号统计插值，而 4 岁儿童通过视觉物理交互吸收的真实世界信息远超文本总和，主张转向 `JEPA` 架构与 **物理世界模型**。",
+      "sources": [
+        "Berggruen 访谈",
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "20261231-b-manifold-ai-300m-a1-phydive",
+      "category": "大模型头条",
+      "published_at": "2026-12-31T18:01:34+08:00",
+      "highlight": "估值破十亿美金",
+      "tags": [
+        "Manifold AI",
+        "具身智能",
+        "世界模型"
+      ],
+      "title": "流形空间获超3亿元A1轮融资，端侧PhyDive跑赢云端大模型",
+      "summary": "流形空间获超 **3 亿元** A1 轮融资，累计超 10 亿元、估值破 **10 亿美元**。公司拟 2027 年 Q1 发超 100B `PhyCoder 2.0` 与 30B+ `flash` 版并适配国产芯片；联合清华的 `PhyDive` 在 RTX 4090 上 1.13 秒获 82.1% 成功率，超越云端 `GPT-6.3 Astra`。",
+      "sources": [
+        "量子位",
+        "流形空间公告"
+      ]
+    },
+    {
+      "id": "20261231-b-vitaura-halo-cellaura-sota",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T18:01:27+08:00",
+      "highlight": "双榜第一",
+      "tags": [
+        "百曜科技",
+        "生命科学",
+        "RSI智能体"
+      ],
+      "title": "百曜科技发布生命科学智能体Vitaura Halo，国际双榜夺冠",
+      "summary": "百曜科技发布 `Vitaura Halo` 并内测 `CellAura`。基于 AIVC 与 RSI，它在 `SciAgentArena` 63 项组学任务获 **87.2/76.6** 分超人类，《Cell》`LongevityBench` 以 **2.100** 均名夺冠，助 `DeepSeek-V4.1-Flash-1017` 由第 16 登顶。",
+      "sources": [
+        "量子位",
+        "百曜科技"
+      ]
+    },
+    {
+      "id": "20261231-b-strict-p2p-mac-tailscale",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T18:01:20+08:00",
+      "highlight": "零中继直连",
+      "tags": [
+        "Mac集群",
+        "Tailscale",
+        "远程控屏"
+      ],
+      "title": "Strict详解Mac点对点控屏架构：Tailscale零中继直连",
+      "summary": "登 HN 的 `Strict` 公开 Mac 经 Tailscale 直连控屏方案，绕过中继与 VNC。TCP 52948 拆分 `.interactiveVideo`（0 帧前瞻 LLRC）与 `.interactiveVoice`（24B 指针/16B 按键），配 **96 kbps** 音频与免密认证，服务 Mac 机群与 **MCP** 远程控制。",
+      "sources": [
+        "Strict 技术博客",
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "20261231-b-arxiv-semantic-agent-oaei2026",
+      "category": "硬核论文",
+      "published_at": "2026-12-31T18:01:13+08:00",
+      "highlight": "兼容Claude Code",
+      "tags": [
+        "本体工程",
+        "MCP",
+        "OAEI 2026"
+      ],
+      "title": "牛津等开源Semantic-Agent：兼容Claude Code",
+      "summary": "牛津等开源 `Semantic-Agent`（`arXiv:2612.47277`），含 **64 个工具**、6 个智能体及 Claude Code MCP。`Claude Haiku 5.5` 在 28 项任务通过 132/139 次；OAEI 2026 Anatomy F1 达 **0.955** 破纪录，数字人文均分 0.81 胜过上届 0.61。",
+      "sources": [
+        "arXiv 论文"
+      ]
+    },
+    {
+      "id": "20261231-b-arxiv-causalmix-hybrid-discovery",
+      "category": "硬核论文",
+      "published_at": "2026-12-31T18:01:06+08:00",
+      "highlight": "因果发现测评",
+      "tags": [
+        "因果发现",
+        "GPT-6-Astra",
+        "基准评测"
+      ],
+      "title": "CausalMix评测：GPT-6-Astra混合因果发现反超GIES",
+      "summary": "UIUC 等发布因果发现套件 `CausalMix`（`arXiv:2612.47348`），评测 31 张图与 7 款模型：补充数值样本后，`GPT-6-Astra` 有向边 F1 从 **53.32%** 升至 **62.63%**，反超纯数据基线 GIES（59.48%）。但大图 11 个全预算提示仅 1 个入窗，篡改因果后仅找回 52.13% 新边。",
+      "sources": [
+        "arXiv 论文"
+      ]
+    },
     {
       "id": "20261231-b-south-korea-465t-vera-rubin",
       "title": "韩国拟投4.65万亿韩元建AI国家队，配2000颗Rubin",
