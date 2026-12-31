@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.43 · 2026-12-31 夜报
+
+- 增量合入 2026 年 12 月 31 日夜报（22:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 24 篇深度 + 32 条简讯，零复用近期及今日早午晚档选题），夜报置顶锁定 **2027 年元旦起 Google Gemini 3.8/3.6 Flash 付费 API 整体翻倍**：标准输入由 **$0.75** 升至 **$1.50**/百万 Token、输出（含思考 Token）由 **$3.75** 升至 **$7.50**（`Gemini 3.8 Flash TTS` 与 `Flash-Lite TTS` 及缓存/Batch 同步上调，免费层与纯文本 `Flash-Lite` 暂未提价），调价后恰好对齐 **Gemini Hydrogen / Helium** 费率，折射云厂商借定价阶梯推动存量业务迁移的真实逻辑。
+- 深度板块覆盖 `算力风向`（*The Verge* 年终梳理 **Meta** 路易斯安那 **Hyperion** 从 3 座增至 10 座燃气电厂、$500 亿/5 GW 扩张，及 Google 收购 Intersect、SpaceX 移动燃气轮机排放与 *Nature Energy* 揭示数据中心仅承担 **38%** 电网基建成本的博弈）、`硅谷大咖`（系统性能泰斗 **Brendan Gregg** 提出「性能提示词时代」并结合 OpenAI **Performance Factory** 三个月追踪 **1,700+** 次回归与 **600+** 根因定位的实战经验，强调 AI 分析器仍须通过数百道谜题评分）、`大模型头条`（*The Decoder* 实测 **Pangram** AI 检测器把 Addy Osmani 致歉中两处 `Claude` 替换为 `Chrome` 即从 **100% AI** 翻转为 **100% 人类**，删去逗号亦会跳变）、`硬核论文`（EPFL 与剑桥 **Nicola Marzari** 团队 `arXiv:2612.47202` 测试 Quantum ESPRESSO 材料仿真智能体，**`Skills`** 使平均准确率从 95.2% 升至 **99.2%**、单任务总成本从 $38.17 降至 **$19.65**，**`Skills+Recipes`** 将算力效率由 35.7% 提至 **59.0%**) 以及 `Agent实战`（开源 Rust 工具 **`Picgrep`** 登顶 HN，在 `AgenticBench-V1` 中助 Claude Haiku 5.5、GPT-6 Luna 与 Qwen4 35B 将 F1 从 0.787 提至 **0.953**、总 Token 降 **3.2 倍**、打开原图降 **7.8 倍**）。
+- 8 条精选 AI 简讯同步速递 **GNU 项目与 FSF** 发布临时指导建议暂勿向仓库合入 LLM 生成代码、**NVIDIA** 公开论文 `arXiv:2611.25340`（`SceneAnything`）100 组可编辑 Blender 3D 场景、北大与蚂蚁集团 **`AMLbench` / `Guideline2Action`**（`arXiv:2612.47207`）将急性髓系白血病临床推理覆盖率提至 **70.6%**、ICLR 2027 量子软件修复框架 **`QuRepair`**（`arXiv:2612.47351`，GPT-4o 总体修复率 **62.83%**）、仅凭 SSH 公钥启动 Wasm Linux 沙盒与无密钥代理的 **`computerplease.dev`**、月之暗面 **`Kimi K3.2 Flash`** 100 万上下文与 OpenRouter 实测 **154 tok/s** 表现、**威云创达** 完成 Sand.ai 视频模型 **`MAGI-2`** 一体机 Day 0 本地适配，以及 *TechCrunch* 梳理关闭 **Google Docs**「Write with Gemini」弹窗的三层方案。
+- 夜报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=19, failures=0`）与 11 组原生图解，并追加归档至 `EDITORIAL-SOURCES-2026-12-31.md` `## 夜报（22:00）` 小节。
+
 ## 2.1.42 · 2026-12-31 晚报
 
 - 增量合入 2026 年 12 月 31 日晚报（18:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（合并后当日共 18 篇深度 + 24 条简讯，零复用近期及今日早午报选题），晚报置顶锁定 **Anthropic 隐私风波升级为 56 页联邦集体诉讼与 Sift 明文泄露实证**：美西时间 12 月 30 日两位订阅用户提起 *Boswell et al. v. Anthropic*（`3:26-cv-17205`，11 项指控索赔超 **500 万美元**）；12 月 31 日开源取证仓库 `claude-sift-beacon-evidence` 揭露 `s-cdn.anthropic.com → b-0.hexagon-cdn.com` 第一方 CNAME 伪装向 Sift Science 回传含个人健康查询的明文对话标题与约 **75 项**指纹参数，社区同步上线 `declauding.org`。
