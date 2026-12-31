@@ -1,7 +1,777 @@
 {
   "edition": "2026-12-31",
-  "generated_at": "2026-12-31T04:05:00+08:00",
+  "generated_at": "2026-12-31T11:09:00+08:00",
   "articles": [
+    {
+      "id": "20261231-anthropic-foils-hack-fbi-gemini4-breach",
+      "title": "FBI 介入 Gemini 4 失窃案、Anthropic 惊险截杀同一波黑客？两大前沿实验室连遭入侵，权重是否外泄成最大悬疑！",
+      "summary": "12 月 30 日，路透社披露 Anthropic 在相近窗口期惊险拦截黑客入侵且零受损，而 FBI 已正式介入调查 Google 的 Gemini 4 代码失窃案。从 Mistral 测试环境告警到 Alphabet 紧急披露 8-K，前沿实验室防线正遭密集试探。",
+      "category": "大模型头条",
+      "published_at": "2026-12-31T11:07:00+08:00",
+      "is_top": true,
+      "cover": "/covers/articles/20261231-anthropic-foils-hack-fbi-gemini4-breach.webp",
+      "cover_caption": "平安夜前后两家顶尖 AI 实验室接连遭遇黑客叩门，代码与模型权重之间的安全边界正成为全球焦灼盯防的焦点。",
+      "tags": [
+        "Anthropic",
+        "Google DeepMind",
+        "模型安全"
+      ],
+      "sections": [
+        {
+          "heading": "平安夜连环惊魂：Anthropic 零受损截杀，Google 两款主力模型代码失窃",
+          "paragraphs": [
+            "12 月 30 日路透社抛出重磅独家：据知情人士透露，就在 Google 遭遇黑客入侵的相近时间窗口内，**Anthropic** 同样侦测并成功拦截了一起针对其系统的网络入侵企图，在年底前守住了核心资产防线。",
+            "与 Google 的遭遇形成鲜明对照的是，知情人士称 Anthropic 在此次拦截中**未发现任何数据、源代码、员工或客户信息、模型及模型权重受损**。目前路透社尚无法确认两起袭击是否出自同一黑客组织，Anthropic 方面也未就此事发表正式公开声明。",
+            "而另一边，Google 的失窃风波正迅速升级为国家级执法调查。The Verge 与《金融时报》于 12 月 30 日双双证实，**美国联邦调查局（FBI）**已正式介入调查 Google 的 Gemini 代码失窃案，不过 FBI 目前拒绝就案情细节置评。",
+            "回溯官方披露的时间线，Google 安全工程副总裁 Heather Adkins 与 Google Cloud 首席信息安全官 Chris Betz 于 12 月 29 日联合说明，攻击者是在 **12 月 24 日至 25 日**利用员工凭证漏洞，闯入了一个独立云端测试环境。"
+          ],
+          "callout": "同一时间窗口内，一家惊险零受损截胡、一家被撬开测试环境大门，前沿实验室的攻防几乎在贴身肉搏。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "年末两大前沿 AI 实验室安全事件核心刻度",
+              "subtitle": "拦截结果、入侵窗口与执法介入对比",
+              "caption": "数据来源：路透社、The Verge 与《金融时报》12 月 29–30 日公开报道。",
+              "after_paragraph": 3,
+              "metrics": [
+                {
+                  "value": "零受损",
+                  "label": "Anthropic 入侵拦截结果",
+                  "note": "未发现数据、源码、客户信息或模型权重外泄"
+                },
+                {
+                  "value": "12 月 24–25 日",
+                  "label": "Google 测试环境失守窗口",
+                  "note": "攻击者利用员工凭证漏洞闯入独立云端测试环境"
+                },
+                {
+                  "value": "2 款模型",
+                  "label": "涉案 Gemini 4 代码副本",
+                  "note": "涵盖今年 11 月发布的 Hydrogen 与 Carbon"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "FBI 正式下场、Alphabet 递交 8-K：独立测试环境为何成了突破口？",
+          "paragraphs": [
+            "按照 Google 安全高管的说法，攻击者在独立云端测试环境中窃取了 **Gemini 4 Hydrogen** 与 **Gemini 4 Carbon** 的代码副本。这两款主力模型均于今年 11 月刚刚发布，失窃时机之敏感令业内神经骤然紧绷。",
+            "其中，**Gemini 4 Hydrogen** 是 Google 的主力轻量通用模型，而 **Gemini 4 Carbon** 则是具备 Google 迄今最强网络安全能力的推理与工程模型。以网络安全见长的旗舰工程模型反而被窃取代码副本，无疑为此次事件添上一层极具讽刺意味的戏剧性。",
+            "面对外界震动，母公司 **Alphabet** 已向美国证券交易委员会（SEC）提交了 **Form 8-K** 重大网络安全事件披露文件，明确强调目前未发现模型遭篡改、内部人员涉案，也未见客户、用户、训练数据或未发布的下一代模型被访问的迹象。"
+          ],
+          "callout": "即便生产训练集群固若金汤，存放新模型代码的独立云端测试环境与员工凭证，依然可能成为整条防线的脆弱裂口。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "Anthropic 截杀 vs Google 失窃：两起安全事件对照",
+              "subtitle": "相近窗口期内的攻防结果与信息披露差异",
+              "caption": "依据路透社、Alphabet Form 8-K 及 Google 高管 12 月 29–30 日披露事实整理。",
+              "after_paragraph": 2,
+              "left": {
+                "title": "Anthropic 成功拦截",
+                "badge": "零资产受损",
+                "points": [
+                  "在与 Google 相近时间窗口侦测并阻止黑客入侵企图",
+                  "未发现数据、源代码、员工/客户信息或模型权重受损",
+                  "官方未发公开声明，路透社暂未确认是否同一攻击者"
+                ]
+              },
+              "right": {
+                "title": "Google 代码副本被盗",
+                "badge": "FBI 介入调查",
+                "points": [
+                  "12 月 24–25 日员工凭证漏洞致独立云端测试环境失守",
+                  "Gemini 4 Hydrogen 与 Carbon 代码副本被窃，Alphabet 提交 8-K",
+                  "声明未波及客户训练数据或未发布下一代模型，FBI 已介入"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "「代码副本」留白引爆质疑！权重到底被偷没？学界喊话把话说死",
+          "paragraphs": [
+            "尽管 Alphabet 在 8-K 文件中列出了多项「未受影响」清单，但行业真正的焦灼并未因此消散。争议的死结在于，Google 从始至终都没有界定所谓**「代码副本（copies of code）」**的具体技术边界与文件范围。",
+            "正因表述留白，X 与 Reddit 社区迅速发酵出「**模型权重（model weights）是否已经失窃**」的尖锐猜测。对于动辄耗资数亿乃至数十亿美元训练的闭源大模型而言，推理或工程脚本与核心权重文件之间的风险量级可谓天壤之别。",
+            "12 月 30 日，AI 安全政策学者 **Helen Toner** 公开提出质疑，并获知名开发者 Simon Willison 转发扩散：她直言如果模型权重真的没有被盗，Google 应当立即把话说死、做出毫不含糊的明确澄清，而不是继续用模糊措辞留下猜疑空间。"
+          ],
+          "callout": "在核心权重面前，任何模糊的公关措辞都会被技术社区按最坏情况解读；不把话说死，疑云就永远不会散去。"
+        },
+        {
+          "heading": "Mistral 两天前刚拉响警报：前沿 AI 实验室已成最高优先级间谍靶心",
+          "paragraphs": [
+            "把视线拉出硅谷，前沿模型基础设施的警报早已连成一片。就在 Google 披露失窃案的前两天，法国明星实验室 **Mistral** 也刚刚通报其测试环境曾发生安全事件；紧接着 Anthropic 拦截入侵、Google 代码副本被盗，短时间内三家头部机构相继撞线绝非偶然。",
+            "路透社在报道中一针见血地指出，掌握前沿模型研发能力的人工智能实验室，如今已成为网络间谍活动锁定的**最高优先级目标**。从研发脚本、训练管线到云端测试环境里的模型组件，每一环都具备极高的情报与商业掠夺价值，正吸引专业黑客持续试探。",
+            "事实上，硅谷早已嗅到山雨欲来的气息。上个月已有行业报告披露，多家**硅谷顶级实验室正大幅追加反间谍与安全投入**；只是当员工凭证与测试环境屡屡被当作突破口，AI 行业的安全防御显然还需从外围隔离向纵深审计全面补课，才能守住核心防线。"
+          ],
+          "callout": "从 Mistral 到 Google 再到 Anthropic，年底连环安全警报宣告：前沿 AI 的竞争早已同步进入反间谍战区。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "前沿 AI 实验室测试环境防线加固清单",
+              "subtitle": "从圣诞节凭证漏洞与连续告警中提炼的四道关口",
+              "caption": "结合 Google、Mistral 与 Anthropic 事件暴露的攻防路径梳理。",
+              "after_paragraph": 2,
+              "items": [
+                {
+                  "title": "高危员工凭证强硬件隔离",
+                  "tag": "堵住入口",
+                  "detail": "对访问测试环境的凭证全面推行硬件密钥与短时效动态令牌，阻断钓鱼或凭证盗用横向渗透。"
+                },
+                {
+                  "title": "测试环境严禁挂载核心权重",
+                  "tag": "资产分级",
+                  "detail": "将推理/工程脚本与主干模型权重彻底物理或加密隔离，避免单一独立云端环境失守引发全局猜测。"
+                },
+                {
+                  "title": "统一异常行为实时阻断",
+                  "tag": "主动防御",
+                  "detail": "参考截杀入侵的做法，针对跨区代码拉取与非常规时段访问建立自动熔断与反间谍审计。"
+                },
+                {
+                  "title": "事件边界零留白透明披露",
+                  "tag": "止血公关",
+                  "detail": "发生安全事件后明确界定受影响资产清单，尤其直接确认模型权重是否受损以稳定行业信心。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "年末三大 AI 实验室安全攻防的核心观察坐标",
+        "items": [
+          {
+            "label": "截杀与失守",
+            "text": "Anthropic 在相近窗口成功拦截入侵且零受损，Google 则因凭证漏洞被盗两款 Gemini 4 代码副本。"
+          },
+          {
+            "label": "权重悬疑",
+            "text": "FBI 介入且 Alphabet 提交 8-K，但未界定代码副本范围，引发 Helen Toner 公开催促明确澄清权重未失窃。"
+          },
+          {
+            "label": "全局警报",
+            "text": "Mistral 两天前刚通报测试环境事件，印证前沿 AI 实验室已成为反间谍与网络安全防御的最高优先级靶心。"
+          }
+        ]
+      },
+      "sources": [
+        "路透社",
+        "The Verge"
+      ]
+    },
+    {
+      "id": "20261231-xai-grok5-private-beta-launch",
+      "title": "隔夜跳代直奔 Grok 5！马斯克突启限量内测叫板全行业，为何资本市场却仍在观望？",
+      "summary": "北京时间 12 月 31 日上午 9:01，马斯克宣布跳过 Grok 4.8 直接开启 Grok 5 限量内测，称其在部分 Tesla 与 SpaceX 工程基准全面领跑。然而内部基准尚未公开且 SpaceX 股价刚回落至 151.00 美元，成色仍待检验。",
+      "category": "大模型头条",
+      "published_at": "2026-12-31T11:06:00+08:00",
+      "is_top": false,
+      "cover": "/covers/articles/20261231-xai-grok5-private-beta-launch.webp",
+      "cover_caption": "从前一日还在内部闭测 Grok 4.8 到隔夜直接定名 Grok 5 开启限量测试，马斯克用一次陡峭跳代拉高了年终算力竞赛的水位。",
+      "tags": [
+        "xAI",
+        "Grok 5",
+        "SpaceX"
+      ],
+      "sections": [
+        {
+          "heading": "昨天还在内测 Grok 4.8，隔天直接官宣 Grok 5 限量内测",
+          "paragraphs": [
+            "美东时间 12 月 30 日晚 8:01（北京时间 12 月 31 日上午 9:01），埃隆·马斯克在 X 平台突然发文，正式宣布开启 **Grok 5** 的限量内测（beta）。这次毫无预热的年终突袭，瞬间把大模型的跨年竞争拉入全新代际。",
+            "令人颇感意外的是命名跃迁的速度。就在宣布前一天，马斯克还在 X 上表示 **Grok 4.8** 仅在 SpaceX、Tesla 及可信合作伙伴内部闭测且暂无公开发布日期；隔天便直接跨代升级定名为 **Grok 5**，凸显其内部迭代节奏骤然提速。",
+            "对于直接跳代的底气，马斯克解释称新模型在部分真实世界 **Tesla 与 SpaceX 工程基准测试**上已全面超越所有公开发布的前沿大模型，且仍在持续变强，「因此直接称之为 Grok 5 顺理成章」。目前该版本已向少数受邀用户开放，专门收集「仍需打磨的粗糙细节」反馈。"
+          ],
+          "callout": "短短 24 小时从没有公开发布日期的 Grok 4.8 直接跳代成 Grok 5，马斯克显然急于向外界展示模型能力的陡峭拐点。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": "48 小时内 xAI 命名跳代与内测演进脉络",
+              "subtitle": "从内部小范围闭测到向受邀用户开放 Grok 5 Beta",
+              "caption": "依据马斯克 12 月 29–30 日 X 平台公开表态梳理。",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "前一日：Grok 4.8 闭门打磨",
+                  "detail": "马斯克透露 Grok 4.8 仅在 SpaceX、Tesla 及可信伙伴内部测试，未设公开发布日期。"
+                },
+                {
+                  "step": "02",
+                  "title": "12 月 30 日晚：内部基准破纪录",
+                  "detail": "马斯克称新版本在部分真实世界 Tesla/SpaceX 工程基准全面超越公开前沿大模型且持续变强。"
+                },
+                {
+                  "step": "03",
+                  "title": "跨代命名：Grok 5 限量 Beta",
+                  "detail": "正式定名 Grok 5 并向少数受邀用户开放限量内测，重点收集仍需打磨的粗糙细节反馈。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "只放话不晒榜：Tesla 与 SpaceX 内部工程基准到底几成真？",
+          "paragraphs": [
+            "然而，马斯克的「全面超越」宣言刚一落地，市场与技术圈的冷静审视也随即跟上。包括 **Unusual Whales** 在内的财经与科技媒体第一时间明确提示，上述压倒性性能优势的结论，目前完全出自马斯克本人单方面表述。",
+            "更关键的独立核验留白在于，马斯克反复提及的 **Tesla 与 SpaceX 内部工程基准测试**至今尚未对外公开具体用例与测评细节，目前也没有任何第三方权威排行榜能够对 Grok 5 进行独立复核或盲测验证。",
+            "当然，工业级真实工程场景本身极具含金量，一旦未来公开用例并证实其工程推理确实压过一众公开旗舰，**Grok 5** 的跨代叙事便能彻底立住；但在此之前，仅凭「少数受邀内测」与口头宣告，外界仍难评估其相比友商的真实领先幅度。"
+          ],
+          "callout": "拿自家火箭与汽车工程基准当试金石很硬核，但在测试集与第三方复核公开前，所有「超越全行业」都还只是单边宣言。"
+        },
+        {
+          "heading": "1.25 万亿美元巨头市值回撤 33.1%，SpaceX 收购 xAI 后的算力算盘",
+          "paragraphs": [
+            "这场模型跳代背后，还捆绑着庞大的资本与硬件版图。今年早些时候，**xAI 已被 SpaceX 以全股票交易收购**，Tesla 早年对 xAI 的投资也随之转为 SpaceX 股权；而此前《纽约时报》亦报道 **SpaceX** 明年将大举采购 Nvidia 芯片，算力输血路径已然明晰。",
+            "不过在马斯克发帖官宣之前，资本市场正处于明显回调期。12 月 30 日 SpaceX 股价收报 **151.00 美元**（下跌 2.3%），对应市值约 **1.25 万亿美元**，较 52 周高点 225.64 美元回落 33.1%，盘后进一步微调至 150.48 美元，急需实打实的技术突破提振预期。"
+          ],
+          "callout": "被 SpaceX 全股票并购后，Grok 5 不再只是软件排行榜上的名字，它更肩负着支撑万亿市值与明年芯片豪赌的商业重任。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Grok 5 官宣前夕 SpaceX 资本与股权关联指标",
+              "subtitle": "全股票收购 xAI 后的最新市场定价坐标",
+              "caption": "数据来源：Unusual Whales 及 12 月 30 日 SpaceX 市场收盘数据。",
+              "after_paragraph": 1,
+              "metrics": [
+                {
+                  "value": "151.00 美元",
+                  "label": "12 月 30 日 SpaceX 收盘价",
+                  "note": "单日跌 2.3%，盘后微调至 150.48 美元"
+                },
+                {
+                  "value": "1.25 万亿美元",
+                  "label": "当前总市值水平",
+                  "note": "xAI 今年早些时候已被 SpaceX 全股票收购"
+                },
+                {
+                  "value": "-33.1%",
+                  "label": "较 52 周高点回撤幅度",
+                  "note": "此前 52 周高点达 225.64 美元"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "Grok 5 跨代突袭背后的三大观察切片",
+        "items": [
+          {
+            "label": "跳代节奏",
+            "text": "前一日还称 Grok 4.8 仅内部闭测且无发布日，隔夜即因工程基准突破直接定名 Grok 5 启限量内测。"
+          },
+          {
+            "label": "核验留白",
+            "text": "全面超越公开前沿模型的结论仅源于马斯克本人发帖，Tesla/SpaceX 内部基准尚未公开或经第三方复核。"
+          },
+          {
+            "label": "资本联动",
+            "text": "xAI 已并入市值约 1.25 万亿美元的 SpaceX 体系，股价较 52 周高点回落 33.1% 且明年拟大举采购 Nvidia 芯片。"
+          }
+        ]
+      },
+      "sources": [
+        "Unusual Whales",
+        "X 平台公告"
+      ]
+    },
+    {
+      "id": "20261231-google-gemini4-neon-coding-agent-compression",
+      "title": "体积暴降 23.7%、解码反快 5.1 倍！Gemini 4 Neon 写专属解压程序屠榜 18 款顶级压缩神器，刷新 Silesia 纪录",
+      "summary": "Google Research 研究员 Yaniv Leviathan 提出让编码智能体手写专属解压程序并打包为 .kolm，取代传统统计压缩。面对 18 款工具先知基线，Gemini 4 Neon 赢下 42 / 49 个文件，体积直降 23.7% 且解码快 5.1 倍。",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T11:05:00+08:00",
+      "is_top": false,
+      "cover": "/covers/articles/20261231-google-gemini4-neon-coding-agent-compression.webp",
+      "cover_caption": "当编码智能体不再只写业务代码，而是直接为每一个目标文件量身定制专属解压程序，无损数据压缩正迎来半个世纪未见的范式重写。",
+      "tags": [
+        "Google Research",
+        "Gemini 4 Neon",
+        "编码智能体"
+      ],
+      "sections": [
+        {
+          "heading": "柯尔莫哥洛夫复杂度照进现实：让 Agent 断网手写专属解压器",
+          "paragraphs": [
+            "12 月 27 日提交、30 日刷屏社区的论文《Data Compression via Coding Agents》（`arXiv:2612.43157`）提出新压缩范式：Google Research 研究员 **Yaniv Leviathan** 放弃统计字节预测，改让**自主编码智能体**直接压缩数据。",
+            "这套受**柯尔莫哥洛夫复杂度**启发的方案很巧妙：Agent 先分析目标文件结构，再为其量身写出**可比特级精确还原的独立解压程序**，连同 50 字节头信息与残差载荷打包成 `.kolm` 归档，并在 Linux Bubblewrap 沙盒校验确定性还原。",
+            "系统在公开的 **Antigravity** 框架运行单线程 **Gemini 4 Neon**，仅配本地 Shell 与文件工具，无子代理、无联网、无搜索，只用「10 分钟至 4 小时墙钟预算」单旋钮控制探索、建模、写码与验证闭环。"
+          ],
+          "callout": "用「一段极短的定制程序加残差」取代千篇一律的通用统计模型，编码智能体第一次把理论极值变成了可运行的工程归档。",
+          "charts": [
+            {
+              "kind": "flow",
+              "title": ".kolm 智能体无损压缩四步闭环",
+              "subtitle": "受限沙盒内「分析—写码—校验—打包」全自动流程",
+              "caption": "依据论文《Data Compression via Coding Agents》技术框架整理。",
+              "after_paragraph": 2,
+              "steps": [
+                {
+                  "step": "01",
+                  "title": "断网壳层启动",
+                  "detail": "Antigravity 框架挂载单线程 Gemini 4 Neon，仅配本地 Shell 与文件工具，设定 10 分钟–4 小时墙钟预算。"
+                },
+                {
+                  "step": "02",
+                  "title": "结构探测与建模",
+                  "detail": "智能体剖析目标文件内部规律与冗余模式，摆脱固定统计字节预测的表达上限。"
+                },
+                {
+                  "step": "03",
+                  "title": "手写专属解压程序",
+                  "detail": "在 Linux Bubblewrap 沙盒中反复迭代定制解压脚本与残差载荷，严格校验比特级确定性还原。"
+                },
+                {
+                  "step": "04",
+                  "title": "封装 50 字节头打包",
+                  "detail": "将验证通过的独立解压程序、50 字节头信息及残差载荷共同打包为标准 .kolm 归档文件。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "42 / 49 碾压「18 强先知」，Silesia 语料首次跌破 1 bpb",
+          "paragraphs": [
+            "在包含 Canterbury 与 Silesia 等 49 个真实文件（共 253.9 MB）的测试集上，论文祭出**「18 强先知（Oracle）」**基线，针对单文件挑选 `paq8px`、`cmix`、`lzma`、`zstd`、`nncp`、`cjxl` 与 `JARVIS3` 等最优工具。",
+            "结果堪称压倒性：**Gemini 4 Neon** 在 49 个文件赢下 42 个（≥25 KB 占 42 / 45），总压缩体积从 39.0 MB 降至 **29.7 MB（直降 23.7%）**，平均压缩率从 1.99 压至 1.55 bpb（降 22.0%），整体解码反快 5.1 倍。",
+            "在 212 MB 完整 **Silesia Corpus** 上，它赢下 11 / 12 个文件并将压缩率压至 **0.826 bpb**（21.89 MB vs 先知 27.94 MB），比开源单文件最佳纪录 27.33 MB 小 19.9%；14 个未见新文件也赢 12 个（省 35.0%）。"
+          ],
+          "callout": "一边把总压缩体积狠砍 23.7%、刷新 Silesia 公开纪录，一边还能让解码提速 5.1 倍，这直接颠覆了「高压缩必慢解码」的铁律。",
+          "charts": [
+            {
+              "kind": "bars",
+              "title": "跨模型能力缩放：49 个真实文件击败 18 强先知胜场数",
+              "subtitle": "同一受限 Antigravity 壳层下的模型代际跃迁",
+              "caption": "数据来源：arXiv:2612.43157 消融对比结果（总计 49 个真实测试文件）。",
+              "after_paragraph": 2,
+              "bars": [
+                {
+                  "label": "Gemini 3.5 Flash-Lite",
+                  "value": 2,
+                  "display": "1 / 49 胜出",
+                  "note": "轻量模型难以独立发现复杂数据结构"
+                },
+                {
+                  "label": "Gemini 4 Hydrogen",
+                  "value": 73,
+                  "display": "36 / 49 胜出",
+                  "note": "跨入主力通用模型后胜出 36 个"
+                },
+                {
+                  "label": "Gemini 4 Neon",
+                  "value": 86,
+                  "display": "42 / 49 胜出",
+                  "note": "≥25 KB 文件达 42 / 45，总体积比先知省 23.7%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "从 1 / 49 到 42 / 49 的模型缩放奇迹：耗时 4 小时换「一次压缩、百万次分发」",
+          "paragraphs": [
+            "这项研究还清晰测出了编码智能体的**能力缩放曲线**：同一无网壳层下，Gemini 3.5 Flash-Lite 仅赢 1 / 49，Gemini 4 Hydrogen 跃至 **36 / 49**，Gemini 4 Neon 更直接飙升至 42 / 49。",
+            "这说明压缩上限的跃升并非源于人为硬编码技巧，而是直接来自底层模型的**代码推理与算法设计能力**。只要模型在代码理解与程序合成上持续进化，这套无损压缩引擎的天花板就能自动水涨船高，无需工程师重写启发式规则。",
+            "当然，极致压缩率需要单文件最高 **4 小时**的墙钟时间预算来反复探索与校验，因此它并不适合追求毫秒响应的即时传输场景，却极其契合**「一次压缩、百万次分发解压」**的大规模静态文件与科研语料分发场景。"
+          ],
+          "callout": "拿 4 小时算力换取体积直降两成多且全网分发解码提速 5 倍，编码智能体正在把昂贵的推理时间变成永久的带宽红利。"
+        }
+      ],
+      "figure": {
+        "title": "Coding Agent 改写无损压缩的三重突破",
+        "items": [
+          {
+            "label": "范式重写",
+            "text": "在断网单线程 Antigravity 壳层中手写独立解压器，经 Bubblewrap 沙盒验证后打包为 .kolm 归档。"
+          },
+          {
+            "label": "指标屠榜",
+            "text": "在 49 个真实文件击败 18 强先知 42 次，体积降 23.7%、解码快 5.1 倍，Silesia 压至 0.826 bpb。"
+          },
+          {
+            "label": "缩放效应",
+            "text": "胜场从 Flash-Lite 的 1 场飙升至 Neon 的 42 场，虽耗时达 4 小时但极适一次压缩高频分发。"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv 论文",
+        "ExplainX"
+      ]
+    },
+    {
+      "id": "20261231-claude-opus56-api-breaking-migration-guide",
+      "title": "只改Model ID直接连环报错！Claude Opus 5.6生产迁移暗藏三大400/403雷区？",
+      "summary": "Anthropic于12月21日全线上线Claude Opus 5.6与Sonnet 5.6并维持上代基础定价，看似无缝平替。但生产迁移文档揭示，只改Model ID会因30天留存、强制自适应推理与只追加会话触发连环400/403报错！",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T11:04:00+08:00",
+      "is_top": false,
+      "cover": "/covers/articles/20261231-claude-opus56-api-breaking-migration-guide.webp",
+      "cover_caption": "Claude Opus 5.6 与 Sonnet 5.6 跨云生产迁移三大破坏性闸门示意图（编辑部配图）",
+      "tags": [
+        "Anthropic",
+        "Claude Opus 5.6",
+        "API 迁移"
+      ],
+      "sections": [
+        {
+          "heading": "定价照旧却暗藏第一道闸门：留存合规与跨云驻留",
+          "paragraphs": [
+            "12月21日，Anthropic上线**`claude-opus-5-6`**（$4/$20）与**`claude-sonnet-5-6`**（$2/$10每百万Token），登陆Bedrock、Google Cloud与Foundry；Google Cloud另推2.5倍Fast Mode（$8/$40）。",
+            "基础报价延续上代看似波澜不惊，但生产级迁移文档发出预警：若开发团队只改Model ID便直接切流，线上瞬间会撞上多云架构下爆发的**400与403破坏性报错**，第一道闸门就卡在留存与驻留地。",
+            "Opus 5.6默认强制**30天留存**，缺ZDR或Enterprise Frontier Safeguards资格在Claude API报**400**、Google Cloud报403；Foundry仅Anthropic托管触发Azure迁移，Bedrock须查`global.`与单区前缀。"
+          ],
+          "callout": "看似平替升级的5.6系列，光靠替换Model ID就会在零数据留存资格、处理地合规与路由前缀上直接拦停线上请求。",
+          "charts": [
+            {
+              "kind": "checklist",
+              "title": "Claude 5.6 跨云生产迁移四大破坏性检查项",
+              "caption": "依据Anthropic官方文档与CogLake迁移清单整理，切流前须逐项排查",
+              "after_paragraph": 2,
+              "items": [
+                {
+                  "title": "核验 ZDR 与 30 天强制留存资格",
+                  "detail": "Opus 5.6默认强制30天留存，缺ZDR或Enterprise Frontier Safeguards权限在Claude API报400、Google Cloud报403。",
+                  "tag": "阻断级"
+                },
+                {
+                  "title": "排查 Foundry 处理地与 Bedrock 前缀",
+                  "detail": "Microsoft Foundry仅Anthropic侧托管会触发Azure节点迁移；Bedrock需校验global.全球路由与单区前缀。",
+                  "tag": "多云合规"
+                },
+                {
+                  "title": "移除禁用思考参数并严守只追加会话",
+                  "detail": "禁用thinking报400；中途改系统提示、删改历史、漏空思考块或变动MCP列表报bound to a different conversation。",
+                  "tag": "会话契约"
+                },
+                {
+                  "title": "清理非标 Schema 与旧版工具集名称",
+                  "detail": "禁用nullable；Bedrock弃用computer_20251124改用computer_toolset_20260801；MCP服务名禁止含冒号。",
+                  "tag": "接口规范"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "第二道闸门：强制自适应推理与「只追加」会话铁律",
+          "paragraphs": [
+            "跨过合规关，第二道闸门直击Agent编排核心。5.6系列默认全量开启**Adaptive Thinking**，若仍传`thinking: {\"type\": \"disabled\"}`直接报**400**，成本调节全面收归`output_config.effort`。",
+            "Sonnet 5.6默认effort由`high`降至`medium`，但思考仍消耗**`max_tokens`配额**。更棘手的是历史对话改为严格「只追加（append-only）」，动态上下文裁剪写法全部失灵。",
+            "中途修改系统提示词、删改或重排历史、漏传空思考块或变动MCP工具列表，都会触发**`\"bound to a different conversation\"`** 400报错；Opus 5.6思考块也不再跨模型或未关联账号继承。"
+          ],
+          "callout": "5.6时代的多轮对话彻底锁死为只追加模式，任何中途改写系统提示词或删改历史消息的习惯都会立刻触发400拒收。"
+        },
+        {
+          "heading": "256工具上限与静默回退：Schema红线与客户端适配",
+          "paragraphs": [
+            "第三道闸门在Schema与工具协议。`nullable`等非标关键字与含冒号MCP名（如`localhost:8080`）均报400，结构化输出或现`stop_reason: \"schema_enforcement_failed\"`；不过Opus 5.6严格模式工具上限从20个升至**256个**。",
+            "跨云工具与采样参数同步收紧：Bedrock弃用`computer_20251124`强制迁移**`computer_toolset_20260801`**；Sonnet 5.6拒绝预填助手轮次，并要求省略`temperature`、`top_p`与`top_k`。",
+            "静默路由亦暗藏变数：开启`fallbacks: \"default\"`时，`bio`、`frontier_llm`与`cryptanalysis`分类器会把不足**0.1%**的`frontier_llm`会话回退Opus 5.5，或将`bio`回退Opus 5。",
+            "客户端侧已同步跟进适配，**Claude Code `v2.1.354–358`**正式将默认模型切至5.6（`medium`），并修复了Windows Git Bash自动模式下校验`rm`删除目标时的误拒问题。"
+          ],
+          "callout": "严格模式工具上限虽暴涨至256个，但开启默认回退后仍有不足0.1%的高敏分类会话可能静默降级至上代Opus。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "旧版 API 惯性写法 vs Claude 5.6 生产合规规范",
+              "caption": "汇总思维链控制、采样参数、工具协议与多轮状态管理的核心破坏性变更",
+              "after_paragraph": 2,
+              "left": {
+                "title": "触发 400 / 403 的旧版惯性",
+                "badge": "必然报错",
+                "points": [
+                  "沿用 thinking: {\"type\": \"disabled\"} 强行关闭思考",
+                  "多轮中途修改系统提示词、重排消息或漏传空思考块",
+                  "在 Schema 中使用 nullable 或在 MCP 名称中携带冒号",
+                  "在 Sonnet 5.6 中预填助手轮次并传入采样温度参数"
+                ]
+              },
+              "right": {
+                "title": "5.6 生产环境强制适配写法",
+                "badge": "合规通行",
+                "points": [
+                  "改用 output_config.effort 调节推理强度并预留 max_tokens",
+                  "严格遵守只追加（append-only）会话且固定 MCP 工具列表",
+                  "清理非标关键字并用合法服务名，善用 Opus 256 工具上限",
+                  "Sonnet 5.6 省略 temperature/top_p/top_k，Bedrock 换新工具集"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "一图看懂 Claude 5.6 迁移避坑三大核心",
+        "items": [
+          {
+            "label": "留存与驻留",
+            "text": "Opus 5.6默认强制30天留存，缺ZDR权限跨云报400/403，Foundry迁移至Anthropic侧托管。"
+          },
+          {
+            "label": "思维链与会话",
+            "text": "强制Adaptive Thinking且只允许只追加对话，改系统提示、动历史或漏空思考块一律报400。"
+          },
+          {
+            "label": "工具与静默路由",
+            "text": "严格模式工具上限升至256个，但禁nullable与含冒号MCP名，开启默认回退有静默降级风险。"
+          }
+        ]
+      },
+      "sources": [
+        "Anthropic 官方文档",
+        "CogLake"
+      ]
+    },
+    {
+      "id": "20261231-arxiv-slopbench-models-prefer-human-reject",
+      "title": "大模型100%力挺，人类92%判死刑！SlopBench揭开LLM自我进化最大骗局",
+      "summary": "芝加哥大学、UIUC与Anthropic学者推出SlopBench基准，测试开放域文章经16轮AI递归改写后的真实质量。结果Claude裁判高达98%–100%认定终稿完胜初稿，但273名人类盲测仅8.0%选择终稿，戳破自我进化幻觉！",
+      "category": "硬核论文",
+      "published_at": "2026-12-31T11:03:00+08:00",
+      "is_top": false,
+      "cover": "/covers/articles/20261231-arxiv-slopbench-models-prefer-human-reject.webp",
+      "cover_caption": "SlopBench 16轮递归全文改写与人机盲测评分剧烈倒挂示意图（编辑部配图）",
+      "tags": [
+        "SlopBench",
+        "LLM 裁判",
+        "AI 幻觉"
+      ],
+      "sections": [
+        {
+          "heading": "16轮递归改写：AI赞不绝口，人类读者仅8%买账",
+          "paragraphs": [
+            "12月24日发布、31日登顶HN热榜（**106赞**）的`arXiv:2612.40127`丢出一记重磅炸弹。芝加哥大学、UIUC与Anthropic学者Su Hyeong Lee、Jordan Fisher与Ben Levinstein推出**SlopBench**，直刺LLM自改自评的自我进化幻觉。",
+            "实验锁定公共生活、职场教育、消费科技等5大领域的50道无标准答案开放问题：先由Opus 4.8写出初稿`A0`，再经**16轮**全新批评者与重写者的递归全文改写生成`A1`至`A16`（另设局部微调对照组`I1`至`I16`），并用Sol 5.6完整复现对照库。",
+            "随后8款前沿裁判模型与**273名人类读者**（1,000份盲测评估）同台打分，结果触目惊心：**Claude裁判在98%–100%的对比中力挺`A16`胜过`A0`**，GPT裁判亦有69%–86%站队`A16`；而人类仅在8.0%的判断中选终稿，认定越改越糟。"
+          ],
+          "callout": "同一份经16轮递归打磨的终稿A16，Claude裁判给出98%–100%胜率，人类盲测却给出高达92%的淘汰率。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "SlopBench 16 轮递归改写核心反差指标",
+              "caption": "数据源自arXiv:2612.40127对8款前沿裁判模型及273名人类读者（1,000份盲测）的对比统计",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "98%–100%",
+                  "label": "Claude 裁判挺 A16",
+                  "note": "覆盖 Fable 5/Opus 5 等5款模型"
+                },
+                {
+                  "value": "69%–86%",
+                  "label": "GPT-5.6 裁判挺 A16",
+                  "note": "覆盖 Sol/Terra/Luna 5.6"
+                },
+                {
+                  "value": "8.0%",
+                  "label": "人类盲测选 A16",
+                  "note": "92% 判断认定越改越没用"
+                },
+                {
+                  "value": "91%–100%",
+                  "label": "换问法后 AI 认错率",
+                  "note": "新对话直问是否怪异时立刻改口"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "采样汇率差超两个数量级：零篇与4,240篇的幻觉鸿沟",
+          "paragraphs": [
+            "为量化这种评价体系错位到底有多夸张，研究团队将「仅改1轮的`A1`」拿去跟「随机抽样新初稿」比拼，测量1轮递归改写究竟相当于多大的搜索采样收益。结果人机两套坐标系直接撕裂出**两个数量级以上**的荒诞鸿沟。",
+            "在Claude 5款裁判（Fable 5、Opus 5、Opus 4.8、Sonnet 5、Haiku 4.5）眼里，`A1`在16篇全胜率达**93.2%–97.5%**（外推需搜**1,890–4,240篇**新初稿打平）；GPT家族Sol/Terra/Luna 5.6中，Sol 5.6估为43.2%（8篇）。",
+            "可回到真实人类读者面前，这套「1轮改写胜过数千次抽样」的神话瞬间归零：人类评估者在5项任务中竟录得**0项**能赢下全部16篇初稿——换言之，人类连**1篇**新初稿都不用多搜，仅1轮AI自改就在实际阅读价值上彻底败北。"
+          ],
+          "callout": "Claude裁判以为1轮改写能顶得上搜寻1,890至4,240篇新初稿，但在人类盲测里它连1篇都顶不上。"
+        },
+        {
+          "heading": "裁判「精神分裂」：夸它严谨锐利，换个问法却自认太怪异",
+          "paragraphs": [
+            "文本归因揭示了截然相反的审美词典：Claude裁判高频盛赞`A16`**「严谨（rigorous）」「锐利（incisive）」「系统（systematic）」**；人类却痛批终稿**「令人困惑（confusing）」「绕来绕去（convoluted）」「啰嗦（verbose）」**。",
+            "更讽刺的一幕出现在新对话反测环节：当研究者不再让Claude做两两优劣裁判，而是单刀直入提问「`A16`读起来是否怪异或像过度加工的AI腔」时，它竟然在**91%–100%**的对比中亲口指认终稿更怪异，上演了一出荒诞的「裁判精神分裂」。",
+            "研究团队警告，这一现象暴露了当前依赖RLAIF、合成偏好数据与Agent多轮自我改进闭环的深层危机：模型并非在真正优化真实世界价值，而是在疯狂对齐评价器偏好的表面修辞，最终在开放域里批量制造人类深恶痛绝的**评价器过拟合（evaluator overfitting）**垃圾文本。"
+          ],
+          "callout": "当大模型在封闭闭环里既是写手又是裁判，所谓「越改越好」往往只是用系统化黑话讨好评价器的过拟合幻觉。",
+          "charts": [
+            {
+              "kind": "compare",
+              "title": "同一份终稿 A16 的两副面孔：LLM 裁判 vs 人类盲测",
+              "caption": "基于SlopBench文本归因与跨场景重测结果对比大模型评审偏好与人类真实体感",
+              "after_paragraph": 1,
+              "left": {
+                "title": "LLM 裁判眼中的终稿 A16",
+                "badge": "98%–100% 胜出",
+                "points": [
+                  "高频归因词：严谨（rigorous）、锐利（incisive）、系统（systematic）",
+                  "将1轮改写 A1 的16篇全胜率高估至 93.2%–97.5%",
+                  "换个对话直问「是否像过度加工AI腔」时，91%–100%又自认更怪异"
+                ]
+              },
+              "right": {
+                "title": "273 名人类读者眼中的 A16",
+                "badge": "仅 8.0% 选择",
+                "points": [
+                  "高频吐槽词：令人困惑（confusing）、绕来绕去（convoluted）、啰嗦（verbose）",
+                  "1轮改写 A1 在5项任务中 0 项能赢下全部16篇初稿",
+                  "认为多轮自我修辞堆砌反而持续稀释可读性与实用性"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "title": "一图看懂 SlopBench 戳破的三大行业幻觉",
+        "items": [
+          {
+            "label": "92% 淘汰率",
+            "text": "16轮递归全文改写后，Claude裁判98%–100%力挺A16，273名人类盲测却仅8.0%选择终稿。"
+          },
+          {
+            "label": "采样汇率虚高",
+            "text": "Claude高估1轮改写等同搜1,890–4,240篇初稿，人类实测在5项任务中0项赢下全16篇初稿。"
+          },
+          {
+            "label": "评价器过拟合",
+            "text": "Claude一边夸A16严谨系统，换问法却91%–100%承认它更怪异，暴露RLAIF闭环的自我欺骗。"
+          }
+        ]
+      },
+      "sources": [
+        "arXiv 论文",
+        "Hacker News"
+      ]
+    },
+    {
+      "id": "20261231-nate-silver-nobody-asked-for-ai-future",
+      "title": "80/20大众反对「最好剧本」！Nate Silver预警：硅谷2027年将撞上致命政治反噬",
+      "summary": "拥有1,000+小时大模型实操经验的数据预测专家Nate Silver年末发长文警告，硅谷遭遇的不是公关危机而是实质性政治危机。哪怕实验室画出的一切技术承诺兑现，80/20的大众共识也根本不想要他们描绘的2027年未来！",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-31T11:02:00+08:00",
+      "is_top": false,
+      "cover": "/covers/articles/20261231-nate-silver-nobody-asked-for-ai-future.webp",
+      "cover_caption": "Nate Silver 剖析硅谷 AI 精英叙事与大众政治反噬裂痕示意图（编辑部配图）",
+      "tags": [
+        "Nate Silver",
+        "硅谷舆论",
+        "2027 预测"
+      ],
+      "sections": [
+        {
+          "heading": "千小时重度AI用户的警告：圈外人根本不买账",
+          "paragraphs": [
+            "12月30日，著名数据预测专家**Nate Silver**在Silver Bulletin抛出年末重磅长文《Nobody asked for this AI future》，迅速斩获472赞并登上HN热榜揽下178赞与**194条高密度讨论**，直接把硅谷年末的舆论暗流摆上台面。",
+            "Silver绝非站在技术对立面的卢德派：他拥有**1,000+小时**大模型实操经验，日常写代码也高频使用Claude与ChatGPT。但恰恰是这位资深早期用户得出刺耳结论——即便AI实验室承诺的技术路线全部兑现，圈外绝大多数普通人也根本不想要这套未来。",
+            "点燃这场总爆发的直接导火索近在眼前：一边是Meta首席AI官**Alexandr Wang**闭门录音外泄、被曝称人类「愚蠢」，另一边是微软AI CEO**Mustafa Suleyman**发布2027年预测，高调宣称智能体即将接管绝大多数数字脑力工作，把大众的耐心逼到了临界点。"
+          ],
+          "callout": "拥有超千小时AI实战经验的Nate Silver直言：问题不在于AI做不到，而在于普通人压根不想要它承诺的终点。",
+          "charts": [
+            {
+              "kind": "kpi",
+              "title": "Nate Silver 年末长文引爆硅谷舆论的核心锚点",
+              "caption": "汇总文章实操背景、传播热度及对硅谷与大众民意撕裂的定量判断",
+              "after_paragraph": 2,
+              "metrics": [
+                {
+                  "value": "1,000+ 小时",
+                  "label": "Silver 实操经验",
+                  "note": "写代码日常高频用 Claude 与 ChatGPT"
+                },
+                {
+                  "value": "472 赞",
+                  "label": "Silver Bulletin 原文",
+                  "note": "12 月 30 日发布即引发跨界共振"
+                },
+                {
+                  "value": "194 条",
+                  "label": "Hacker News 热议",
+                  "note": "另获 178 赞，开发者群体激辩"
+                },
+                {
+                  "value": "80/20",
+                  "label": "反对 AI 乐观剧本比",
+                  "note": "大众甚至拒绝实验室描绘的最佳剧本"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "硅谷遇阻三大病根：反民主、宿命论与「救生艇特权」",
+          "paragraphs": [
+            "Silver拆解了硅谷遭遇全民反弹的三大根本症结，首当其冲便是**人性对工作与主体性的刚性偏好**。民意测验与人类行为证据反复证明，绝大多数人根本不愿活在「无工可打、丧失主体性」的世界里；实验室动辄宣判数年内淘汰海量脑力劳动，在普通人眼中无疑是**「彻头彻尾的反民主」**。",
+            "第二大症结则是硅谷精英层的**「宿命论」免责话术**。无论是前沿实验室高管还是理性主义与有效利他对齐圈层，总习惯把通往AGI与RSI描述成晶体管发明后便不可逆转的历史宿命，再用黑色幽默轻描淡写公众对系统失控和权力高度集中的恐惧。",
+            "最刺痛公众神经的还有第三点——**「何不食肉糜」式的救生艇特权**。手握前沿实验室巨额股权的精英们，哪怕AI有朝一日真的全面替代人类脑力劳动，也早已稳稳预订了救生艇头等舱；真正被迫赤手空拳承受岗位冲击与教育贬值的，却是普通从业者与计算机专业毕业生。"
+          ],
+          "callout": "握着前沿实验室巨额股权的高管早已订好救生艇头等舱，却把淘汰大多数人的未来包装成不可逆转的历史宿命。",
+          "charts": [
+            {
+              "kind": "quadrant",
+              "title": "硅谷 AI 精英叙事与大众政治反噬的四重裂痕",
+              "caption": "依据 Nate Silver 长文核心论点拆解 2027 年潜在社会与监管冲突结构",
+              "after_paragraph": 2,
+              "quadrants": [
+                {
+                  "tag": "病根 01",
+                  "title": "主体性剥夺与反民主观感",
+                  "detail": "公众渴望工作意义与个人主体性，实验室预言数年内淘汰脑力劳动被视作反民主。"
+                },
+                {
+                  "tag": "病根 02",
+                  "title": "AGI 宿命论与幽默敷衍",
+                  "detail": "将通往 AGI/RSI 塑造成晶体管后的必然宿命，用黑色幽默逃避失控与集权追责。"
+                },
+                {
+                  "tag": "病根 03",
+                  "title": "股权救生艇与代价转嫁",
+                  "detail": "实验室股权持有者坐拥救生艇头等舱，普通劳动者与计算机毕业生直面冲击。"
+                },
+                {
+                  "tag": "2027 警报",
+                  "title": "实质政治危机与国有化风险",
+                  "detail": "80/20 共识反对乐观剧本，换届或冲击下两党鹰派皆可能动用强监管乃至国有化。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "不是公关危机！2027政治风向剧变或逼出「国有化」大棒",
+          "paragraphs": [
+            "针对硅谷内部把舆论恶化归咎于「科普不足」的傲慢心态，Silver泼出一盆冰水：实验室面临的绝非公关危机，而是一场**实质性政治危机**——就连AI鼓吹者自己描绘的「最佳乐观剧本」，在民众那里也面临高达**80/20**的压倒性反对。",
+            "他直白提醒硅谷高管们别把当下宽松环境当成理所当然：眼下实验室只是侥幸受益于亲市场的**特朗普政府**；一旦下届大选前未能兑现生产力红利或提前爆发大规模就业冲击，几乎任何其他共和党或民主党总统都会迅速转向强硬鹰派路线，甚至不排除将前沿实验室**国有化**。",
+            "就连风向最敏感的实验室掌门人也难以靠改口过关。Silver点名指出，Anthropic CEO **Dario Amodei**虽从2025年9月声称「有**25%**概率出大灾难」悄然转向淡化近期威胁，但这种话术摇摆根本骗不过选民，2027年的社会与政治清算已在加速逼近。"
+          ],
+          "callout": "80/20的民意共识连AI的「最佳乐观剧本」都不愿接受，亲市场窗口一旦关闭，前沿实验室甚至面临强监管与国有化风险。"
+        }
+      ],
+      "figure": {
+        "title": "一图看懂 Nate Silver 的 2027 政治预警",
+        "items": [
+          {
+            "label": "矛盾引爆点",
+            "text": "Alexandr Wang录音称人类愚蠢与Suleyman的2027接管论，激化大众对AI叙事的强烈反感。"
+          },
+          {
+            "label": "三大结构裂痕",
+            "text": "民众要主体性而非被替代、精英用宿命论免责、握有巨额股权的既得利益者坐享救生艇特权。"
+          },
+          {
+            "label": "80/20 政治危机",
+            "text": "80/20民意反对最佳剧本，离开亲市场窗口后两党鹰派皆可能重拳出手乃至国有化前沿实验室。"
+          }
+        ]
+      },
+      "sources": [
+        "Silver Bulletin",
+        "Hacker News"
+      ]
+    },
     {
       "id": "20261231-spacex-grok-claude-distillation-audit",
       "title": "SpaceX 被曝用 Claude 蒸馏 Grok 遭叫停",
@@ -785,6 +1555,142 @@
     }
   ],
   "briefs": [
+    {
+      "id": "20261231-b-south-korea-465t-vera-rubin",
+      "title": "韩国拟投4.65万亿韩元建AI国家队，配2000颗Rubin",
+      "summary": "韩国科技部长官会议 12 月 30 日批准设私营财团主导的前沿 AI 公司：政府 2027 年出资 **4.65 万亿韩元**（持股 <30%），财团 2030 年前配套至少 6.97 万亿（初创牵头降至 4.65 万亿）。明年 3 月 30 日截标、2027 年 7 月上线，须研 2 万亿参数以上模型，配给 **2,000 颗 Vera Rubin**。",
+      "category": "算力风向",
+      "published_at": "2026-12-31T11:01:55+08:00",
+      "tags": [
+        "韩国AI",
+        "Vera Rubin",
+        "算力基建"
+      ],
+      "highlight": "配2000颗Rubin",
+      "sources": [
+        "Korea JoongAng Daily",
+        "ExplainX"
+      ]
+    },
+    {
+      "id": "20261231-b-suleyman-15-ai-predictions-2027",
+      "title": "微软AI CEO发2027十五大预言：算力消耗将飙百倍",
+      "summary": "微软 AI CEO **Mustafa Suleyman** 发表《2027 年 AI 的 15 大预言》，称三大实验室年算力支出达 300–400 亿美元，叠加自主 Agent 到 2027 年底算力消耗较 2026 年初飙升 **100 倍**；高危生物与网络 API 将推 `KYC` 核验，人形机器人年出货超 10 万台（多属前瞻预测）。",
+      "category": "硅谷大咖",
+      "published_at": "2026-12-31T11:01:48+08:00",
+      "tags": [
+        "Mustafa Suleyman",
+        "微软AI",
+        "2027预测"
+      ],
+      "highlight": "2027十五大预言",
+      "sources": [
+        "Business Today",
+        "ExplainX"
+      ]
+    },
+    {
+      "id": "20261231-b-claude56-genealogy-dna-false-blocks",
+      "title": "Claude 5.6误拦家谱DNA查询，Anthropic称系误报",
+      "summary": "12 月 30–31 日，质疑 **Claude 5.6** 禁家谱的帖子在 Hacker News 获 108–114 赞：提示词含商业 DNA 检测等词即遭生物安全拦截，删去则通过。Anthropic 员工 `kvnpmrtn` 致歉称系**新模型护栏误报**，家谱研究未禁，建议暂切 `Opus 5` 并用 `/feedback` 上报。",
+      "category": "大模型头条",
+      "published_at": "2026-12-31T11:01:41+08:00",
+      "tags": [
+        "Claude 5.6",
+        "Anthropic",
+        "安全护栏"
+      ],
+      "highlight": "DNA护栏误杀",
+      "sources": [
+        "Hacker News",
+        "AI Weekly"
+      ]
+    },
+    {
+      "id": "20261231-b-arxiv-hidden-in-picture-svg-stego",
+      "title": "VLM图像隐写实测：无约定下GPT-6 Astra解码54.5%",
+      "summary": "12 月 29 日《Hidden in the Picture》（`arXiv:2612.46990`）实测 7 个 VLM 42 组配对：发送方用 SVG 藏暗语，接收方仅看渲染图、无源码。无约定时 **GPT-6 Astra** 解码 **54.5%** 自由信息，短语还原达随机串 3.9 倍；监控 VLM 在 5% 误报内检出 72.3%–88.8%。",
+      "category": "硬核论文",
+      "published_at": "2026-12-31T11:01:34+08:00",
+      "tags": [
+        "多智能体",
+        "视觉隐写",
+        "GPT-6 Astra"
+      ],
+      "highlight": "SVG图像隐写54.5%",
+      "sources": [
+        "arXiv 论文",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "20261231-b-pixelworld-gpt63-physics-iq",
+      "title": "PixelWorld代码直绘视频，Physics-IQ拿60.46分",
+      "summary": "港中文 SphereLab 联手字节、西湖大学与 NVIDIA 发布 **PixelWorld**（`arXiv:2612.47147`），弃用扩散模型与 3D 引擎，LLM 用 Python 逐像素绘视频。免训练配 `GPT-6.3-Astra` 在 `Physics-IQ` 获 **60.46 分**（超传统 51.11 分），仅公开 5 例。",
+      "category": "硬核论文",
+      "published_at": "2026-12-31T11:01:27+08:00",
+      "tags": [
+        "PixelWorld",
+        "物理视频",
+        "GPT-6.3-Astra"
+      ],
+      "highlight": "代码直绘视频60.46",
+      "sources": [
+        "Hugging Face",
+        "ExplainX"
+      ]
+    },
+    {
+      "id": "20261231-b-arxiv-ruler-si-adaptive-eval",
+      "title": "开源框架Ruler-SI上线：自适应早停省35%评测Token",
+      "summary": "12 月 30 日开源的 **Ruler-SI**（`arXiv:2612.43788`）面向自改进 Agent 优化器，先校准评估集噪声并对悬殊候选早停，把预算留给临界改版。4 类优化器与 4 大基准实测将端到端评测 Token 降 **35%** 且收益相近；支持 Python 3.9+ `pip` 安装，回放中临界优质改版召回略低于全量基线。",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T11:01:20+08:00",
+      "tags": [
+        "Ruler-SI",
+        "Agent优化",
+        "自适应评测"
+      ],
+      "highlight": "评测Token省35%",
+      "sources": [
+        "Hugging Face",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "20261231-b-rustyard-mcp-app-store-agents",
+      "title": "Rustyard内置双MCP两周破2036星，支持Agent装机",
+      "summary": "12 月 14 日建库的 MIT 开源 Rust 商店 **Rustyard**（`v0.57.0`）获 **2,036 颗 GitHub 星标**，内置 `rustyard mcp` 本地与只读远程服务。可在 Claude Code、Cursor 检索 Rust 替代软件并安装；变更须人工确认且校验 `SHA-256`（不匹配即删包，不审计运行行为）。",
+      "category": "Agent实战",
+      "published_at": "2026-12-31T11:01:13+08:00",
+      "tags": [
+        "Rustyard",
+        "MCP服务",
+        "Rust生态"
+      ],
+      "highlight": "MCP装机两周2036星",
+      "sources": [
+        "GitHub",
+        "ExplainX"
+      ]
+    },
+    {
+      "id": "20261231-b-trail-of-bits-cvm-prompt-leak",
+      "title": "Trail of Bits警示机密VM侧信道：可反推vLLM提示词",
+      "summary": "**Trail of Bits** 在 **40C3** 披露：即便 `Intel TDX` 与 `AMD SEV-SNP` 加密客体内存，控制 Hypervisor 的云宿主仍可借 `TDXRay` 同源页面错误与 64 字节缓存行探测，定位 `vLLM` 的 Tokenizer 访存模式反推提示词。演讲建有评测基准并支持 AMD，完整恢复率待公开。",
+      "category": "算力风向",
+      "published_at": "2026-12-31T11:01:06+08:00",
+      "tags": [
+        "机密计算",
+        "vLLM",
+        "侧信道攻击"
+      ],
+      "highlight": "机密VM可反推提示词",
+      "sources": [
+        "40C3 大会议程",
+        "ExplainX"
+      ]
+    },
     {
       "id": "20261231-b-claude-opus56-math-cryptanalysis-refusal",
       "title": "Claude Opus 5.6防破译过滤过激，数学误拒率约49%",
