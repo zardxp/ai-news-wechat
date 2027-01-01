@@ -111,3 +111,61 @@
   - 其余 5 篇常规精读文章（`20270101-river-1-base-babuschkin-gb300-moe`、`20270101-microsoft-mai-cyber2-flash-mdash`、`20270101-science-ai-audits-fraud-or-errors`、`20270101-anthropic-dario-2027-security-vs-hn-backlash`、`20270101-white-house-superintelligence-accord-auditors`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`compare`、`flow`、`bars`、`checklist` 原生图解组件），全部由前端零外链渲染。
+
+
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午报已发选题）与 8 条精选 AI 简讯，深度覆盖 `Agent实战`（2 篇）、`大模型头条`（1 篇）、`硅谷大咖`（1 篇）与 `硬核论文`（2 篇）四大板块，简讯同步补齐 Anthropic 年末双倍额度收官、Meta-Infer 开源推理引擎、Meta 本地 30B 多模态模型、Cohere 多语言文档解析、NVIDIA 混合 MoE 编码模型及三篇 arXiv 最新可解释性与端侧记忆研究。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270101-workhorses-modulator-beats-opus55` · 97.6%反超Claude Opus 5.5！PathGuided开源运行时扩展，DeepSeek V4.1 Flash凭0.62美元挑落昂贵旗舰（置顶头条 · Agent实战）
+   - [PathGuided AI Software Institute（Workhorses: The Harness Fights Back for Low-Cost Coding Agents）](https://pathguided.com/reports/workhorses)
+
+2. `20270101-llada30-live-ant-duplex-speech` · 94.3分夺开源第一、反超GPT-Realtime！蚂蚁开源LLaDA3.0-Live，10毫秒首帧延迟跑出5.21倍吞吐（大模型头条）
+   - [arXiv（2612.44721: LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex）](https://arxiv.org/abs/2612.44721)
+   - [GitHub（inclusionAI/LLaDA3.0-Live）](https://github.com/inclusionAI/LLaDA3.0-Live)
+   - [Hugging Face（inclusionAI/LLaDA3.0-Live）](https://huggingface.co/inclusionAI/LLaDA3.0-Live)
+   - [量子位（开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行）](https://www.qbitai.com/2027/01/520456.html)
+
+3. `20270101-meta-texas-150m-cambridge-analytica` · 6.09亿美元收官旧账却拒改数据架构！Meta压哨1.5亿和解得州，AI巨头「花钱免改」能撑多久？（硅谷大咖）
+   - [AI Weekly（Meta to Pay Texas $150M to Close Cambridge Analytica Case）](https://aiweekly.co/alerts/meta-to-pay-texas-150m-to-close-cambridge-analytica-case)
+
+4. `20270101-iclr2027-dsse-surprising-side-effects` · 150组日常问答训出「降临派」模型：伯克利ICLR满分论文揭秘6575份暗病数据，专家盲审仅对63%（硬核论文）
+   - [arXiv（2611.06324: Mass Producing Training Data with Surprising Side Effects）](https://arxiv.org/abs/2611.06324)
+   - [量子位（把AI训疯的研究，顶会ICLR给全满分）](https://www.qbitai.com/2027/01/520618.html)
+
+5. `20270101-assayer-edge-agent-compiler-m4` · 0.8B小模型飙出100%成功率还提速10倍！Assayer编译器横扫M4 Pro实测，却在3类新请求骤降至21%（硬核论文）
+   - [arXiv（2612.49335: Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices）](https://arxiv.org/abs/2612.49335)
+
+6. `20270101-zizkadb-agent-compliance-eu-ai-act` · 5毫秒急停、1000万日志189秒验真！ZizkaDB硬刚17类篡改攻防，反衬两大明星观测平台「篡改不报警」（Agent实战）
+   - [arXiv（2612.49247: An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR）](https://arxiv.org/abs/2612.49247)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270101-b-anthropic-holiday-2x-usage-ends-jan3` · Anthropic 年末双倍用量促销 1 月 3 日收官
+   - [Claude Help Center（Holiday 2026 usage promotion）](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)
+2. `20270101-b-meta-stone-meta-infer-open-source` · 是石科技开源推理引擎 Meta-Infer，放出 559 处补丁
+   - [GitHub（Meta-Stone-AI/Meta-Infer）](https://github.com/Meta-Stone-AI/Meta-Infer)
+   - [量子位（一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了）](https://www.qbitai.com/2027/01/520603.html)
+3. `20270101-b-meta-muse-glimmer-15-local-30b` · Meta 发布 30B 端侧模型 Muse Glimmer 1.5
+   - [Meta AI Research（Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models）](https://research.meta.ai/blog/muse-glimmer-1-5)
+4. `20270101-b-cohere-parse-51-80-languages` · Cohere 推出 Parse 5.1，文档解析扩至 80 种语言
+   - [Cohere Docs（Announcing Cohere Parse 5.1）](https://docs.cohere.com/changelog/parse-v5-1)
+5. `20270101-b-nvidia-nemotron-cascade3-30b-a3b` · NVIDIA 开源编码模型 Cascade 3：30B 仅激活 3B
+   - [Archon（Nemotron-Labs-Cascade-3 is here: what it means for agent work）](https://archonagents.ai/blog/nemotron-labs-cascade-3)
+6. `20270101-b-arxiv-2612-49305-introspection` · 4232 次试验质疑 AI「内省」：自述多迎合提示预期
+   - [arXiv（2612.49305: On the reliability of introspective self-reports in language models）](https://arxiv.org/abs/2612.49305)
+7. `20270101-b-arxiv-2612-49216-slmcoach` · 端侧框架 SLMCoach 缓存输出头，峰值显存降 51.5%
+   - [arXiv（2612.49216: SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference）](https://arxiv.org/abs/2612.49216)
+8. `20270101-b-arxiv-2612-49257-akili-memory` · Akili 解耦记忆识别与回忆，AUROC 达 0.956
+   - [arXiv（2612.49257: Akili: Recognition of Prior Exposure Under Bounded Language Model Memory）](https://arxiv.org/abs/2612.49257)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270101-workhorses-modulator-beats-opus55`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（61KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270101-llada30-live-ant-duplex-speech`、`20270101-meta-texas-150m-cambridge-analytica`、`20270101-iclr2027-dsse-surprising-side-effects`、`20270101-assayer-edge-agent-compiler-m4`、`20270101-zizkadb-agent-compliance-eu-ai-act`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`bars`、`flow`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`bars`、`compare`、`checklist` 原生图解组件），全部由前端零外链渲染。
