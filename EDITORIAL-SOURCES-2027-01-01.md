@@ -51,3 +51,63 @@
   - 其余 5 篇常规精读文章（`20270101-openai-quarterly-loss-burn-vs-anthropic`、`20270101-google-genai-prohibited-policy-jan5`、`20270101-claude-conjecture-163-biology-audit`、`20270101-mistral-5-nemochonks-open-weights`、`20270101-deepseek-systemic-risk-l3-weights`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=1, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `bars`、`compare`、`checklist`、`kpi`、`quadrant`、`flow` 六类原生图解组件），全部由前端零外链渲染。
+
+
+## 午报（11:00）
+
+本期午报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`Agent实战`（1 篇）、`硬核论文`（1 篇）与 `硅谷大咖`（2 篇）四大板块，简讯同步补齐 Wasm 内核沙盒、具身智能实测对标、OpenAI 模型配额与全双工视频、决策信息论论文、数学家反思、行业评论与第三方安全测评动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270101-google-ftc-coppa-1b-schools-consent` · 把家长同意当「减速带」？Google领10亿美元史上最大COPPA罚单，被迫上线「无AI版」搜索（置顶头条 · 大模型头条）
+   - [The Guardian（Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation）](https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent)
+
+2. `20270101-river-1-base-babuschkin-gb300-moe` · 4人60天烧出2.66万亿MoE！前xAI联创开源River-1-Base，57.3% MFU对撞22万卡Grok 5（大模型头条）
+   - [Simon Willison（Grok 5 and River-1-Base）](https://simonwillison.net/2026/Dec/31/grok-5-and-river-1-base/)
+   - [SpaceXSI（Grok 5）](https://spacexsi.com/news/grok-5)
+
+3. `20270101-microsoft-mai-cyber2-flash-mdash` · 成本直降89%、逼近GPT-6 Cyber！微软MAI Cyber 2 Flash接入MDASH，12B参数撑起百万窗口防线（Agent实战）
+   - [Microsoft Security Blog（Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash）](https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/)
+   - [Microsoft AI（Introducing MAI Cyber 2 Flash）](https://microsoft.ai/news/introducing-mai-cyber-2-flash/)
+
+4. `20270101-science-ai-audits-fraud-or-errors` · AI审计横扫900万篇论文：1.4万篇被标疑，诺奖得主也中招，却只撤回不到100篇（硬核论文）
+   - [Science（Honest errors or fraud? AI audits of scientific papers raise host of questions）](https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions)
+
+5. `20270101-anthropic-dario-2027-security-vs-hn-backlash` · Dario新年宣言押注安全不惜减速，HN开发者却正集体「逃离Claude」（硅谷大咖）
+   - [The Decoder（Anthropic fends off hackers as CEO Dario Amodei pledges to make security its "top priority"）](https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/)
+   - [CellCog（Does Claude Refuse Jokes About Anthropic?）](https://cellcog.ai/blog/does-claude-refuse-jokes-about-anthropic/)
+   - [Hacker News（Ask HN: What explains Anthropic's recent string of unpopular decisions?）](https://news.ycombinator.com/item?id=51140488)
+   - [Hacker News（Ask HN: Good Alternatives to Claude?）](https://news.ycombinator.com/item?id=51139409)
+   - [X / @thdxr（Opus 5.6 refuses to engage in jokes about Anthropic or Dario）](https://twitter.com/thdxr/status/2138493207973376212)
+
+6. `20270101-white-house-superintelligence-accord-auditors` · 白宫超级智能协议首轮交卷：OpenAI等8巨头全部达标，外部审计正式入场（硅谷大咖）
+   - [TechPolicy.Press（An AI Accord, a New Czar, and an Autonomous Warfare Command）](https://www.techpolicy.press/an-ai-accord-a-new-czar-and-an-autonomous-warfare-command/)
+   - [The Next Web（AI Safety Auditors Deadline: Trump Task Force Accord）](https://thenextweb.com/news/ai-safety-auditors-deadline-trump-task-force-accord)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270101-b-unkernel-linux7-wasm-sandbox` · Linux 7 跑进 Wasm：unkernel 不到1秒启动沙盒
+   - [Simon Willison（unkernel）](https://simonwillison.net/2026/Dec/31/unkernel/)
+   - [unkernel 官网](https://unkernel.dev)
+2. `20270101-b-xiaomi-xr2-vs-gpt-ada-89x` · 49秒对73分钟！小米 XR-2 实测领先 GPT-Ada 89倍
+   - [量子位（200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了）](https://www.qbitai.com/2026/12/520277.html)
+3. `20270101-b-openai-gpt63-astra-3x-quota` · GPT-6.3 Astra 额度扩 3 倍，经典桌面端月底退役
+   - [OpenAI 帮助中心（Managing usage with GPT-6 Astra in ChatGPT and Codex）](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex)
+4. `20270101-b-openai-gpt-live-12-duplex-video` · GPT-Live-1.2 上线全双工视频，API 0.07美元/分
+   - [OpenAI 开发者社区（Introducing GPT-Live-1.2 with Full-Duplex Video）](https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661)
+5. `20270101-b-arxiv-2612-47203-contextual-prob` · 新研究推导多上下文决策信息成本下界，揭示隐藏信息代价
+   - [arXiv（2612.47203: Contextual Probability from Semantic Minimality: Exact Information Costs in Decision Making）](https://arxiv.org/abs/2612.47203)
+6. `20270101-b-frontier-radar-claude-riemann` · 与 Claude 证出广义黎曼猜想后，数学家吐露失落感
+   - [The Decoder（Frontier Radar #6: Thinking in the age of its technological reproducibility）](https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/)
+7. `20270101-b-cadwalladr-ai-ceos-broligarchy` · 《失控的不是 AI 而是 CEO》登顶 HN：直指硅谷寡头
+   - [Broligarchy Substack（AI isn't out of control. Its CEOs are）](https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are)
+8. `20270101-b-tenable-opus56-cyber-eval` · Tenable 测评 Claude Opus 5.6：网安验证更准更快
+   - [Tenable（Tenable Demonstrates Power of Anthropic's Claude Opus 5.6 to Prioritize Cyber Risks）](https://investors.tenable.com/news-releases/news-release-details/tenable-demonstrates-power-anthropics-claude-opus-56-prioritize)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270101-google-ftc-coppa-1b-schools-consent`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（76KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270101-river-1-base-babuschkin-gb300-moe`、`20270101-microsoft-mai-cyber2-flash-mdash`、`20270101-science-ai-audits-fraud-or-errors`、`20270101-anthropic-dario-2027-security-vs-hn-backlash`、`20270101-white-house-superintelligence-accord-auditors`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`compare`、`flow`、`bars`、`checklist` 原生图解组件），全部由前端零外链渲染。

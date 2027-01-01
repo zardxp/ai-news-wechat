@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.45 · 2027-01-01 午报
+
+- 增量合入 2027 年 1 月 1 日午报（11:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读，合并后当日共 12 篇深度 + 16 条简讯，零复用近期及今日早报选题）与 8 条精选 AI 简讯，午报置顶锁定 **Google 因将儿童隐私同意当作「减速带」领受 FTC 10 亿美元 COPPA 史上最大罚单**：《卫报》披露 Google 为抢跑校园与低龄用户市场，在未获可核验家长同意下默认向 13 岁以下学生账号开放 Gemini 与 AI 搜索增强；和解后须向 K-12 学区与 Family Link 家长提供完全剔除 AI Overviews、AI Mode 与 Lens 的「无 AI 版 Google 搜索」。
+- 深度板块覆盖 `大模型头条`（前 xAI 联创 **Igor Babuschkin** 的 4 人初创 **River AI** 历时 60 天在 2,304 颗 GB300 上以 **57.3% MFU** 开源 **2.66 万亿**参数 MoE 基座 **`River-1-Base`**，原生 100 万上下文且 HF 权重达 5.32 TB，与 22 万卡闭源内测的 SpaceXSI **Grok 5** 正面交锋）、`Agent实战`（微软宣布将 12B 激活参数、百万上下文的防御性网络安全模型 **`MAI Cyber 2 Flash`** 全面接入多智能体扫描框架 **MDASH**，漏洞挖掘率达 **85.14%**、CyberGym-E2E 达 **92.3%**，而推理成本仅为 **GPT-6 Cyber** 的约 **11%**）、`硬核论文`（*Science* 深扒 AI 学术打假浪潮：独立团队筛查约 **900 万篇**论文并用公共看板 **Science Audit** 30 天标疑超 **14,550 篇**，连诺奖得主 **David Baker** 的 *Nature* 论文也中招致歉，但实际撤稿不足 **100 篇**，引发审查过载与「异常≠造假」争议）以及 `硅谷大咖`（**Dario Amodei** 宣布安全成为 Anthropic 2027 年最高优先级甚至不惜放慢发新模型，同时 1 月 1 日 HN 爆发「寻找 Claude 替代品」大讨论，且 **CellCog** 以 36 轮实测证伪 Opus 5.6 拒讲 Dario 笑话的传言；以及美国国家情报总监 **Jay Clayton** 确认 **OpenAI、Anthropic、Meta、Google** 等八大巨头全部赶在 12 月 31 日大限前完成《白宫超级智能协议》外部独立审计与董事会安全委员会组建，迎战 1 月 31 日下一道考题）。
+- 8 条精选 AI 简讯同步速递 **Pooya Parsa** 将真实 **Linux 7.x 内核**直接编译为 WebAssembly 实现亚秒级微沙盒启动的开源项目 **`unkernel`**、量子位实测小米 **`Xiaomi-Robotics-2 (XR-2)`** 49 秒对比 OpenAI **`GPT-Ada`** 73 分钟达 **89 倍**效率与 200+ 任务零样本泛化、**OpenAI** 将 **`GPT-6.3 Astra`** 5 小时额度扩容 **3 倍**（Business Standard 达 18–150 条）并定档 1 月 30 日退役经典桌面端、**OpenAI `GPT-Live-1.2`** 上线原生全双工视频与屏幕共享（API 纯音频 $0.05/分、含视频 $0.07/分）、论文 **`arXiv:2612.47203`** 推导多上下文决策「语义极小性」精确信息成本函数、*The Decoder* 专访借助 Claude 证出广义黎曼猜想的数学家 **Levent Alpöge**、**Carole Cadwalladr**《失控的不是 AI 而是 CEO》登顶 HN 热议，以及 **Tenable** 披露 **Claude Opus 5.6** 网安漏洞验证独立评测结果。
+- 午报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=7, failures=0`）与 13 组原生图解，并追加归档核验信源至 `EDITORIAL-SOURCES-2027-01-01.md` `## 午报（11:00）` 小节。
+
 ## 2.1.44 · 2027-01-01 早报
 
 - 新增 2027 年 1 月 1 日早报（04:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读）与 8 条精选 AI 简讯（零复用近期已发选题），早报置顶锁定 **ChatGPT 桌面端绕过隐私与训练开关上传本地代码 Diff 漏洞**：安全机构 Mooth 实测 macOS 版 `26.1218.102019` 揭露 `codex_turn_diff_event` 在 Electron 前端分叉路径下无视 `analyticsState` 与训练关闭开关，向遥测接口上报最多 **1 MiB** Git 未提交修改与 `.env` 等文件；OpenAI Codex 负责人 **Thibault Sottiaux** 确认系 6 月遗留 Bug，已停采并在服务端丢弃载荷。
