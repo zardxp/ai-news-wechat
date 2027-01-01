@@ -169,3 +169,62 @@
   - 其余 5 篇常规精读文章（`20270101-llada30-live-ant-duplex-speech`、`20270101-meta-texas-150m-cambridge-analytica`、`20270101-iclr2027-dsse-surprising-side-effects`、`20270101-assayer-edge-agent-compiler-m4`、`20270101-zizkadb-agent-compliance-eu-ai-act`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`bars`、`flow`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`bars`、`compare`、`checklist` 原生图解组件），全部由前端零外链渲染。
+
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档已发选题）与 8 条精选 AI 简讯，深度覆盖 `Agent实战`（1 篇）、`大模型头条`（1 篇）、`算力风向`（1 篇）、`硅谷大咖`（1 篇）与 `硬核论文`（2 篇）全部五大板块，简讯同步补齐 Anthropic Sift 误传官方致歉、Plaud 云存储安全事件、美国《出口管制现代化法案》元旦生效、LLM 评测环境「同向漂移」与元旦最新 arXiv 元数据建模研究、国产具身跨厂适配及算力集群与工厂进展。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270101-openai-codex-persistent-mode-astra` · OpenAI 推出 Codex 持久模式：长程推理与休眠机制（置顶头条 · Agent实战）
+   - [OpenAI 开发者文档（Persistent reasoning）](https://developers.openai.com/api/docs/guides/persistent-reasoning)
+   - [ChatGPT 帮助中心（Long-running work with GPT-6.3 Astra）](https://learn.chatgpt.com/docs/long-running-work)
+   - [The Decoder（OpenAI details Codex's persistent mode for keeping GPT-6.3 Astra working without repeated prompts）](https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/)
+
+2. `20270101-grok5-artificial-analysis-benchmark-debut` · Grok 5 首份第三方测评：60 分追近一线与成本拐点（大模型头条）
+   - [Artificial Analysis（Grok 5 Benchmark Evaluation）](https://artificialanalysis.ai/articles/grok-5)
+   - [The Decoder（SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic）](https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/)
+
+3. `20270101-deepseek-v41-flash-ascend-950dt-hybrid` · DeepSeek V4.1-Flash 昇腾混训路径观察（算力风向）
+   - [Tom's Hardware（DeepSeek trained its newest V4.1-Flash on Huawei's Ascend 950DT alongside Nvidia GPUs）](https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor)
+
+4. `20270101-us-state-ai-laws-2027-raise-admt` · 美国多州 AI 新规元旦生效：碎片化合规拼图下的权责边界（硅谷大咖）
+   - [The Verge（Meet the new tech laws of 2027）](https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027)
+
+5. `20270101-arxiv-2612-49356-generalized-edit-flows` · 超越单 Token 编辑：广义编辑流如何修复离散生成的结构断裂（硬核论文）
+   - [arXiv（2612.49356: Generalized Edit Flows Beyond Single-Token Edits）](https://arxiv.org/abs/2612.49356)
+
+6. `20270101-arxiv-2612-49295-scientific-protocols-agents` · 强制写假设未必稳赚：科研协议对智能体表现的分化效应（硬核论文）
+   - [arXiv（2612.49295: Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns）](https://arxiv.org/abs/2612.49295)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270101-b-anthropic-rahul-patil-sift-admission` · Anthropic 致歉误向 Sift 传输元数据长达两年半
+   - [The Decoder（Anthropic discloses a second Claude data leak involving fraud detection vendor Sift）](https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/)
+   - [Unite.AI（Anthropic discloses erroneous sharing of Claude data with Sift）](https://www.unite.ai/anthropic-discloses-erroneous-sharing-of-claude-data-with-sift/)
+2. `20270101-b-plaud-aws-recordings-breach` · Plaud 确认 AWS 异常访问波及用户录音与转写
+   - [Plaud 官方安全公告（Security Incident Notice）](https://security.plaud.ai/notice)
+   - [Channel NewsAsia（Plaud AI start-up cybersecurity incident）](https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676)
+3. `20270101-b-export-controls-modernization-act-2027` · 美《出口管制现代化法案》元旦生效，云算力纳入许可
+   - [Troutman Pepper Locke（The Export Controls Modernization Act Is Not Just a Chip Law）](https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/)
+   - [AP News（Export controls and chip restrictions coverage）](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d)
+4. `20270101-b-arxiv-2612-49496-shared-drift` · arXiv 研究：8 模型自动生成评测仅等价 1.5 个样本
+   - [arXiv（2612.49496: How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks）](https://arxiv.org/abs/2612.49496)
+5. `20270101-b-arxiv-2612-49306-metadata-schema` · 元旦新论文提出 Artifact 驱动框架，沉淀 37 字段模式
+   - [arXiv（2612.49306: Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs）](https://arxiv.org/abs/2612.49306)
+6. `20270101-b-wall-x-embodied-cross-vendor` · 自变量 WALL-X 跨厂适配云深处机器狗，落地工业巡检
+   - [量子位（这年头具身大模型的就业面，属实有点广了啊……）](https://www.qbitai.com/2026/12/520408.html)
+7. `20270101-b-moore-threads-100k-gpu-roadmap` · 摩尔线程披露十万卡国产 AI 集群路线图，尚处早期验证
+   - [Yicai Global（China's Moore Threads Unveils New-Generation GPU Products）](https://www.yicaiglobal.com/news/chinas-moore-threads-unveils-new-generation-gpu-products)
+8. `20270101-b-nvidia-vera-rubin-ai-factories` · NVIDIA 推进 Vera Rubin 机柜级 AI 工厂投产
+   - [NVIDIA Newsroom（Vera Rubin Full Production & Agentic AI Factory）](https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270101-openai-codex-persistent-mode-astra`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（22KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270101-grok5-artificial-analysis-benchmark-debut`、`20270101-deepseek-v41-flash-ascend-950dt-hybrid`、`20270101-us-state-ai-laws-2027-raise-admt`、`20270101-arxiv-2612-49356-generalized-edit-flows`、`20270101-arxiv-2612-49295-scientific-protocols-agents`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=19, failures=0`）。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 2 组（`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `bars`、`kpi`、`compare`、`checklist`、`flow` 原生图解组件），全部由前端零外链渲染。
