@@ -56,3 +56,64 @@
   - 其余 5 篇常规精读文章（`20270102-spacexsi-grok-consumer-terms-license`、`20270102-claude-opus56-user-tracking-study`、`20270102-arxiv-orgworld-see2work-agent-workday`、`20270102-france-holiday-ai-cyberattacks-lecornu`、`20270102-abotsim0-origin-robot-real2sim2real`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=1, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`flow`、`compare`），其余 5 篇深度各配置 2 组（涵盖 `compare`、`checklist`、`bars`、`quadrant`、`kpi`、`flow` 六类原生图解组件），全部由前端零外链渲染。
+
+## 午报（11:00）
+
+本期午报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`硬核论文`（2 篇）、`硅谷大咖`（1 篇）与 `Agent实战`（1 篇）四大板块，简讯同步补齐 Qwen3.8-Flash-Next、NVIDIA Dory2.0-4B 与 Nemotron-3.5-Decision-8B、Grok 5 防蒸馏条款、Cohere Parse v5、端云协同 IoT 基准、HN 程序员职业热议与 2027 企业安全补洞潮等重点动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270102-openai-math-821-manuscripts-navier-stokes` · 跨年夜连轰四大世纪难题！OpenAI 数学库扩至 821 篇手稿，直指广义黎曼与 Navier-Stokes（置顶头条 · 大模型头条）
+   - [GitHub（openai/math 仓库主页）](https://github.com/openai/math)
+   - [GitHub（openai/math README.md：821 篇手稿、386 家族与 ~42% Lean 形式化说明）](https://github.com/openai/math/blob/main/README.md)
+   - [GitHub（openai/math history.md：2026-12-31 Family 388–391 更新记录）](https://github.com/openai/math/blob/main/history.md)
+
+2. `20270102-google-gemini-titanium-fairwind-beacon` · 不对外开放！谷歌 DeepMind 推出网安专用大模型 Gemini Titanium：实测挖出 140 个 Chrome 漏洞（大模型头条）
+   - [Google 官方博客（Advancing frontier cyber defense with Gemini Titanium）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+   - [Google 官方博客（The latest AI news we announced in December 2026）](https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/)
+
+3. `20270102-simon-willison-2026-tools-in-a-loop-anthropic-ipo` · Simon Willison 年终复盘 2026：循环调工具改写软件工程，Claude Code 送出 1.5 万亿美金史上最大 IPO（硅谷大咖）
+   - [Simon Willison（2026 in LLMs: The year of tools in a loop）](https://simonwillison.net/2027/Jan/1/2026-in-llms/)
+   - [Anthropic（Anthropic prices initial public offering）](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)
+
+4. `20270102-grok-cursor-local-prompt-leak-anti-lockin` · 切到本地模型仍偷传提示词！Grok 与 Cursor 实测翻车，开发者热议去锁定防线（Agent实战）
+   - [Awful AI Tools（Grok/Cursor collects prompts sent to local models. Can train on them by default）](https://awfulaitools.com/blog2)
+   - [Hacker News（Ask HN: What tools are you using to avoid AI lock in?）](https://news.ycombinator.com/item?id=51147014)
+
+5. `20270102-arxiv-code-vad-18kb-c99-no-neural` · 零神经网络、仅 18 KiB！1532 行 C99 跑出 801 倍实时，语音检测硬刚 Silero v5（硬核论文）
+   - [arXiv（code-vad: Explainable Pure-Code Streaming Voice Activity Detection in 18 KiB of C99）](https://arxiv.org/abs/2612.49265)
+
+6. `20270102-arxiv-agent-amendments-ale-benchmark-repair` · 考卷有 Bug 却怪模型笨？修好评测与交互时机，27B 开源模型暴涨 8.4% 逼平闭源旗舰（硬核论文）
+   - [arXiv（The Agent Amendments: Repairing exams for trustworthy evaluation）](https://arxiv.org/abs/2612.04609)
+   - [arXiv（To Wait or Not to Wait: When Timely Replies Matter for Interactive Agents）](https://arxiv.org/abs/2612.50894)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270102-b-qwen38-flash-next-engram-6b` · 阿里开源 Qwen3.8-Flash-Next 仅激活 6B
+   - [Hugging Face（Qwen/Qwen3.8-Flash-Next 模型卡）](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+   - [Qwen（Qwen 官方主页）](https://qwen.ai)
+2. `20270102-b-nvidia-dory20-4b-looped-llm` · NVIDIA 发布 4B 循环模型，吞吐提速 1.78 倍
+   - [arXiv（Dory2.0 4B: A Looped Language Model That Teaches Itself）](https://arxiv.org/abs/2612.47240)
+   - [Hugging Face（nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16）](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+3. `20270102-b-nvidia-nemotron35-decision-8b` · NVIDIA 推 8.49B 决策模型，专攻 Agent 路由
+   - [NVIDIA Developer（NVIDIA-Nemotron-3.5-Decision-8B 模型卡）](https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard)
+4. `20270102-b-grok5-not-nerfed-aup-distill` · 马斯克称 Grok 5 未降智，API 半价禁蒸馏
+   - [ExplainX AI（Grok 5 Rival Ban: Musk vs SpaceXSI Terms）](https://explainx.ai/blog/grok-5-musk-not-nerfed-terms-still-ban-rival-models-january-2027)
+   - [DataCamp（Grok 5 Overview & Pricing）](https://www.datacamp.com/blog/grok-5)
+5. `20270102-b-cohere-parse-v5-azure-foundry` · Cohere Parse v5 进驻 Azure Foundry
+   - [Microsoft Tech Community（Introducing Cohere Parse v5 on Azure AI Foundry）](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-cohere-parse-v5/4550955)
+   - [Cohere 文档（Cohere on Microsoft Azure）](https://docs.cohere.com/docs/cohere-on-microsoft-azure)
+6. `20270102-b-arxiv-agentic-iot-slm-llm` · 新论文评测端云协同 Agent，建 4 维指标体系
+   - [arXiv（Agentic IoT Benchmarking Through End-to-End Evaluation of Small-Large Model Collaboration）](https://arxiv.org/abs/2612.46468)
+7. `20270102-b-ask-hn-ai-replace-developers` · 「AI 取代程序员后转行干啥」引 HN 912 评论
+   - [Hacker News（Ask HN: What career will you switch to when AI replaces developers?）](https://news.ycombinator.com/item?id=51146328)
+8. `20270102-b-techcrunch-2027-security-debt-compute` · TechCrunch：2027 机器速度攻防恐引补洞潮
+   - [TechCrunch（AI's gift to workers in 2027 could be more security holes to patch）](https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270102-openai-math-821-manuscripts-navier-stokes`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（125KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270102-google-gemini-titanium-fairwind-beacon`、`20270102-simon-willison-2026-tools-in-a-loop-anthropic-ipo`、`20270102-grok-cursor-local-prompt-leak-anti-lockin`、`20270102-arxiv-code-vad-18kb-c99-no-neural`、`20270102-arxiv-agent-amendments-ale-benchmark-repair`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`kpi`、`compare`、`flow`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`checklist`、`flow`、`compare`、`bars`、`quadrant` 全部六类原生图解组件），全部由前端零外链渲染。
