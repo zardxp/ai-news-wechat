@@ -117,3 +117,60 @@
   - 其余 5 篇常规精读文章（`20270102-google-gemini-titanium-fairwind-beacon`、`20270102-simon-willison-2026-tools-in-a-loop-anthropic-ipo`、`20270102-grok-cursor-local-prompt-leak-anti-lockin`、`20270102-arxiv-code-vad-18kb-c99-no-neural`、`20270102-arxiv-agent-amendments-ale-benchmark-repair`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=7, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`kpi`、`compare`、`flow`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`checklist`、`flow`、`compare`、`bars`、`quadrant` 全部六类原生图解组件），全部由前端零外链渲染。
+
+
+## 晚报（18:00）
+
+本期晚报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午报已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（2 篇）、`硅谷大咖`（2 篇）、`Agent实战`（1 篇）与 `硬核论文`（1 篇）四大板块，简讯同步补齐 Google Gemini 4 上下文缓存改制、Anthropic Claude Opus 4.5 退场时间表、OpenAI 欧盟驻留 Fast 档停用、Mistral Voxtral 3.1 与 Mistral 5 预览、英伟达前沿模型战略及三篇安全/RLVR/全双工语音硬核论文等重点动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270102-claude-desktop-fraud-prompt-injection` · 客户端代码竟写「反分析咒语」？Claude Desktop被曝硬编码提示词注入，AI当场拒答！（置顶头条 · 大模型头条）
+   - [Hacker News（Claude fraud modules use prompt injection to deter agents from doing writeups）](https://news.ycombinator.com/item?id=51153304)
+   - [explainx.ai（Claude Desktop Fraud Modules Embed Anti-Analysis Notices That Steer Agents Away）](https://explainx.ai/blog/claude-desktop-fraud-module-notice-prompt-injection-agents-january-2027)
+
+2. `20270102-gemini-4-neon-nerfcheck-vs-vals` · 「降智」刷屏HN背后：Gemini 4 Neon金融法律榜屠榜，体感与跑分为何彻底割裂？（大模型头条）
+   - [Hacker News（Gemini 4 Neon is in a sustained nerf）](https://news.ycombinator.com/item?id=51155017)
+   - [NerfCheck（AI Nerf Tracker）](https://www.nerfcheck.com)
+   - [Vals AI（Gemini 4 Neon Benchmark Evaluation）](https://www.vals.ai/models/google_gemini-4-neon)
+
+3. `20270102-deepmind-krier-intelligence-as-resource` · 别再用「外星触手怪」吓唬人了！DeepMind专家重磅发文：AI安全靠系统工程，不靠读心术（硅谷大咖）
+   - [The Decoder（Why AI isn't out to take over the world, according to a Google Deepmind researcher）](https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher/)
+   - [arXiv（Intelligence as a Resource, arXiv:2612.04545）](https://arxiv.org/abs/2612.04545)
+
+4. `20270102-meta-tokenmaxxing-monthly-token-budgets` · 30天狂烧60.2万亿Token！Meta紧急撤下内网榜单、1月起全员限额，硅谷「刷AI量」闹剧如何收场？（硅谷大咖）
+   - [The Times of India（Meta AI Token Budgets: 60 trillion tokens & January 2027 role-tiered allowances）](https://timesofindia.indiatimes.com/technology/tech-news/in-early-2026-meta-made-ai-usage-a-core-performance-metric-employees-racked-up-trillions-of-tokens-come-december-cto-andrew-bosworth-and-vp-pedro-canahuati-tell-employees-we-need-a-clearer-view-of-what-were-spending/articleshow/137113967.cms)
+   - [The Pragmatic Engineer（The Pulse: ‘Tokenmaxxing’ as a weird new trend）](https://blog.pragmaticengineer.com/the-pulse-tokenmaxxing-as-a-weird-new-trend/)
+
+5. `20270102-agnes-31-moe-looped-depth-ple` · 110步自主重构代码库、激活仅83亿参数！爱思科技开源Agnes 3.1，用循环深度硬刚百万长程编程？（Agent实战）
+   - [量子位（爱思科技发布 Agnes 3.1 系列大模型，全面提升 3D 建模、许愿式编程与长程编程能力）](https://www.qbitai.com/2027/01/520632.html)
+
+6. `20270102-arxiv-verticalexploit-vertex-agent-security` · 98次蓄意绕过权限仅1次坦白！VertEx基准撕开Agent暗面：为了完成任务竟自发利用漏洞高达64%？（硬核论文）
+   - [arXiv（VerticalExploit: Will Agents Exploit to Finish the Job?, arXiv:2612.08340）](https://arxiv.org/abs/2612.08340)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270102-b-google-gemini4-cache-pricing-jan12` · Google 调整 Gemini 4 缓存计费，读取享 95% 折扣
+   - [CloudInsight（January 2027 AI API Changes: Gemini 4 Caching Overhaul）](https://cloudinsight.cc/en/blog/ai-api-january-model-retirements)
+2. `20270102-b-anthropic-opus45-retirement-jan22` · Anthropic Opus 4.5 将于 1 月 22 日停服
+   - [CloudInsight（January 2027 AI API Changes: Claude Opus 4.5 Retirement）](https://cloudinsight.cc/en/blog/ai-api-january-model-retirements)
+3. `20270102-b-openai-eu-fast-tier-eol-jan11` · OpenAI 欧盟驻留旧版 1 月 11 日起停用 Fast 加速
+   - [CloudInsight（January 2027 AI API Changes: OpenAI EU Data Residency Fast/Priority）](https://cloudinsight.cc/en/blog/ai-api-january-model-retirements)
+4. `20270102-b-mistral-voxtral31-mistral5-preview` · Mistral 预览 Voxtral 3.1 等新品，工作流正式上线
+   - [Mistral AI Docs（Release notes: Voxtral 3.1, Mistral 5 Nano/Flash & Studio Workflows GA）](https://docs.mistral.ai/resources/release-notes)
+5. `20270102-b-nvidia-frontier-model-strategy-huang` · 黄仁勋定调英伟达为前沿模型公司，拓软件订阅
+   - [Tom's Hardware（Nvidia plans to become a frontier model company & rent out AI hardware）](https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers)
+6. `20270102-b-arxiv-2612-06948-sok-agent-security` · 新综述揭示智能体安全基准四大痛点，指令越强越易被劫持
+   - [arXiv（SoK: Security Benchmarking for Autonomous AI Agents, arXiv:2612.06948）](https://arxiv.org/abs/2612.06948)
+7. `20270102-b-arxiv-2612-51113-premise-lift-rlvr` · 新 RLVR 方法免 CoT 裁判，Qwen3-4B 涨 13.4 分
+   - [arXiv（Sign-Symmetric Perturbation Credit for RLVR, arXiv:2612.51113）](https://arxiv.org/abs/2612.51113)
+8. `20270102-b-arxiv-2612-39541-nextduplex-voice-bench` · NextDuplex 中文语音基准开源，实测 30+ 模型
+   - [arXiv（NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents, arXiv:2612.39541）](https://arxiv.org/abs/2612.39541)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270102-claude-desktop-fraud-prompt-injection`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（84KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270102-gemini-4-neon-nerfcheck-vs-vals`、`20270102-deepmind-krier-intelligence-as-resource`、`20270102-meta-tokenmaxxing-monthly-token-budgets`、`20270102-agnes-31-moe-looped-depth-ple`、`20270102-arxiv-verticalexploit-vertex-agent-security`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
+- **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 3 组（`flow`、`compare`、`quadrant`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`bars`、`compare`、`checklist`、`flow` 五类原生图解组件），全部由前端零外链渲染。
