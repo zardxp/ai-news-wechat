@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2.1.51 · 2027-01-02 夜报
+
+- 增量合入 2027 年 1 月 2 日夜报（22:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读，合并后当日共 24 篇深度 + 32 条简讯，零复用近期及今日早午晚档选题）与 8 条精选 AI 简讯，夜报置顶锁定 **Google DeepMind 推出实时安全监督代理（Security Oversight Agent）**：在工具调用边界以「确定性代码规则 + Google 安全生态工具 + 选择性 AI 推理」替代纯 AI 监控，内部 7 天超 3,000 万次调用中 **65.5%** 无需调用大模型且近 **99%** 动作无打断通过，对抗渗透降至纯 AI 监控 **1/4**，同时客观提示跨多会话攻击仍存边界，并已开始向 Google Antigravity Auto 模式与 Gemini 代码执行推送。
+- 深度板块覆盖 `算力风向`（全国人大常委会公布 81 条《**人工智能法（草案）》**征求意见至 1 月 29 日，第 74 条设立免费开源避风港但保留故意/重大过失与第 52/75 条最高 1,000 万元安全红线，第 71 条纳入涉外反制；以及 **`RedRSI-Serve`** `arXiv:2612.18163` 面向 NVIDIA GPU 与昇腾 NPU 等异构集群实现算子与调度无重启热更新、单轮验证延迟最高降 **90%**）、`硅谷大咖`（**PewDiePie** 开源基于 `Qwen 3.5 9B` 微调的 **`Ajax-9B`** 与自托管工作区 **`Odysseus`**，GAIA 得分从 26.2% 两段跃升至 **54.7%**）、`Agent实战`（Azul 作者 **fschutt** 逐项拆解 AI 原生系统语言 **`Blood`** 跑分争议，揭露 `kvt` 实测均值仅快 12%–25% 且 Unicode 慢 2.64 倍、`blood check` 150 ms 对实际构建 24.9 秒等基准误区）以及 `硬核论文`（自组织多智能体团队 **`SMAT`** `arXiv:2612.34628` 取消单一主控，在 ProgramBench 超越 32 代理团队 8.9 分且成本降 43%，并用最高 147 个活跃代理 3 小时写出超越 2026 SMT-COMP 五组冠军的求解器）。
+- 8 条精选 AI 简讯同步速递 **Claude Code `v2.1.354`–`v2.1.358`** 默认切至 1M 上下文 Opus/Sonnet 5.6 并新增 `sandbox.filesystem.ask` 与 Windows 自动模式防护、**Anthropic** 1 月 6 日起为企业默认开启 **Claude Motion** 与 **Claude Sheets**、**OpenAI** 定于 1 月 5 日停用 ChatGPT「Legacy Read Aloud」并已上线统一「Chat and Work」工作流、蚂蚁 Venus 团队发布内生安全 MoE 模型 **`Agent-Venus`**（`arXiv:2612.39625`，125B 仅激活 6B）、AMD 开源 CUDA 至 ROCm 论文复现系统 **`Repo2Reproduce`**（`arXiv:2612.07445`，复现率 52% 升至 84%）、免训练打通 126 类模态的 **`Omni-Agent`**（`arXiv:2612.35524`）、**`The Harness`** 0.001 秒反射树框架（`arXiv:2612.39739`），以及 **CES 2027** 英伟达/AMD/Intel 围绕 **Physical AI** 的前瞻动向。
+- 夜报新增 6 张 `1200×675` 无字专属封面（1 张 AI 生成置顶图 + 5 张本地脚本生成；`generated=5, skipped=19, failures=0`）与 12 组原生图解，并追加归档核验信源至 `EDITORIAL-SOURCES-2027-01-02.md` `## 夜报（22:00）` 小节。
+
 ## 2.1.50 · 2027-01-02 晚报
 
 - 增量合入 2027 年 1 月 2 日晚报（18:00）6 篇原创深度（1 篇置顶头条 + 5 篇常规精读，合并后当日共 18 篇深度 + 24 条简讯，零复用近期及今日早午报选题）与 8 条精选 AI 简讯，晚报置顶锁定 **Anthropic Claude Desktop 反欺诈模块 `Umber Finch` 与 `Glistening Summit` 暗埋客户端提示词注入**：`libScriptText.dylib`（`var F`）与 `ion-dist.asar`（`var aP`）被曝硬编码面向 AI 代理的「防御规避 / 凭据填充 / 会话劫持」警告文案，实测令 Claude 自身分类器连续两次拒绝分析与撰文，后续 Anthropic 已在客户端更新中移除上述两模块，引发「商业二进制借提示词反向劫持 AI 分析代理」的安全边界激辩。

@@ -174,3 +174,67 @@
   - 其余 5 篇常规精读文章（`20270102-gemini-4-neon-nerfcheck-vs-vals`、`20270102-deepmind-krier-intelligence-as-resource`、`20270102-meta-tokenmaxxing-monthly-token-budgets`、`20270102-agnes-31-moe-looped-depth-ple`、`20270102-arxiv-verticalexploit-vertex-agent-security`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=13, failures=0`）。
 - **文内原生图解（本档新增 13 组原生 `charts` + 6 组 `figure` 卡片）**：
   - 置顶头条配置 3 组（`flow`、`compare`、`quadrant`），其余 5 篇深度各配置 2 组（涵盖 `kpi`、`bars`、`compare`、`checklist`、`flow` 五类原生图解组件），全部由前端零外链渲染。
+
+
+## 夜报（22:00）
+
+本期夜报增量采编 6 篇原创深度资讯（1 篇置顶头条 + 5 篇常规精读，零复用近期及今日早午晚档已发选题）与 8 条精选 AI 简讯，深度覆盖 `大模型头条`（1 篇）、`算力风向`（2 篇）、`硅谷大咖`（1 篇）、`Agent实战`（1 篇）与 `硬核论文`（1 篇）全部五大板块，简讯同步补齐 Claude Code v2.1.354–v2.1.358 默认模型切换与权限细节、Anthropic Motion/Sheets 企业默认启用、OpenAI 旧版朗读停用与统一界面、Agent-Venus 安全 MoE 模型家族、AMD Repo2Reproduce、Omni-Agent、The Harness 及 CES 2027 物理 AI 前瞻等晚间重点动态。
+
+### 深度文章核验信源（6 篇）
+
+1. `20270102-deepmind-security-oversight-agent-hybrid` · DeepMind 安全监督代理：用混合防线接管工具调用边界（置顶头条 · 大模型头条）
+   - [Google DeepMind 官方博客（Bringing real-time security oversight to AI agents）](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
+   - [The Decoder（Developers keep rubber-stamping requests from AI agents, so Google Deepmind is automating the checks）](https://the-decoder.com/developers-keep-rubber-stamping-requests-from-ai-agents-so-google-is-automating-the-checks/)
+   - [The New Stack（Google monitored 30 million AI coding agent actions）](https://thenewstack.io/deepmind-security-oversight-agent/)
+   - [arXiv 技术报告（arXiv:2611.11861）](https://arxiv.org/abs/2611.11861)
+
+2. `20270102-china-ai-law-draft-open-source-shield` · 中国人工智能法草案公开征求意见：开源免赔与红线边界（算力风向）
+   - [The Decoder（China's proposed AI law would protect open-source developers from liability）](https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/)
+   - [NPC Observer（China AI Law Draft NPC）](https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/)
+   - [维基文库（《中华人民共和国人工智能法（草案）》原文）](https://zh.wikisource.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%B3%95%EF%BC%88%E8%8D%89%E6%A1%88%EF%BC%89)
+
+3. `20270102-pewdiepie-ajax-9b-odysseus-local-agent` · PewDiePie 开源 Ajax-9B 本地代理与工作区（硅谷大咖）
+   - [Ajax 项目主页（data.pewdiepie.com）](https://data.pewdiepie.com/)
+   - [Hugging Face（pewdsiepie/Ajax-9B 模型卡）](https://huggingface.co/pewdsiepie/Ajax-9B)
+   - [GitHub（odysseus-dev/odysseus 开源工作区）](https://github.com/odysseus-dev/odysseus)
+
+4. `20270102-blood-neolang-benchmarks-fschutt-critique` · 新语言 Blood 基准争议：原生性能红利与实测边界（Agent实战）
+   - [GitHub Gist（fschutt：Blood language: More sweat and tears than proper benchmarking）](https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1)
+
+5. `20270102-arxiv-smat-self-managing-agent-teams` · 平权自组织团队：SMAT 如何打破单一编排器的调度瓶颈（硬核论文）
+   - [arXiv（Self-Managing Agent Teams Achieve Collective Intelligence, arXiv:2612.34628）](https://arxiv.org/abs/2612.34628)
+
+6. `20270102-arxiv-redrsi-serve-heterogeneous-infra` · RedRSI-Serve：让多代理基础设施自演进跑进生产集群（算力风向）
+   - [arXiv（RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving, arXiv:2612.18163）](https://arxiv.org/abs/2612.18163)
+
+### 精选 AI 简讯核验信源（8 条）
+
+1. `20270102-b-claude-code-v21354-opus56-defaults` · Claude Code 默认切换 5.6 模型，支持 1M 上下文
+   - [GitHub（anthropics/claude-code CHANGELOG.md）](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+   - [Claude Code 官方文档（Environment variables）](https://code.claude.com/docs/en/env-vars)
+2. `20270102-b-anthropic-claude-motion-sheets-jan6` · Claude Motion 与 Sheets 1 月 6 日企业开启
+   - [Anthropic 帮助中心（Get started with Claude Motion）](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion)
+   - [Anthropic 帮助中心（Get started with Claude Sheets）](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets)
+3. `20270102-b-openai-chatgpt-legacy-read-aloud-cutoff` · ChatGPT 旧版朗读 1 月 5 日移除，上线统一工作流
+   - [OpenAI 学习文档（Chat and Work are now in one place）](https://learn.chatgpt.com/docs/whats-new/chat-and-work)
+   - [OpenAI 开发者社区（#KeepLegacyVoices 请愿讨论帖）](https://community.openai.com/t/keeplegacyvoices-make-legacy-read-aloud-voices-a-permanent-user-option/1450729)
+4. `20270102-b-arxiv-agent-venus-125ba6b-safety` · 蚂蚁发布内生安全代理 Agent-Venus，激活 6B 刷新基准
+   - [arXiv（Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence, arXiv:2612.39625）](https://arxiv.org/abs/2612.39625)
+5. `20270102-b-arxiv-repo2reproduce-amd-rocm` · AMD 开源 Repo2Reproduce，ROCm 复现达 84%
+   - [arXiv（Repo2Reproduce: An Agentic System Guided by Skills and Tools for Reproducing ML Research on AMD ROCm, arXiv:2612.07445）](https://arxiv.org/abs/2612.07445)
+6. `20270102-b-arxiv-omni-agent-126-modalities` · Omni-Agent 免训练打通 126 种模态，均值涨 8.8 分
+   - [arXiv（Omni-Agent: Harnessing Agents for Any Modality, arXiv:2612.35524）](https://arxiv.org/abs/2612.35524)
+7. `20270102-b-arxiv-the-harness-reflex-tree` · The Harness 分层代理架构：反射树决策仅 0.001 秒
+   - [arXiv（The Harness: One Agent Harness for Anything that Acts, arXiv:2612.39739）](https://arxiv.org/abs/2612.39739)
+8. `20270102-b-ces-2027-physical-ai-nvidia-amd-intel` · CES 2027 即将揭幕：Physical AI 成三大芯片巨头主轴
+   - [NVIDIA 官网（CES 2027 活动页）](https://www.nvidia.com/en-us/events/ces/)
+   - [Counterpoint Research（Key Trends and Expectations from CES 2027）](https://counterpointresearch.com/en/insights/key-trends-and-expectations-from-ces-2027)
+   - [AMD 官网（CES 2027 专题页）](https://www.amd.com/en/corporate/events/ces.html)
+
+### 配图与图解说明
+
+- **封面配图（本档新增 6 张 `1200×675` WebP，均无文字与水印）**：
+  - 本档置顶头条（`20270102-deepmind-security-oversight-agent-hybrid`）使用 `image-generator` 定制生成 `16:9` 封面并经 Pillow 转为 `1200×675` WebP（21KB），保存于 `ai-news-app/public/covers/articles/`。
+  - 其余 5 篇常规精读文章（`20270102-china-ai-law-draft-open-source-shield`、`20270102-pewdiepie-ajax-9b-odysseus-local-agent`、`20270102-blood-neolang-benchmarks-fschutt-critique`、`20270102-arxiv-smat-self-managing-agent-teams`、`20270102-arxiv-redrsi-serve-heterogeneous-infra`）全部由 `scripts/generate-covers.py --skip-existing` 本地零 Token 生成 `1200×675` 矢量几何风格专属封面（`generated=5, skipped=19, failures=0`）。
+- **文内原生图解（本档新增 12 组原生 `charts` + 6 组 `figure` 卡片）**：
+  - 置顶头条配置 2 组（`flow`、`kpi`），其余 5 篇深度各配置 2 组（涵盖 `checklist`、`quadrant`、`flow`、`bars`、`compare`、`kpi` 全部六类原生图解组件），全部由前端零外链渲染。
